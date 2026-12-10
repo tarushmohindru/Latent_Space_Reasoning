@@ -212,3 +212,21 @@ choosing a learning rate that favours encoder latents.
 Options: keep 1e-4 (fails), tune per method (unfair and expensive), warmup plus 1e-4 (untested, more knobs).
 Reverse if: the chosen lr makes a curriculum method diverge at stage switches. Then add a short warmup after each
 optimizer reset, for all curriculum methods, and log it.
+
+## D12 — Scope change: no time cap; GSM8K at the full protocol; multiplication added (2026-12-10)
+The user removed the ~6 h per-run limit ("unlimited access to the GPU"). The lr sweep showed ProsQA is close to the ceiling for
+T5Gemma-S: CoT reaches 98.7% validation after 2 epochs and No-CoT 88% after 3 (lr 1e-5). The No-CoT to CoT gap (~11 points) is still a
+valid test for latents, but there is little room above CoT.
+Decision:
+1. **ProsQA:** the full grid (9 methods × 3 seeds), which is the faithful Coconut replication.
+2. **GSM8K:** the full Coconut protocol on all 385,620 training examples. c=2, 3 stages plus a final stage, 3 epochs per stage, 25 epochs in total.
+   Curriculum methods start from a CoT checkpoint after 6 epochs (paper: "6 epochs in the initial stage"). This was a stretch goal under the
+   time cap; it is now a main task because it has headroom (GPT-2: No-CoT 16.5, CoT 42.9).
+3. **Multi-digit multiplication (5×5 and 7×7)** from the iCoT repo (Deng et al.) at the same pinned commit as our GSM8K data. Added as
+   a third, synthetic hard task where No-CoT is expected to fail and the "reasoning or compute" controls can separate.
+   It is not a Coconut-paper task, so there is no published Coconut number.
+4. **ProntoQA:** lowest priority (GPT-2 No-CoT 93.8, likely at the ceiling here).
+Options: ProsQA only (ceiling risk), a harder ProsQA with our own generator (no reference numbers), GSM8K only (weak base model:
+T5Gemma-S scores 2% on GSM8K 5-shot).
+Reverse if: GSM8K CoT on T5Gemma-S stays near 0 after the CoT stage. Then the task is beyond the model, and only multiplication and ProsQA
+are informative, unless a larger checkpoint is used (D-next).

@@ -1,0 +1,9 @@
+run_id: p3-prosqa-enc_coconut-mix-s0
+method: enc_coconut
+uniform_prob: 0.3
+variant: mix
+data_dir: data/prosqa
+lr: 1.0e-05
+grad_clip: 1.0
+micro_batch: 16
+seed: 0

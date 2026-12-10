@@ -1,0 +1,7 @@
+run_id: p3-prosqa-enc_coconut_nocurr-s2
+method: enc_coconut_nocurr
+seed: 2
+data_dir: data/prosqa
+lr: 1.0e-05
+grad_clip: 1.0
+micro_batch: 16

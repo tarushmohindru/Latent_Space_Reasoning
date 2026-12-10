@@ -36,6 +36,17 @@ def main(group):
             for lr in [1e-5, 3e-5]:
                 write(f"p2c-prosqa-{m}-lr{lr:.0e}-s0", method=m, data_dir="data/prosqa", seed=0, num_epochs=3,
                       lr=lr, grad_clip=1.0, latency_n=20)
+    elif group == "gsm8k_main":  # Coconut GSM8K protocol (args/gsm_*.yaml + paper: 6 CoT epochs before the curriculum)
+        base = dict(data_dir="data/gsm8k", lr=1e-5, grad_clip=1.0, micro_batch=32, c_thought=2, max_latent_stage=3,
+                    epochs_per_stage=3, num_epochs=25, max_new_tokens=64)
+        for seed in [0, 1, 2]:
+            write(f"p3-gsm8k-cot-s{seed}", method="cot", seed=seed, save_epochs=[6], **base)
+            for m in ["nocot", "enc_pause", "enc_coconut_nocurr"]:
+                write(f"p3-gsm8k-{m}-s{seed}", method=m, seed=seed, **base)
+            for m in ["enc_coconut", "dec_coconut", "enc_pause_curr", "enc_nothought", "enc_parallel"]:
+                extra = dict(grad_ckpt=True) if m == "enc_parallel" else {}
+                write(f"p3-gsm8k-{m}-s{seed}", method=m, seed=seed, init_from=f"checkpoints/p3-gsm8k-cot-s{seed}/epoch6.pt",
+                      start_epoch=6, stage0_epochs=6, **base, **extra)
     elif group.startswith("p3_"):  # Phase 3 main grid. usage: p3_<task>_<lr>  e.g. p3_prosqa_1e-05
         _, task, lr = group.split("_")
         lr = float(lr)

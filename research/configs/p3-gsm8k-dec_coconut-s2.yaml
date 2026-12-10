@@ -1,0 +1,15 @@
+run_id: p3-gsm8k-dec_coconut-s2
+method: dec_coconut
+seed: 2
+init_from: checkpoints/p3-gsm8k-cot-s2/epoch6.pt
+start_epoch: 6
+stage0_epochs: 6
+data_dir: data/gsm8k
+lr: 1.0e-05
+grad_clip: 1.0
+micro_batch: 32
+c_thought: 2
+max_latent_stage: 3
+epochs_per_stage: 3
+num_epochs: 25
+max_new_tokens: 64

@@ -6,3 +6,4 @@ __pycache__/
 *.safetensors
 data/gsm8k/raw/
 data/gsm8k/train.json
+research/results/.claims/

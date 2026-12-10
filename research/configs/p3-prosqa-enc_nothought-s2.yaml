@@ -1,0 +1,7 @@
+run_id: p3-prosqa-enc_nothought-s2
+method: enc_nothought
+seed: 2
+data_dir: data/prosqa
+lr: 1.0e-05
+grad_clip: 1.0
+micro_batch: 16

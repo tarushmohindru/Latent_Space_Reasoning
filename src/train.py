@@ -26,7 +26,8 @@ DEFAULTS = dict(
     lr=1e-4, weight_decay=0.01, batch_size=128, micro_batch=32, eval_batch=64,
     max_new_tokens=128, seed=0, train_size=None, val_size=None, test_size=None,
     n_slots_override=None, n_passes_parallel=None, init_from=None, start_epoch=0,
-    grad_clip=None, latency_n=100, eval_every=1, grad_ckpt=False, uniform_prob=0.0,
+    grad_clip=None, latency_n=100, eval_every=1, grad_ckpt=False, uniform_prob=0.0, stage0_epochs=None,
+    save_epochs=(),
 )
 
 
@@ -52,8 +53,14 @@ def set_seed(s):
 
 
 def scheduled_stage(cfg, epoch):
+    """Coconut schedule. stage0_epochs (GSM8K) lets the initial CoT stage last longer than later stages."""
     m = METHODS[cfg["method"]]
-    return epoch // cfg["epochs_per_stage"] if m["curriculum"] else 0
+    if not m["curriculum"]:
+        return 0
+    s0 = cfg.get("stage0_epochs")
+    if s0 is None:
+        return epoch // cfg["epochs_per_stage"]
+    return 0 if epoch < s0 else 1 + (epoch - s0) // cfg["epochs_per_stage"]
 
 
 def to_dev(b):
@@ -198,6 +205,8 @@ def main():
             if vm["acc"] > best["acc"]:
                 best = dict(acc=vm["acc"], epoch=epoch, stage=stage)
                 torch.save(model.state_dict(), os.path.join(ck_dir, "best.pt"))
+        if epoch + 1 in cfg["save_epochs"]:  # e.g. CoT checkpoint after 6 epochs to initialise GSM8K curriculum runs
+            torch.save(model.state_dict(), os.path.join(ck_dir, f"epoch{epoch + 1}.pt"))
         mfh.write(json.dumps(rec) + "\n")
         mfh.flush()
         log(json.dumps(rec), fh)

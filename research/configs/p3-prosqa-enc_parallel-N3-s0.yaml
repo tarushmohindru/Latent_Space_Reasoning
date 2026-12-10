@@ -1,0 +1,10 @@
+run_id: p3-prosqa-enc_parallel-N3-s0
+method: enc_parallel
+n_passes_parallel: 3
+grad_ckpt: true
+variant: N3
+data_dir: data/prosqa
+lr: 1.0e-05
+grad_clip: 1.0
+micro_batch: 16
+seed: 0
