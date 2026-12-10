@@ -1,0 +1,176 @@
+# DECISIONS
+
+One entry per decision. Format: date · decision · options considered · reason · what would make us reverse it.
+
+---
+
+## D0 — Sources read before design (2026-12-10)
+
+- **Coconut paper**, arXiv:2412.06769 (HTML v4). Key facts used below:
+  - Base model: GPT-2. lr 1e-4, effective batch 128.
+  - ProsQA/ProntoQA: c=1, 6 stages, 5 epochs per stage, 50 epochs total.
+  - GSM8K: c=2, 3 stages plus a final stage, initialised from a CoT checkpoint.
+  - The optimizer is reset at every stage. The checkpoint is chosen by validation accuracy.
+  - At test time, the number of thoughts matches the last training stage.
+  - Published GPT-2 accuracy on ProsQA: CoT 77.5±1.9, No-CoT 76.7±1.0, Coconut 97.0±0.3, Pause 75.9±0.7,
+    w/o-curriculum 76.1±0.2, w/o-thought 95.5±1.1, pause-as-thought 96.6±0.8.
+  - Important: on ProsQA, most of Coconut's gain is already obtained by the curriculum alone (w/o-thought,
+    pause-as-thought). Our controls must separate "latent feedback" from "curriculum".
+- **Official code**, facebookresearch/coconut @ 27273cb (`coconut.py`, `dataset.py`, `run.py`, `args/*.yaml`).
+  - A latent token's input embedding is the last-layer hidden state at the position before it. This takes
+    n_latent + 1 sequential forward passes.
+  - The training sequence is `Q <bot> <latent>×(k·c) <eot> steps[k:] ### answer <eos>`.
+  - Loss is computed on the remaining steps and the answer only.
+  - `pad_latent_to_max=True`: every example at stage k has min(k, max_stage)·c latents.
+  - New tokens are initialised from the embedding of "<<".
+- **T5Gemma model card** (google/t5gemma-s-s-prefixlm) and the transformers 5.27 implementation
+  (`modeling_t5gemma.py`):
+  - S-S size: 8-layer encoder and 8-layer decoder, d=512, vocab 256k, 312.5M parameters (mostly the two
+    131M-parameter embedding tables).
+  - Encoder and decoder embeddings are **not** shared. The decoder embedding is tied to the LM head.
+  - **Inputs are multiplied by √d** inside both stacks. Outputs pass through a final RMSNorm.
+  - Attention-logit softcap 50 and final-logit softcap 30, so eager attention is used.
+  - The encoder accepts `inputs_embeds` and a dict of precomputed 4D masks.
+  - The tokenizer adds no BOS/EOS. bos=2, eos=1, pad=0. Unused tokens `<unused0..98>` (ids 7..) exist.
+
+## D1 — How to put Coconut into a bidirectional encoder (2026-12-10) — **the key design problem**
+
+Coconut works because a decoder is autoregressive: thought i+1's input is thought i's output, giving a
+chain of k·c sequential passes ("depth through recurrence"). A T5Gemma encoder is bidirectional and runs
+once. Notation: Q = question tokens (with BOS), K = number of latent slots, N = number of encoder passes,
+L = encoder layers.
+
+### Option (a): parallel iterative refinement
+Append `<bot> s_1..s_K <eot>` to the encoder input and keep full bidirectional attention. Run N encoder
+passes. After each pass, every slot's input becomes its own last-layer output, scaled by 1/√d.
+- **Pros:** keeps the encoder's native bidirectional attention. All slots update together, so it is cheap
+  in wall-clock terms. It is simple to implement.
+- **Cons:** there is no order among thoughts, so "thought i = step i" alignment, which the curriculum and
+  the probing depend on, is lost. Q tokens attend to the slots, so the question encoding drifts between
+  passes. K and N are two separate knobs, and the curriculum has to choose how each grows with the stage.
+  This is closer to a looped or universal transformer than to Coconut.
+- **Cost:** N × encoder(|Q|+K+2).
+- **Faithfulness:** medium-low. It keeps "hidden state fed back as input" but loses the sequential chain.
+
+### Option (b): sequential latent slots with a causal mask on the slots only (prefix-LM mask in the encoder)
+The encoder input is `[BOS Q <bot>] l_1 .. l_K <eot>`, with this mask:
+- The prefix `[BOS Q <bot>]` attends bidirectionally to the prefix only. Encoding the question is
+  therefore exactly the pretrained bidirectional encoder.
+- l_i attends to the prefix and to l_1..l_i.
+- `<eot>` attends to everything.
+- In effect the encoder becomes a prefix-LM over [question | thoughts]. This matches T5Gemma's PrefixLM
+  adaptation objective.
+
+Each l_i's input embedding is the last-layer output at the preceding position (`<bot>` for l_1), scaled by
+1/√d. This is Coconut's rule exactly. It takes K+1 encoder passes. The decoder cross-attends to the whole
+final encoder output: question, thoughts and `<eot>`. It then generates only the remaining CoT steps and
+the answer, and only the answer in the final stage.
+- **Pros:** the most faithful mapping. Thought i depends only on the question and thoughts before i, so
+  "first k steps → first k·c thoughts" keeps its meaning, and probing thought i against step i or the BFS
+  frontier is well defined. The question encoding is unchanged from pretraining. N is tied to K
+  (N = K+1), the same as Coconut, so there is one knob.
+- **Cons:** sequential, needing K+1 passes. This implementation recomputes the whole sequence each pass
+  instead of caching question key/values, which costs about (K+1)× the encoder FLOPs. That is affordable
+  at |Q|≈310–500 tokens and K≤6. Causal attention among slots is new to the encoder, but the slot
+  positions are new anyway.
+- **Cost:** (K+1) × encoder(|Q|+K+2), plus one decoder pass. Caching could cut this to about
+  1 × encoder(|Q|) + K small passes. Not needed at this scale; logged in OPEN_QUESTIONS.
+- **Faithfulness:** high. The same recurrence and the same number of sequential passes as Coconut. The
+  only change is that the thoughts sit in the encoder and the decoder reads them through cross-attention.
+
+### Option (c): a small recurrent module on top of the encoder
+A new, small module (GRU or a 1–2 layer transformer) reads the encoder output and writes K latent
+vectors autoregressively. The decoder cross-attends to [encoder output ; latents].
+- **Pros:** cheap, and leaves the encoder untouched.
+- **Cons:** the "thoughts" are computed by new, randomly initialised parameters, not by the pretrained
+  network. Coconut's central idea is that the language model's own computation produces the thoughts.
+  It adds a parameter-count confound, and the module may simply act as a learned summary.
+- **Cost:** negligible compute, plus new parameters.
+- **Faithfulness:** low.
+
+### Decision
+**Main method: option (b).** It is the only option where Coconut's recurrence (last hidden state → next
+input, K+1 sequential passes, thought i ↔ step i under the curriculum) carries over unchanged. The
+bidirectional question encoding is kept, so the encoder's pretrained strength is not given up.
+
+**Option (a) is kept as an ablation** ("parallel refinement", N passes, bidirectional). It tests whether
+ordering and causality among thoughts matter. Option (c) is deferred and is the lowest priority. See
+OPEN_QUESTIONS.
+
+**Reverse if:** (b) cannot train stably, meaning loss spikes or divergence at stage transitions not fixed by
+the scale fix in D2, or if (a) clearly beats (b) at equal compute. In that case (a) becomes the main method
+and the probing analysis is redesigned around passes instead of positions.
+
+## D2 — Scale of the fed-back hidden state (2026-12-10)
+Both T5Gemma stacks multiply `inputs_embeds` by √d (=22.6) and end in RMSNorm. Coconut on GPT-2 feeds
+the post-ln_f hidden state in directly, with no scaling. **Decision:** feed `h / √d`, so that after the
+model's own normalizer the residual stream at layer 0 receives exactly `h`. Options considered: raw `h`
+(22.6× too large once the normalizer is applied), or a learned linear projection (adds parameters and moves
+away from Coconut).
+**Reverse if:** training is unstable or the norms do not match. This will be checked empirically: the norm
+of the fed-back vector against the norm of the token embedding × √d.
+
+## D3 — Special tokens (2026-12-10)
+`<bot>` = `<unused0>` (id 7), `<eot>` = `<unused1>` (8), `<latent>` = `<unused2>` (9), `<pause>` = `<unused3>` (10).
+Reusing unused ids avoids resizing the two 256k×512 embedding tables. Following Coconut, each is initialised
+from the embedding of `<<` (id 5539) in both the encoder and decoder embedding tables. The decoder
+table is tied to the LM head, as in GPT-2.
+**Reverse if:** never needed, since this is cosmetic.
+
+## D4 — Sequence formats (2026-12-10)
+- Encoder: `<bos> question\n [method-specific slots] <eos>`. BOS is added explicitly; the tokenizer adds none.
+- Decoder target: `steps[k:] joined by \n` + `\n### answer` + `<eos>`. Decoder input = `<bos>` + target[:-1]
+  (T5Gemma `_shift_right` convention). Answer extraction follows Coconut: the text after the last `#`, stripped.
+
+## D5 — Methods and controls (2026-12-10)
+All run on the same T5Gemma S-S model, with the same data, optimizer, batch, epoch budget and
+checkpoint selection.
+
+| id | where the "thinking" is | curriculum | feedback | maps to |
+|---|---|---|---|---|
+| `nocot` | none | no | – | baseline 1 |
+| `cot` | decoder writes the steps | no | – | baseline 2 |
+| `dec_coconut` | decoder latents, `<bot> l×k <eot>` at the start of the decoder | yes | yes | baseline 3 |
+| `enc_pause` | K `<pause>` slots in the encoder, prefix-LM mask, 1 pass | no | no | baseline 4 (pure compute/slots) |
+| `enc_coconut` | encoder latents, option (b) | yes | yes | **method** |
+| `enc_coconut_nocurr` | option (b), last stage only | no | yes | ablation: curriculum |
+| `enc_pause_curr` | `<pause>` slots in place of latents | yes | no | ablation: "pause as thought" (feedback vs curriculum) |
+| `enc_nothought` | curriculum, no slots (steps simply dropped) | yes | – | ablation: "w/o thought" (iCoT-like) |
+| `enc_parallel` | option (a), K slots and N passes, bidirectional | yes | yes | ablation: ordering |
+
+Reason: the paper's own ablations show that on ProsQA the curriculum explains most of the gain. Without
+`enc_pause_curr` and `enc_nothought`, a positive `enc_coconut` result would not support the claim of
+"latent reasoning".
+
+## D6 — Training recipe (2026-12-10)
+Copied from Coconut, `args/prosqa_coconut.yaml`:
+- AdamW, lr 1e-4, wd 0.01, effective batch 128 (micro-batch with accumulation), optimizer reset at each stage.
+- c=1, 6 stages, 5 epochs per stage, 50 epochs total. `pad_latent_to_max=True`.
+- Validation accuracy (greedy) every epoch; the best-validation checkpoint is evaluated on test.
+- Non-curriculum methods get the same 50 epochs and the same checkpoint selection.
+- bf16 autocast with fp32 master weights. Gradient checkpointing only if memory requires it.
+
+Deviations: a single GPU instead of 4 × A100, so accumulation is used. T5Gemma S-S instead of GPT-2.
+**Reverse if:** the per-run time estimate exceeds the budget. Then the epoch count is cut uniformly for
+**all** methods and logged here.
+
+## D7 — Task order (2026-12-10)
+ProsQA first: the data is in the Coconut repo, it is small, and it shows the largest Coconut effect.
+ProntoQA second: it must be generated with the official ProntoQA generator at the commit the paper used.
+GSM8K last and only if time allows: the 385k-example augmented training set × 25 epochs is likely over
+budget on one MIG slice. If run, it may use a subset, which must be logged.
+
+## D8 — Pre-registered falsification criteria (2026-12-10)
+Written before any results. The encoder-latent idea **fails** on a task if any of these hold
+(mean ± std over 3 seeds; "≈" means the difference is within one pooled std):
+- **F1:** `enc_coconut` ≤ `nocot` or ≈ `enc_pause` → no benefit beyond extra slots.
+- **F2:** `enc_coconut` ≈ `enc_pause_curr` or ≈ `enc_nothought` → the gain comes from the curriculum, not
+  from latent feedback. It is "reasoning in the curriculum", not in the latents.
+- **F3:** `enc_coconut` is clearly below `cot` and gives no token saving that compensates.
+- **F4:** accuracy does not increase with K. This tests whether the latents act as reasoning steps.
+- **F5 (intervention):** at test time, replacing the fed-back latents with (i) the `<latent>` constant
+  embedding, (ii) latents from a different question, or (iii) shuffled order leaves accuracy unchanged →
+  the decoder does not use the latent content.
+- **F6 (probing):** linear probes on the latent vectors do not decode the step-i node/frontier above a
+  question-only-encoding baseline.
+The idea is **supported** only if F1, F2, F5 and F6 all fail to trigger.
