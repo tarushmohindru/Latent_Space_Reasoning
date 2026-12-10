@@ -31,6 +31,11 @@ def main(group):
             write(f"p2b-prosqa-{m}-s0", method=m, data_dir="data/prosqa", seed=0, num_epochs=3, latency_n=20)
         write("p2b-prosqa-enc_coconut-s0", method="enc_coconut", data_dir="data/prosqa", seed=0, num_epochs=8,
               epochs_per_stage=1, latency_n=20)
+    elif group == "p2c_lr":  # D11: lr selection on baselines only
+        for m in ["nocot", "cot"]:
+            for lr in [1e-5, 3e-5]:
+                write(f"p2c-prosqa-{m}-lr{lr:.0e}-s0", method=m, data_dir="data/prosqa", seed=0, num_epochs=3,
+                      lr=lr, grad_clip=1.0, latency_n=20)
     else:
         raise SystemExit(f"unknown group {group}")
 

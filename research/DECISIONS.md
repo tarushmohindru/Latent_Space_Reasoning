@@ -201,3 +201,14 @@ answers True 4917 / False 5083. md5 of train/valid/test is recorded in `data/pro
 The generator seeds `random` and `numpy` with a fixed default (`--seed 62471893`), so these instances are very
 likely the paper's exact ones. This would only fail if Python or numpy RNG behaviour differs across versions.
 Not verified against the paper's files, which are not distributed.
+
+## D11 — Learning rate and clipping: a deviation from Coconut's 1e-4 (2026-12-10)
+Evidence: see EXPERIMENTS p2b. With lr 1e-4, T5Gemma-S collapses to a constant answer on ProsQA (validation about 0%), and fails
+to memorise 64 examples. My loss is verified equal to HF's.
+Decision: select the lr on **validation accuracy of the two baselines only** (nocot, cot), from {1e-5, 3e-5}, with 3 epochs
+each, then use it for **all** methods. Add grad-norm clipping at 1.0 for all methods, because the initial grad norm is about 2000 and
+optimizer resets at stage switches cause loss spikes (p2 tiny: 10 → 20 at stage 1). The method itself is not tuned. This avoids
+choosing a learning rate that favours encoder latents.
+Options: keep 1e-4 (fails), tune per method (unfair and expensive), warmup plus 1e-4 (untested, more knobs).
+Reverse if: the chosen lr makes a curriculum method diverge at stage switches. Then add a short warmup after each
+optimizer reset, for all curriculum methods, and log it.

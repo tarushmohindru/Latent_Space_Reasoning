@@ -1,0 +1,18 @@
+{
+ "status": "done",
+ "run_id": "p2b-prosqa-cot-s0",
+ "method": "cot",
+ "seed": 0,
+ "git_commit": "2c615eb",
+ "best_val_acc": 0.0033333333333333335,
+ "best_epoch": 1,
+ "best_stage": 0,
+ "n_slots_at_test": 0,
+ "test_acc": 0.004,
+ "test_avg_gen_tokens": 50.0,
+ "test_eval_wall_s": 7.466077566146851,
+ "latency_bs1_s": 0.5669040322303772,
+ "train_time_s": 450.3594515323639,
+ "train_peak_mem_gb": 21.50916290283203,
+ "eval_peak_mem_gb": 4.929603099822998
+}

@@ -1,0 +1,8 @@
+run_id: p2c-prosqa-nocot-lr1e-05-s0
+method: nocot
+data_dir: data/prosqa
+seed: 0
+num_epochs: 3
+lr: 1.0e-05
+grad_clip: 1.0
+latency_n: 20

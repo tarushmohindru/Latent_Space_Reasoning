@@ -1,0 +1,12 @@
+[09:55:54] run p2b-prosqa-nocot-s0 cfg={'model_id': 'google/t5gemma-s-s-prefixlm', 'c_thought': 1, 'max_latent_stage': 6, 'epochs_per_stage': 5, 'num_epochs': 3, 'lr': 0.0001, 'weight_decay': 0.01, 'batch_size': 128, 'micro_batch': 32, 'eval_batch': 64, 'max_new_tokens': 128, 'seed': 0, 'train_size': None, 'val_size': None, 'test_size': None, 'n_slots_override': None, 'n_passes_parallel': None, 'init_from': None, 'start_epoch': 0, 'grad_clip': None, 'latency_n': 20, 'eval_every': 1, 'grad_ckpt': False, 'run_id': 'p2b-prosqa-nocot-s0', 'method': 'nocot', 'data_dir': 'data/prosqa', 'git_commit': '52705e1'}
+[09:56:13] data: train=17886 val=300 test=500
+[09:57:30]   val sample idx=0 ok=False gold='Tom is a lempus.' text='### Sally is a yumpus.'
+[09:57:30]   val sample idx=1 ok=False gold='Sally is a worpus.' text='### Sally is a yumpus.'
+[09:57:31] {"epoch": 0, "stage": 0, "train_loss": 1.3100696689114375, "epoch_time_s": 73.72149062156677, "peak_mem_gb": 15.114644050598145, "val_acc": 0.0033333333333333335, "val_tokens": 9.0}
+[09:58:47]   val sample idx=0 ok=False gold='Tom is a lempus.' text='### Alex is a zumpus.'
+[09:58:47]   val sample idx=1 ok=False gold='Sally is a worpus.' text='### Alex is a zumpus.'
+[09:58:47] {"epoch": 1, "stage": 0, "train_loss": 0.7741013604327903, "epoch_time_s": 73.90416884422302, "peak_mem_gb": 15.13371753692627, "val_acc": 0.0, "val_tokens": 9.0}
+[10:00:01]   val sample idx=0 ok=False gold='Tom is a lempus.' text='### Wren is a zhorpus.'
+[10:00:01]   val sample idx=1 ok=False gold='Sally is a worpus.' text='### Wren is a zhorpus.'
+[10:00:01] {"epoch": 2, "stage": 0, "train_loss": 0.7725406952322276, "epoch_time_s": 72.7535400390625, "peak_mem_gb": 15.882468223571777, "val_acc": 0.0033333333333333335, "val_tokens": 9.0}
+[10:00:05] FINAL {"status": "done", "run_id": "p2b-prosqa-nocot-s0", "method": "nocot", "seed": 0, "git_commit": "52705e1", "best_val_acc": 0.0033333333333333335, "best_epoch": 0, "best_stage": 0, "n_slots_at_test": 0, "test_acc": 0.002, "test_avg_gen_tokens": 9.0, "test_eval_wall_s": 1.340604543685913, "latency_bs1_s": 0.09200668334960938, "train_time_s": 220.3791995048523, "train_peak_mem_gb": 15.882468223571777, "eval_peak_mem_gb": 4.929551601409912}

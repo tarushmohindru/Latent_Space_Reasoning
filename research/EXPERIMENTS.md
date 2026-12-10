@@ -36,3 +36,18 @@ Raw results: `results/<run_id>/` (metrics.jsonl, final.json, log.txt). Configs: 
   19.2 GB, down from 37 GB or more. Learning is not yet demonstrated (see p2b). The latency numbers come from
   untrained models, which mostly emit 128 tokens, so they mean nothing yet.
 
+## p2b-prosqa-{nocot,cot,enc_coconut}-s0 — FAILED (collapse at lr 1e-4), enc_coconut KILLED
+- commits 52705e1 (nocot), 2c615eb (cot, enc_coconut) · configs `configs/p2b-prosqa-*-s0.yaml` (full ProsQA, lr 1e-4 as in Coconut; nocot/cot 3 epochs)
+- Hypothesis: on full data, the baselines learn well above the 50% chance level within 3 epochs.
+- Result: **collapse**. nocot validation accuracy 0.3 / 0.0 / 0.3% over epochs 0–2, with train loss flat at 0.77, and the same answer for
+  every question ("### Alex is a zumpus."). cot validation 0.0 / 0.3 / 0.0%, loss flat at 0.41. enc_coconut was killed during epoch 0
+  once the cause was found. Throughput: nocot 74 s per epoch, cot 130–160 s per epoch.
+- Diagnosis (scratch tests, not runs; script at scratchpad `overfit.py`, logic reproduced in D11):
+  1. My loss equals the Hugging Face T5Gemma loss on the same batch (3.36295 for both), so this is not a loss or wiring bug.
+     My greedy decoding matches `model.generate` exactly on 3 prompts.
+  2. Memorising 64 examples in 150 steps: lr 1e-4 (clip 1.0, fp32) gets 28% with loss 0.28. lr 3e-5 (clip 1.0) gets 100% with loss < 1e-3 by
+     step 50. lr 1e-5 (no clip) gets 100%.
+  3. Initial gradient norm is about 1950.
+- Interpretation: Coconut's GPT-2 learning rate (1e-4) is too high for T5Gemma-S and collapses it to the mode answer. Retune (D11).
+  Raw files: `results/failed/p2b-*__lr1e-4_collapse/`.
+
