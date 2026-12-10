@@ -192,3 +192,11 @@ memory, not time), smaller micro-batch (slower).
 Reason: memory and time. It also makes the wall-clock comparison fair to the method.
 Reverse if: the equality test ever fails.
 `enc_parallel` (option a) cannot be cached because it is bidirectional, so it uses gradient checkpointing (`grad_ckpt: true`).
+
+## D10 — ProntoQA data (2026-12-10)
+Generated with the official ProntoQA repo at the commit Coconut names (f0145b8), using the exact command from the
+Coconut README (5-hop, fictional ontology, random ordering, 10,000 trials). It was then preprocessed with logic
+identical to `coconut/preprocessing/prontoqa.py` (9000/200/800 split). Result: 10,000 examples, all with 6 steps,
+answers True 4917 / False 5083. md5 of train/valid/test is recorded in `data/prontoqa/MD5`.
+Caveat: the instances are probably not the paper's exact ones (the generator's seed handling was not verified to
+match), but the distribution and settings are the same. Published numbers are therefore reference points, not exact targets.

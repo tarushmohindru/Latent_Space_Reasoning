@@ -5,3 +5,6 @@ W1210 09:56:00.591000 288535 torch/utils/_pytree.py:630] <enum 'ScaleCalculation
 [09:56:13] data: train=17886 val=300 test=500
 Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 2201.90it/s]
 Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 2461.08it/s]
+[09:57:30]   val sample idx=0 ok=False gold='Tom is a lempus.' text='### Sally is a yumpus.'
+[09:57:30]   val sample idx=1 ok=False gold='Sally is a worpus.' text='### Sally is a yumpus.'
+[09:57:31] {"epoch": 0, "stage": 0, "train_loss": 1.3100696689114375, "epoch_time_s": 73.72149062156677, "peak_mem_gb": 15.114644050598145, "val_acc": 0.0033333333333333335, "val_tokens": 9.0}

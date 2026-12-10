@@ -164,7 +164,7 @@ class LatentT5(nn.Module):
             logits = torch.tanh(logits / self.softcap) * self.softcap
         return logits
 
-    def _dec_latent_embeds(self, dec_emb, enc_h, enc_attn, K, s0, trace=None):
+    def _dec_latent_embeds(self, dec_emb, enc_h, enc_attn, K, s0, trace=None, intervene=None, batch=None):
         """Decoder-side Coconut feedback on positions s0..s0+K-1 (uniform across batch). K passes."""
         for i in range(K):
             h = self.dec(
@@ -172,6 +172,8 @@ class LatentT5(nn.Module):
                 use_cache=False,
             ).last_hidden_state
             src = h[:, -1]
+            if intervene is not None:
+                src = intervene(i, src, batch)
             if trace is not None:
                 trace.append(src)
             idx = torch.full((dec_emb.shape[0],), s0 + i, device=dec_emb.device)
@@ -202,7 +204,8 @@ class LatentT5(nn.Module):
         dec_emb = self.dec.embed_tokens(batch["dec_prefix"])
         K = batch["n_slots"]
         if self.spec["loc"] == "dec" and self.spec["slot"] == "latent" and K > 0:
-            dec_emb = self._dec_latent_embeds(dec_emb, enc_h, enc_attn, K, batch["dec_slot_start"])
+            dec_emb = self._dec_latent_embeds(dec_emb, enc_h, enc_attn, K, batch["dec_slot_start"],
+                                              intervene=intervene, batch=batch)
         B = dec_emb.shape[0]
         cache = EncoderDecoderCache(DynamicCache(config=self.dec.config), DynamicCache())
         out = self.dec(
@@ -228,3 +231,14 @@ class LatentT5(nn.Module):
             cache = out.cache
             nxt = self._logits(out.last_hidden_state[:, -1]).argmax(-1)
         return gen
+
+    @torch.no_grad()
+    def latent_trace(self, batch):
+        """Clean fed-back latent vectors, list of K tensors (B,d), for encoder- or decoder-side Coconut."""
+        if self.spec["loc"] == "enc":
+            return self.encode(batch, return_trace=True)[2]
+        enc_h, enc_attn = self.encode(batch)
+        trace = []
+        dec_emb = self.dec.embed_tokens(batch["dec_prefix"])
+        self._dec_latent_embeds(dec_emb, enc_h, enc_attn, batch["n_slots"], batch["dec_slot_start"], trace=trace)
+        return trace
