@@ -1,0 +1,22 @@
+{
+ "status": "done",
+ "run_id": "p3-prosqa-nocot-s0",
+ "method": "nocot",
+ "seed": 0,
+ "git_commit": "59339d6",
+ "best_val_acc": 0.9466666666666667,
+ "best_epoch": 36,
+ "best_stage": 0,
+ "n_slots_at_test": 0,
+ "best_any_stage_val_acc": 0.9466666666666667,
+ "best_any_stage_epoch": 36,
+ "best_any_stage_stage": 0,
+ "selection": "latent_only",
+ "test_acc": 0.918,
+ "test_avg_gen_tokens": 8.434,
+ "test_eval_wall_s": 1.400507926940918,
+ "latency_bs1_s": 0.08926726818084717,
+ "train_time_s": 2957.6508378982544,
+ "train_peak_mem_gb": 15.933162212371826,
+ "eval_peak_mem_gb": 4.9296345710754395
+}

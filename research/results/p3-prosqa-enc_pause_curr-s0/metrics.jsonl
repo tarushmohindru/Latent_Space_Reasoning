@@ -1,0 +1,11 @@
+{"epoch": 0, "stage": 0, "train_loss": 0.11639515922633074, "epoch_time_s": 80.03539109230042, "peak_mem_gb": 20.31831979751587, "val_acc": 0.9133333333333333, "val_tokens": 47.83}
+{"epoch": 1, "stage": 0, "train_loss": 0.027157750283909397, "epoch_time_s": 79.67066621780396, "peak_mem_gb": 20.31831979751587, "val_acc": 0.95, "val_tokens": 48.01}
+{"epoch": 2, "stage": 0, "train_loss": 0.024155692472280884, "epoch_time_s": 79.65740275382996, "peak_mem_gb": 20.31831979751587, "val_acc": 0.92, "val_tokens": 50.123333333333335}
+{"epoch": 3, "stage": 0, "train_loss": 0.01816558812733253, "epoch_time_s": 80.15382504463196, "peak_mem_gb": 20.31831979751587, "val_acc": 0.9866666666666667, "val_tokens": 43.68333333333333}
+{"epoch": 4, "stage": 0, "train_loss": 0.013410848075580618, "epoch_time_s": 79.4924488067627, "peak_mem_gb": 20.31831979751587, "val_acc": 0.98, "val_tokens": 44.446666666666665}
+{"epoch": 5, "stage": 1, "train_loss": 0.01744384881923698, "epoch_time_s": 75.84752178192139, "peak_mem_gb": 20.31831979751587, "val_acc": 0.9933333333333333, "val_tokens": 36.14666666666667}
+{"epoch": 6, "stage": 1, "train_loss": 0.012323551866465809, "epoch_time_s": 75.75572896003723, "peak_mem_gb": 20.31831979751587, "val_acc": 0.9866666666666667, "val_tokens": 36.48}
+{"epoch": 7, "stage": 1, "train_loss": 0.010779742169825357, "epoch_time_s": 75.80495071411133, "peak_mem_gb": 20.31831979751587, "val_acc": 1.0, "val_tokens": 36.02333333333333}
+{"epoch": 8, "stage": 1, "train_loss": 0.008857408811797243, "epoch_time_s": 75.72490096092224, "peak_mem_gb": 20.31831979751587, "val_acc": 0.9966666666666667, "val_tokens": 35.99333333333333}
+{"epoch": 9, "stage": 1, "train_loss": 0.007649057731365582, "epoch_time_s": 75.70234870910645, "peak_mem_gb": 20.31831979751587, "val_acc": 0.9933333333333333, "val_tokens": 35.86666666666667}
+{"epoch": 10, "stage": 2, "train_loss": 0.018162991599734182, "epoch_time_s": 69.96648049354553, "peak_mem_gb": 20.31831979751587, "val_acc": 0.9966666666666667, "val_tokens": 26.153333333333332}
