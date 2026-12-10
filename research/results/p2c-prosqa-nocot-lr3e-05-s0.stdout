@@ -1,0 +1,16 @@
+[10:13:54] run p2c-prosqa-nocot-lr3e-05-s0 cfg={'model_id': 'google/t5gemma-s-s-prefixlm', 'c_thought': 1, 'max_latent_stage': 6, 'epochs_per_stage': 5, 'num_epochs': 3, 'lr': 3e-05, 'weight_decay': 0.01, 'batch_size': 128, 'micro_batch': 32, 'eval_batch': 64, 'max_new_tokens': 128, 'seed': 0, 'train_size': None, 'val_size': None, 'test_size': None, 'n_slots_override': None, 'n_passes_parallel': None, 'init_from': None, 'start_epoch': 0, 'grad_clip': 1.0, 'latency_n': 20, 'eval_every': 1, 'grad_ckpt': False, 'uniform_prob': 0.0, 'run_id': 'p2c-prosqa-nocot-lr3e-05-s0', 'method': 'nocot', 'data_dir': 'data/prosqa', 'git_commit': '3ed2b28'}
+W1210 10:13:58.798000 395371 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1210 10:13:58.821000 395371 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+Loading weights:   0%|          | 0/228 [00:00<?, ?it/s]Loading weights:   0%|          | 1/228 [00:00<00:40,  5.63it/s]Loading weights:  61%|██████    | 139/228 [00:00<00:00, 405.48it/s]Loading weights: 100%|██████████| 228/228 [00:00<00:00, 572.17it/s]
+[10:14:12] data: train=17886 val=300 test=500
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 2222.40it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 2522.51it/s]
+[10:15:38]   val sample idx=0 ok=False gold='Tom is a lempus.' text='### Tom is a scrompus.'
+[10:15:38]   val sample idx=1 ok=True gold='Sally is a worpus.' text='### Sally is a worpus.'
+[10:15:40] {"epoch": 0, "stage": 0, "train_loss": 0.31965188455496363, "epoch_time_s": 83.2178361415863, "peak_mem_gb": 14.843672275543213, "val_acc": 0.5433333333333333, "val_tokens": 8.583333333333334}
+[10:17:08]   val sample idx=0 ok=False gold='Tom is a lempus.' text='### Tom is a scrompus.'
+[10:17:08]   val sample idx=1 ok=True gold='Sally is a worpus.' text='### Sally is a worpus.'
+[10:17:10] {"epoch": 1, "stage": 0, "train_loss": 0.09013366497959775, "epoch_time_s": 86.19865417480469, "peak_mem_gb": 15.901999473571777, "val_acc": 0.63, "val_tokens": 8.44}
+[10:18:24]   val sample idx=0 ok=False gold='Tom is a lempus.' text='### Tom is a scrompus.'
+[10:18:24]   val sample idx=1 ok=True gold='Sally is a worpus.' text='### Sally is a worpus.'
+[10:18:24] {"epoch": 2, "stage": 0, "train_loss": 0.09643202735534294, "epoch_time_s": 73.17613124847412, "peak_mem_gb": 15.901999473571777, "val_acc": 0.6133333333333333, "val_tokens": 8.546666666666667}

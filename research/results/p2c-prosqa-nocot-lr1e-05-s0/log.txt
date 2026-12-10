@@ -1,2 +1,12 @@
 [10:09:20] run p2c-prosqa-nocot-lr1e-05-s0 cfg={'model_id': 'google/t5gemma-s-s-prefixlm', 'c_thought': 1, 'max_latent_stage': 6, 'epochs_per_stage': 5, 'num_epochs': 3, 'lr': 1e-05, 'weight_decay': 0.01, 'batch_size': 128, 'micro_batch': 32, 'eval_batch': 64, 'max_new_tokens': 128, 'seed': 0, 'train_size': None, 'val_size': None, 'test_size': None, 'n_slots_override': None, 'n_passes_parallel': None, 'init_from': None, 'start_epoch': 0, 'grad_clip': 1.0, 'latency_n': 20, 'eval_every': 1, 'grad_ckpt': False, 'uniform_prob': 0.0, 'run_id': 'p2c-prosqa-nocot-lr1e-05-s0', 'method': 'nocot', 'data_dir': 'data/prosqa', 'git_commit': 'd6e0eef'}
 [10:09:33] data: train=17886 val=300 test=500
+[10:10:51]   val sample idx=0 ok=False gold='Tom is a lempus.' text='### Tom is a scrompus.'
+[10:10:51]   val sample idx=1 ok=True gold='Sally is a worpus.' text='### Sally is a worpus.'
+[10:10:52] {"epoch": 0, "stage": 0, "train_loss": 0.15008196393810946, "epoch_time_s": 74.25370693206787, "peak_mem_gb": 14.843672275543213, "val_acc": 0.7733333333333333, "val_tokens": 8.473333333333333}
+[10:12:18]   val sample idx=0 ok=False gold='Tom is a lempus.' text='### Tom is a scrompus.'
+[10:12:18]   val sample idx=1 ok=True gold='Sally is a worpus.' text='### Sally is a worpus.'
+[10:12:20] {"epoch": 1, "stage": 0, "train_loss": 0.04908733590371067, "epoch_time_s": 84.58129119873047, "peak_mem_gb": 15.901999473571777, "val_acc": 0.85, "val_tokens": 8.463333333333333}
+[10:13:44]   val sample idx=0 ok=True gold='Tom is a lempus.' text='### Tom is a lempus.'
+[10:13:44]   val sample idx=1 ok=True gold='Sally is a worpus.' text='### Sally is a worpus.'
+[10:13:46] {"epoch": 2, "stage": 0, "train_loss": 0.0340793947064466, "epoch_time_s": 82.36551785469055, "peak_mem_gb": 15.901999473571777, "val_acc": 0.88, "val_tokens": 8.456666666666667}
+[10:13:50] FINAL {"status": "done", "run_id": "p2c-prosqa-nocot-lr1e-05-s0", "method": "nocot", "seed": 0, "git_commit": "d6e0eef", "best_val_acc": 0.88, "best_epoch": 2, "best_stage": 0, "n_slots_at_test": 0, "test_acc": 0.858, "test_avg_gen_tokens": 8.452, "test_eval_wall_s": 1.530510425567627, "latency_bs1_s": 0.09707666635513305, "train_time_s": 241.2005159854889, "train_peak_mem_gb": 15.901999473571777, "eval_peak_mem_gb": 4.929563045501709}

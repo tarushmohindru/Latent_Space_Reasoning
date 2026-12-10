@@ -36,6 +36,27 @@ def main(group):
             for lr in [1e-5, 3e-5]:
                 write(f"p2c-prosqa-{m}-lr{lr:.0e}-s0", method=m, data_dir="data/prosqa", seed=0, num_epochs=3,
                       lr=lr, grad_clip=1.0, latency_n=20)
+    elif group.startswith("p3_"):  # Phase 3 main grid. usage: p3_<task>_<lr>  e.g. p3_prosqa_1e-05
+        _, task, lr = group.split("_")
+        lr = float(lr)
+        base = dict(data_dir=f"data/{task}", lr=lr, grad_clip=1.0, micro_batch=16)
+        if task == "prontoqa":
+            base.update(max_latent_stage=6, c_thought=1, epochs_per_stage=5, num_epochs=50)
+        for seed in [0, 1, 2]:
+            for m in ALL:
+                extra = dict(grad_ckpt=True) if m == "enc_parallel" else {}
+                write(f"p3-{task}-{m}-s{seed}", method=m, seed=seed, **base, **extra)
+    elif group.startswith("p3k_"):  # K / N study + Coconut-style analysis models (uniform_prob 0.3), seed 0
+        _, task, lr = group.split("_")
+        base = dict(data_dir=f"data/{task}", lr=float(lr), grad_clip=1.0, micro_batch=16, seed=0)
+        for K in [1, 3, 12]:
+            write(f"p3-{task}-enc_pause-K{K}-s0", method="enc_pause", n_slots_override=K, variant=f"K{K}", **base)
+        write(f"p3-{task}-enc_coconut-c2-s0", method="enc_coconut", c_thought=2, variant="c2", **base)
+        for N in [3, 13]:
+            write(f"p3-{task}-enc_parallel-N{N}-s0", method="enc_parallel", n_passes_parallel=N, grad_ckpt=True,
+                  variant=f"N{N}", **base)
+        for m in ["enc_coconut", "dec_coconut"]:
+            write(f"p3-{task}-{m}-mix-s0", method=m, uniform_prob=0.3, variant="mix", **base)
     else:
         raise SystemExit(f"unknown group {group}")
 

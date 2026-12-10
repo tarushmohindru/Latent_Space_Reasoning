@@ -4,3 +4,5 @@ checkpoints/
 __pycache__/
 *.pt
 *.safetensors
+data/gsm8k/raw/
+data/gsm8k/train.json

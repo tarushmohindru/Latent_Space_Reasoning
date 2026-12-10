@@ -1,0 +1,18 @@
+{
+ "status": "done",
+ "run_id": "p2c-prosqa-nocot-lr1e-05-s0",
+ "method": "nocot",
+ "seed": 0,
+ "git_commit": "d6e0eef",
+ "best_val_acc": 0.88,
+ "best_epoch": 2,
+ "best_stage": 0,
+ "n_slots_at_test": 0,
+ "test_acc": 0.858,
+ "test_avg_gen_tokens": 8.452,
+ "test_eval_wall_s": 1.530510425567627,
+ "latency_bs1_s": 0.09707666635513305,
+ "train_time_s": 241.2005159854889,
+ "train_peak_mem_gb": 15.901999473571777,
+ "eval_peak_mem_gb": 4.929563045501709
+}
