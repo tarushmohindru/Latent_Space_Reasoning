@@ -5,3 +5,13 @@ W1210 10:24:00.555000 471011 torch/utils/_pytree.py:630] <enum 'ScaleCalculation
 [10:24:13] data: train=17886 val=300 test=500
 Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 2137.77it/s]
 Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 2550.70it/s]
+[10:25:46]   val sample idx=0 ok=False gold='Tom is a lempus.' text='Tom is a shumpus.\nEvery shumpus is a shumpus.\nEvery shumpus is a lempus.\nEvery lempus is a scrompus.\n### Tom is a scrompus.'
+[10:25:46]   val sample idx=1 ok=False gold='Sally is a worpus.' text='Sally is a rompus.\nEvery rompus is a rompus.\nEvery rompus is a fompus.\nEvery fompus is a fompus.\n### Sally is a fompus.'
+[10:25:47] {"epoch": 0, "stage": 0, "train_loss": 0.5520603206801713, "epoch_time_s": 87.08925747871399, "peak_mem_gb": 20.48889970779419, "val_acc": 0.4666666666666667, "val_tokens": 44.85333333333333}
+[10:27:51]   val sample idx=0 ok=True gold='Tom is a lempus.' text='Tom is a terpus.\nEvery terpus is a shumpus.\nEvery shumpus is a lempus.\n### Tom is a lempus.'
+[10:27:51]   val sample idx=1 ok=True gold='Sally is a worpus.' text='Sally is a zhorpus.\nEvery zhorpus is a zhorpus.\nEvery zhorpus is a worpus.\n### Sally is a worpus.'
+[10:27:52] {"epoch": 1, "stage": 0, "train_loss": 0.2474073760997844, "epoch_time_s": 118.56185555458069, "peak_mem_gb": 21.50916290283203, "val_acc": 0.4866666666666667, "val_tokens": 36.54}
+[10:30:49]   val sample idx=0 ok=False gold='Tom is a lempus.' text='Tom is a shumpus.\nEvery shumpus is a rorpus.\nEvery rorpus is a scrompus.\n### Tom is a scrompus.'
+[10:30:49]   val sample idx=1 ok=True gold='Sally is a worpus.' text='Sally is a wumpus.\nEvery wumpus is a vumpus.\nEvery vumpus is a worpus.\n### Sally is a worpus.'
+[10:30:51] {"epoch": 2, "stage": 0, "train_loss": 0.2139510678423965, "epoch_time_s": 173.25369381904602, "peak_mem_gb": 21.50916290283203, "val_acc": 0.5133333333333333, "val_tokens": 36.873333333333335}
+[10:31:10] FINAL {"status": "done", "run_id": "p2c-prosqa-cot-lr3e-05-s0", "method": "cot", "seed": 0, "git_commit": "bca1676", "best_val_acc": 0.5133333333333333, "best_epoch": 2, "best_stage": 0, "n_slots_at_test": 0, "test_acc": 0.546, "test_avg_gen_tokens": 36.89, "test_eval_wall_s": 6.878780126571655, "latency_bs1_s": 0.5138637781143188, "train_time_s": 378.9048068523407, "train_peak_mem_gb": 21.50916290283203, "eval_peak_mem_gb": 4.929603099822998}

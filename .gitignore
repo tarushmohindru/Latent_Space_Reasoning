@@ -7,3 +7,5 @@ __pycache__/
 data/gsm8k/raw/
 data/gsm8k/train.json
 research/results/.claims/
+data/mult*/raw/
+data/mult*/train.json

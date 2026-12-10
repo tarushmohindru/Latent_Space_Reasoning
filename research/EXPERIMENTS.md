@@ -51,3 +51,26 @@ Raw results: `results/<run_id>/` (metrics.jsonl, final.json, log.txt). Configs: 
 - Interpretation: Coconut's GPT-2 learning rate (1e-4) is too high for T5Gemma-S and collapses it to the mode answer. Retune (D11).
   Raw files: `results/failed/p2b-*__lr1e-4_collapse/`.
 
+## p2c lr sweep: p2c-prosqa-{nocot,cot}-lr{1e-05,3e-05}-s0 — DONE (D11 selection)
+- commits d6e0eef / later · configs `configs/p2c-*.yaml`: full ProsQA, 3 epochs, grad clip 1.0, micro-batch 32
+- Hypothesis: a lower lr than Coconut's 1e-4 avoids the collapse, and the baselines learn well above 50%.
+- Result (best val → test at the best epoch):
+
+| run | best val % | test % | gen tokens |
+|---|---|---|---|
+| nocot lr 1e-5 | 88.0 | 85.8 | 8.5 |
+| nocot lr 3e-5 | 63.0 | 55.6 | 8.4 |
+| cot lr 1e-5 | 98.7 (epoch 1) | 95.6 | 45.5 |
+| cot lr 3e-5 | 51.3 | 54.6 | 36.9 |
+
+- Interpretation: **lr 1e-5 is chosen for all methods** and is better on both baselines by more than 25 points. At 3e-5, CoT is also
+  unstable. T5Gemma-S beats GPT-2 on ProsQA by a lot (GPT-2 published: No-CoT 76.7, CoT 77.5), and CoT is near the ceiling after 2 epochs.
+  This is a ceiling risk (OPEN_QUESTIONS), and it motivates adding GSM8K and multiplication (D12).
+  Note: the cot-3e-5 run overlapped worker 1's start, so its timing is not clean. Accuracy is unaffected.
+
+## p3-gsm8k-cot-s0 (attempt 1) — FAILED (OOM, scheduling error)
+- commit 0b2aac5 · config `configs/p3-gsm8k-cot-s0.yaml`
+- Out of memory in its first epoch: it was started while the p2c cot run (about 21 GB) was still on the GPU. Not a property of the method.
+  Archived at `results/failed/p3-gsm8k-cot-s0__oom_concurrent/`, and its claim was released so the pool reruns it.
+  Lesson: at most 2 workers, and never start a pool worker while another job is running.
+

@@ -40,21 +40,23 @@ class Tok:
 
 
 def load_split(path, tok: Tok, max_size=None):
+    """Batched tokenisation (identical ids to per-string encode; checked on the first example)."""
     data = json.load(open(path))
     if max_size:
         data = data[:max_size]
-    out = []
+    qs = tok.tk([d["question"] + "\n" for d in data], add_special_tokens=False)["input_ids"]
+    flat = [s + "\n" for d in data for s in d["steps"]]
+    st = tok.tk(flat, add_special_tokens=False)["input_ids"] if flat else []
+    ans = tok.tk(["### " + d["answer"] for d in data], add_special_tokens=False)["input_ids"]
+    out, k = [], 0
     for i, d in enumerate(data):
-        out.append(
-            dict(
-                idx=i,
-                q=tok.enc(d["question"] + "\n"),
-                steps=[tok.enc(s + "\n") for s in d["steps"]],
-                ans=tok.enc("### " + d["answer"]),
-                answer=d["answer"].replace(",", "").strip(),
-                raw=d,
-            )
-        )
+        n = len(d["steps"])
+        out.append(dict(idx=i, q=qs[i], steps=st[k : k + n], ans=ans[i],
+                        answer=d["answer"].replace(",", "").strip(), raw=d))
+        k += n
+    d0 = data[0]
+    assert out[0]["q"] == tok.enc(d0["question"] + "\n") and out[0]["ans"] == tok.enc("### " + d0["answer"])
+    assert [tok.enc(s + "\n") for s in d0["steps"]] == out[0]["steps"]
     return out
 
 
