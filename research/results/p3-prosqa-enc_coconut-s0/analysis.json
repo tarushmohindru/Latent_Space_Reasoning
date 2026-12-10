@@ -6,75 +6,89 @@
  "reference": {
   "acc": 0.996,
   "avg_tokens": 8.442,
-  "n_slots": 6
+  "n_slots": 6,
+  "tf_loss": 0.004544975832017371
  },
  "k_sweep": {
   "0": {
    "acc": 0.996,
    "avg_tokens": 8.442,
-   "n_slots": 0
+   "n_slots": 0,
+   "tf_loss": 4.533045108795166
   },
   "1": {
    "acc": 0.996,
    "avg_tokens": 8.442,
-   "n_slots": 1
+   "n_slots": 1,
+   "tf_loss": 4.15197151184082
   },
   "2": {
    "acc": 0.996,
    "avg_tokens": 8.442,
-   "n_slots": 2
+   "n_slots": 2,
+   "tf_loss": 3.472240375518799
   },
   "3": {
    "acc": 0.996,
    "avg_tokens": 8.442,
-   "n_slots": 3
+   "n_slots": 3,
+   "tf_loss": 2.2254077072143557
   },
   "4": {
    "acc": 0.996,
    "avg_tokens": 8.442,
-   "n_slots": 4
+   "n_slots": 4,
+   "tf_loss": 0.64918523311615
   },
   "5": {
    "acc": 0.996,
    "avg_tokens": 8.442,
-   "n_slots": 5
+   "n_slots": 5,
+   "tf_loss": 0.08467850906960667
   },
   "6": {
    "acc": 0.996,
    "avg_tokens": 8.442,
-   "n_slots": 6
+   "n_slots": 6,
+   "tf_loss": 0.004544975832017371
   }
  },
  "interventions": {
   "constant": {
    "acc": 0.996,
    "avg_tokens": 8.442,
-   "n_slots": 6
+   "n_slots": 6,
+   "tf_loss": 0.004532941530385869
   },
   "zero": {
    "acc": 0.996,
    "avg_tokens": 8.442,
-   "n_slots": 6
+   "n_slots": 6,
+   "tf_loss": 0.004573249302353361
   },
   "swap": {
    "acc": 0.996,
    "avg_tokens": 8.442,
-   "n_slots": 6
+   "n_slots": 6,
+   "tf_loss": 0.004539087718047085
   },
   "reverse": {
    "acc": 0.996,
    "avg_tokens": 8.442,
-   "n_slots": 6
+   "n_slots": 6,
+   "tf_loss": 0.004535685876981006
   },
   "shuffle": {
    "acc": 0.996,
    "avg_tokens": 8.442,
-   "n_slots": 6
+   "n_slots": 6,
+   "tf_loss": 0.004524986307020299
   },
   "first_only": {
    "acc": 0.996,
    "avg_tokens": 8.442,
-   "n_slots": 6
+   "n_slots": 6,
+   "tf_loss": 0.0045461086463765244
   }
  }
 }

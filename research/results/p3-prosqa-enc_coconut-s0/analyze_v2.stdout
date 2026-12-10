@@ -1,0 +1,17 @@
+W1210 17:19:48.171000 900626 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1210 17:19:48.193000 900626 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+Loading weights:   0%|          | 0/228 [00:00<?, ?it/s]Loading weights:   0%|          | 1/228 [00:00<00:49,  4.55it/s]Loading weights:  61%|██████    | 139/228 [00:00<00:00, 304.92it/s]Loading weights: 100%|██████████| 228/228 [00:00<00:00, 432.79it/s]
+reference {'acc': 0.996, 'avg_tokens': 8.442, 'n_slots': 6, 'tf_loss': 0.004544975832017371}
+k 0 {'acc': 0.996, 'avg_tokens': 8.442, 'n_slots': 0, 'tf_loss': 4.533045108795166}
+k 1 {'acc': 0.996, 'avg_tokens': 8.442, 'n_slots': 1, 'tf_loss': 4.15197151184082}
+k 2 {'acc': 0.996, 'avg_tokens': 8.442, 'n_slots': 2, 'tf_loss': 3.472240375518799}
+k 3 {'acc': 0.996, 'avg_tokens': 8.442, 'n_slots': 3, 'tf_loss': 2.2254077072143557}
+k 4 {'acc': 0.996, 'avg_tokens': 8.442, 'n_slots': 4, 'tf_loss': 0.64918523311615}
+k 5 {'acc': 0.996, 'avg_tokens': 8.442, 'n_slots': 5, 'tf_loss': 0.08467850906960667}
+k 6 {'acc': 0.996, 'avg_tokens': 8.442, 'n_slots': 6, 'tf_loss': 0.004544975832017371}
+intervention constant {'acc': 0.996, 'avg_tokens': 8.442, 'n_slots': 6, 'tf_loss': 0.004532941530385869}
+intervention zero {'acc': 0.996, 'avg_tokens': 8.442, 'n_slots': 6, 'tf_loss': 0.004573249302353361}
+intervention swap {'acc': 0.996, 'avg_tokens': 8.442, 'n_slots': 6, 'tf_loss': 0.004539087718047085}
+intervention reverse {'acc': 0.996, 'avg_tokens': 8.442, 'n_slots': 6, 'tf_loss': 0.004535685876981006}
+intervention shuffle {'acc': 0.996, 'avg_tokens': 8.442, 'n_slots': 6, 'tf_loss': 0.004524986307020299}
+intervention first_only {'acc': 0.996, 'avg_tokens': 8.442, 'n_slots': 6, 'tf_loss': 0.0045461086463765244}

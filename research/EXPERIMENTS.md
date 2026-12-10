@@ -102,3 +102,7 @@ Raw results: `results/<run_id>/` (metrics.jsonl, final.json, log.txt). Configs: 
 - Curve: 91.3% validation at epoch 0 (full CoT, 47.8 tokens); 98–100% at every stage; 97.7–100% in every fully latent epoch (30–49).
 - Interpretation pending the controls (enc_pause_curr, enc_nothought: F2) and the analyses (k-sweep, interventions F5, probes F6).
 
+## Analysis v2 of p3-prosqa-enc_coconut-s0 (teacher-forced loss added, D17)
+- Interventions: answer loss 0.00452–0.00457 against 0.00454 reference (within ±0.7%). This confirms the latents are unused. v1 is kept as `analysis_v1.json`.
+- k-sweep loss rises at k<6 (4.53 at k=0) only because the target there includes language steps the model no longer writes. Generation is unchanged.
+
