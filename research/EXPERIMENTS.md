@@ -83,3 +83,12 @@ Raw results: `results/<run_id>/` (metrics.jsonl, final.json, log.txt). Configs: 
   Archived: `results/failed/p3-prosqa-enc_coconut-s0__killed_ckpt_selection/`.
 - Side observation: even at stage 2 (first 2 steps as latents) the model keeps 99.7% validation, so it handles 2 thoughts without loss.
 
+## p3-gsm8k-cot-s0 (attempt 2) — KILLED at epoch 2 to restart on the D16 speed path
+- commit 63f551f · eager, micro-batch 32, no bucketing, 2 concurrent jobs: epoch time 2048 s; validation 36.8% after epoch 0 (GPT-2 CoT final: 42.9).
+- Killed so that every GSM8K run shares one code path (D16), and because the restart is faster overall.
+  Archived: `results/failed/p3-gsm8k-cot-s0__killed_preD16/`.
+
+## Benchmark pauses (2026-12-10 11:52–11:54 and about 12:00)
+- p3-prosqa-nocot-s0 and p3-gsm8k-cot-s0 were paused (SIGSTOP) for about 2 min each while `scripts/bench_speed.py` ran (D16). Their epoch times
+  around those minutes include the pause.
+
