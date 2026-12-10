@@ -1,3 +1,5 @@
 === p2c-prosqa-nocot-lr1e-05-s0 Thu Dec 10 10:09:18 UTC 2026
 [10:13:50] FINAL {"status": "done", "run_id": "p2c-prosqa-nocot-lr1e-05-s0", "method": "nocot", "seed": 0, "git_commit": "d6e0eef", "best_val_acc": 0.88, "best_epoch": 2, "best_stage": 0, "n_slots_at_test": 0, "test_acc": 0.858, "test_avg_gen_tokens": 8.452, "test_eval_wall_s": 1.530510425567627, "latency_bs1_s": 0.09707666635513305, "train_time_s": 241.2005159854889, "train_peak_mem_gb": 15.901999473571777, "eval_peak_mem_gb": 4.929563045501709}
 === p2c-prosqa-nocot-lr3e-05-s0 Thu Dec 10 10:13:52 UTC 2026
+[10:18:28] FINAL {"status": "done", "run_id": "p2c-prosqa-nocot-lr3e-05-s0", "method": "nocot", "seed": 0, "git_commit": "3ed2b28", "best_val_acc": 0.63, "best_epoch": 1, "best_stage": 0, "n_slots_at_test": 0, "test_acc": 0.556, "test_avg_gen_tokens": 8.386, "test_eval_wall_s": 1.4044137001037598, "latency_bs1_s": 0.08819822072982789, "train_time_s": 242.5926215648651, "train_peak_mem_gb": 15.901999473571777, "eval_peak_mem_gb": 4.929563045501709}
+=== p2c-prosqa-cot-lr1e-05-s0 Thu Dec 10 10:18:29 UTC 2026
