@@ -31,10 +31,23 @@ def main():
     #    and question encodings must be independent of slot contents.
     model.method, model.spec = "enc_coconut", METHODS["enc_coconut"]
     c = dict(cfg, method="enc_coconut")
-    items = [build_example(ex, "enc_coconut", 3, c, tok, with_target=False) for ex in data]
+    items = [build_example(ex, "enc_coconut", 3, c, tok, with_target=True) for ex in data]
     b = to_dev(collate(items, tok))
     with torch.no_grad():
-        h, trace = model.encode(b, return_trace=True)
+        # 2a. cached (production) path == naive K+1-pass path: compare fed-back vectors and decoder loss
+        hc, mc, trc = model.encode(b, return_trace=True)
+        hn, mn, trn = model.encode(b, return_trace=True, naive=True)
+        err = max((a - z).abs().max().item() for a, z in zip(trc, trn))
+        print(f"[cached==naive] max |fed-back diff| = {err:.2e}")
+        assert err < 2e-3 * max(1.0, trn[0].abs().max().item()), err
+        loss_c = model(b).item()
+        orig = model.encode
+        model.encode = lambda bb, **kw: orig(bb, naive=True, **kw)
+        loss_n = model(b).item()
+        model.encode = orig
+        print(f"[cached==naive] loss cached={loss_c:.5f} naive={loss_n:.5f}")
+        assert abs(loss_c - loss_n) < 1e-3
+        h, _, trace = model.encode(b, return_trace=True, naive=True)
         ar = torch.arange(len(items), device="cuda")
         for i, src in enumerate(trace):
             err = (h[ar, b["slot_start"].cuda() + i - 1] - src).abs().max().item()
@@ -61,10 +74,10 @@ def main():
         with torch.no_grad():
             gen = model.generate(b, max_new_tokens=12)
             # teacher-forced recompute without cache
-            enc_h = model.encode(b)
+            enc_h, enc_m = model.encode(b)
             dec_emb = model.dec.embed_tokens(b["dec_prefix"])
             if meth == "dec_coconut":
-                dec_emb = model._dec_latent_embeds(dec_emb, enc_h, b["enc_attn"], b["n_slots"], b["dec_slot_start"])
+                dec_emb = model._dec_latent_embeds(dec_emb, enc_h, enc_m, b["n_slots"], b["dec_slot_start"])
             ok = True
             for bi, g in enumerate(gen):
                 if not g:
@@ -72,7 +85,7 @@ def main():
                 ge = model.dec.embed_tokens(torch.tensor(g, device="cuda"))[None]
                 e = torch.cat([dec_emb[bi : bi + 1], ge], 1)
                 hh = model.dec(inputs_embeds=e, encoder_hidden_states=enc_h[bi : bi + 1],
-                               encoder_attention_mask=b["enc_attn"][bi : bi + 1], use_cache=False).last_hidden_state
+                               encoder_attention_mask=enc_m[bi : bi + 1], use_cache=False).last_hidden_state
                 am = model._logits(hh).argmax(-1)[0]
                 P = dec_emb.shape[1]
                 tf = am[P - 1 : P - 1 + len(g)].tolist()

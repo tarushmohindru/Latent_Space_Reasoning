@@ -15,6 +15,20 @@ from transformers.cache_utils import DynamicCache, EncoderDecoderCache
 from data import METHODS
 
 
+class _KV:
+    """Minimal cache: T5GemmaSelfAttention calls cache.update(k, v, layer_idx) and attends to the result."""
+
+    def __init__(self):
+        self.k, self.v = {}, {}
+
+    def update(self, k, v, layer_idx, **kwargs):
+        if layer_idx in self.k:
+            k = torch.cat([self.k[layer_idx], k], 2)
+            v = torch.cat([self.v[layer_idx], v], 2)
+        self.k[layer_idx], self.v[layer_idx] = k, v
+        return k, v
+
+
 class LatentT5(nn.Module):
     def __init__(self, hf_model, tok, method, n_passes_parallel=None):
         super().__init__()
@@ -51,19 +65,75 @@ class LatentT5(nn.Module):
     def _run_enc(self, emb, mask):
         return self.enc(inputs_embeds=emb, attention_mask=mask).last_hidden_state
 
-    # ---------------------------------------------------------------- encoder
-    def encode(self, batch, return_trace=False, intervene=None):
-        """Returns encoder hidden states (B,L,d). With return_trace, also the list of fed-back latent vectors."""
-        ids, attn = batch["enc"], batch["enc_attn"]
-        emb = self.enc.embed_tokens(ids)
+    def _enc_step(self, emb, pos_ids, mask4d, kv):
+        """Encoder forward on new positions only, attending to cached K/V of earlier positions.
+        Re-implements T5GemmaEncoderLayer.forward (dropout is 0) but passes a cache to self-attention."""
+        h = emb * torch.tensor(self.scale, dtype=emb.dtype)
+        pe = self.enc.rotary_emb(h, pos_ids)
+        for layer in self.enc.layers:
+            r = h
+            x = layer.pre_self_attn_layernorm(h)
+            x, _ = layer.self_attn(hidden_states=x, position_embeddings=pe, attention_mask=mask4d, cache=kv)
+            h = r + layer.post_self_attn_layernorm(x)
+            r = h
+            h = r + layer.post_feedforward_layernorm(layer.mlp(layer.pre_feedforward_layernorm(h)))
+        return self.enc.norm(h)
+
+    def _encode_cached(self, batch, trace, intervene):
+        """Option (b), mathematically identical to the naive K+1-pass version (tests/test_mechanics.py) but the
+        question prefix is encoded once and each latent slot is one incremental step (as Coconut does with its KV
+        cache). Returns encoder states laid out as [prefix (padded to Pmax) ; slots ; <eot>] and the 2D mask."""
+        ids, P = batch["enc"], batch["prefix_len"].to(batch["enc"].device)
+        B, K, dev = ids.shape[0], batch["n_slots"], ids.device
+        Pmax = int(P.max())
+        ar = torch.arange(B, device=dev)
+        pre_ids = ids[:, :Pmax]
+        pre_valid = torch.arange(Pmax, device=dev)[None] < P[:, None]  # B,Pmax
+        emb = self.enc.embed_tokens(pre_ids)
         dtype = torch.bfloat16 if torch.is_autocast_enabled() else emb.dtype
-        mask = self.enc_mask(attn, batch["prefix_len"], dtype)
+        neg = torch.finfo(dtype).min
+
+        def mask_for(n_new, n_slots_so_far):
+            keys = torch.cat([pre_valid, torch.ones(B, n_slots_so_far, dtype=torch.bool, device=dev)], 1)
+            m = torch.zeros(B, 1, n_new, keys.shape[1], dtype=dtype, device=dev)
+            return m.masked_fill(~keys[:, None, None, :], neg)
+
+        kv = _KV()
+        pos = torch.arange(Pmax, device=dev)[None].expand(B, -1)
+        h_pre = self._enc_step(emb, pos, mask_for(Pmax, 0), kv)
+        src = h_pre[ar, P - 1]  # output at <bot>
+        outs = []
+        for i in range(K + 1):  # K latent slots, then <eot>
+            if i < K:
+                if intervene is not None:
+                    src = intervene(i, src, batch)
+                trace.append(src)
+                x = (src / self.scale).to(emb.dtype)[:, None]
+            else:
+                x = self.enc.embed_tokens(torch.full((B, 1), self.tok.eot, device=dev))
+            o = self._enc_step(x, (P + i)[:, None], mask_for(1, i + 1), kv)[:, 0]
+            outs.append(o)
+            src = o
+        h = torch.cat([h_pre, torch.stack(outs, 1)], 1)
+        m2 = torch.cat([pre_valid, torch.ones(B, K + 1, dtype=torch.bool, device=dev)], 1).long()
+        return h, m2
+
+    # ---------------------------------------------------------------- encoder
+    def encode(self, batch, return_trace=False, intervene=None, naive=False):
+        """Returns (encoder hidden states (B,L,d), 2D encoder mask (B,L)) [+ list of fed-back latent vectors]."""
+        ids, attn = batch["enc"], batch["enc_attn"]
         K = batch["n_slots"]
         trace = []
         feedback = self.spec["loc"] == "enc" and self.spec["slot"] == "latent" and K > 0
+        if feedback and self.method != "enc_parallel" and not naive:
+            h, m2 = self._encode_cached(batch, trace, intervene)
+            return (h, m2, trace) if return_trace else (h, m2)
+        emb = self.enc.embed_tokens(ids)
+        dtype = torch.bfloat16 if torch.is_autocast_enabled() else emb.dtype
+        mask = self.enc_mask(attn, batch["prefix_len"], dtype)
         if not feedback:
             h = self._run_enc(emb, mask)
-            return (h, trace) if return_trace else h
+            return (h, attn, trace) if return_trace else (h, attn)
         B = ids.shape[0]
         ar = torch.arange(B, device=ids.device)
         s0 = batch["slot_start"].to(ids.device)
@@ -76,7 +146,7 @@ class LatentT5(nn.Module):
                 trace.append(new * self.scale)
                 emb = emb.index_put((ar[:, None].expand_as(slot_pos), slot_pos), new.to(emb.dtype))
             h = self._run_enc(emb, mask)
-            return (h, trace) if return_trace else h
+            return (h, attn, trace) if return_trace else (h, attn)
         for i in range(K):  # option (b): sequential, K+1 passes total (Coconut)
             h = self._run_enc(emb, mask)
             src = h[ar, s0 + i - 1]  # output at the position preceding slot i (<bot> for i=0)
@@ -85,7 +155,7 @@ class LatentT5(nn.Module):
             trace.append(src)
             emb = emb.index_put((ar, s0 + i), (src / self.scale).to(emb.dtype))
         h = self._run_enc(emb, mask)
-        return (h, trace) if return_trace else h
+        return (h, attn, trace) if return_trace else (h, attn)
 
     # ---------------------------------------------------------------- decoder
     def _logits(self, h):
@@ -110,14 +180,14 @@ class LatentT5(nn.Module):
         return dec_emb
 
     def forward(self, batch):
-        enc_h = self.encode(batch)
+        enc_h, enc_attn = self.encode(batch)
         dec_emb = self.dec.embed_tokens(batch["dec_in"])
         K = batch["n_slots"]
         if self.spec["loc"] == "dec" and self.spec["slot"] == "latent" and K > 0:
-            dec_emb = self._dec_latent_embeds(dec_emb, enc_h, batch["enc_attn"], K, batch["dec_slot_start"])
+            dec_emb = self._dec_latent_embeds(dec_emb, enc_h, enc_attn, K, batch["dec_slot_start"])
         h = self.dec(
             inputs_embeds=dec_emb, attention_mask=batch["dec_attn"], encoder_hidden_states=enc_h,
-            encoder_attention_mask=batch["enc_attn"], use_cache=False,
+            encoder_attention_mask=enc_attn, use_cache=False,
         ).last_hidden_state
         labels = batch["labels"]
         sel = labels != -100
@@ -128,8 +198,7 @@ class LatentT5(nn.Module):
     @torch.no_grad()
     def generate(self, batch, max_new_tokens=128, intervene=None):
         """Greedy decoding with KV cache. Returns list[list[int]] of generated tokens (without eos)."""
-        enc_h = self.encode(batch, intervene=intervene)
-        enc_attn = batch["enc_attn"]
+        enc_h, enc_attn = self.encode(batch, intervene=intervene)
         dec_emb = self.dec.embed_tokens(batch["dec_prefix"])
         K = batch["n_slots"]
         if self.spec["loc"] == "dec" and self.spec["slot"] == "latent" and K > 0:

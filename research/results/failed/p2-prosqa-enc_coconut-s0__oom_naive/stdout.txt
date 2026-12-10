@@ -1,0 +1,85 @@
+[09:41:40] run p2-prosqa-enc_coconut-s0 cfg={'model_id': 'google/t5gemma-s-s-prefixlm', 'c_thought': 1, 'max_latent_stage': 6, 'epochs_per_stage': 1, 'num_epochs': 7, 'lr': 0.0001, 'weight_decay': 0.01, 'batch_size': 128, 'micro_batch': 32, 'eval_batch': 64, 'max_new_tokens': 128, 'seed': 0, 'train_size': 512, 'val_size': 64, 'test_size': 64, 'n_slots_override': None, 'n_passes_parallel': None, 'init_from': None, 'start_epoch': 0, 'grad_clip': None, 'latency_n': 10, 'eval_every': 1, 'run_id': 'p2-prosqa-enc_coconut-s0', 'method': 'enc_coconut', 'data_dir': 'data/prosqa', 'git_commit': '499b793'}
+W1210 09:41:45.026000 172412 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1210 09:41:45.048000 172412 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+Loading weights:   0%|          | 0/228 [00:00<?, ?it/s]Loading weights:   0%|          | 1/228 [00:00<00:36,  6.14it/s]Loading weights:  61%|██████    | 139/228 [00:00<00:00, 341.39it/s]Loading weights: 100%|██████████| 228/228 [00:00<00:00, 498.18it/s]
+[09:41:52] data: train=512 val=64 test=64
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files:  29%|██▊       | 2/7 [00:00<00:01,  3.99it/s]Fetching 7 files:  57%|█████▋    | 4/7 [00:00<00:00,  7.02it/s]Fetching 7 files:  86%|████████▌ | 6/7 [00:02<00:00,  2.41it/s]Fetching 7 files: 100%|██████████| 7/7 [00:04<00:00,  1.09it/s]Fetching 7 files: 100%|██████████| 7/7 [00:04<00:00,  1.54it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files:  25%|██▌       | 2/8 [00:00<00:01,  3.97it/s]Fetching 8 files:  88%|████████▊ | 7/8 [00:00<00:00, 14.01it/s]Fetching 8 files: 100%|██████████| 8/8 [00:03<00:00,  2.30it/s]
+[09:42:10] {"epoch": 0, "stage": 0, "train_loss": 10.219314508140087, "epoch_time_s": 3.0286340713500977, "peak_mem_gb": 19.213579177856445, "val_acc": 0.0, "val_tokens": 129.0}
+[09:42:15] {"epoch": 1, "stage": 1, "train_loss": 20.02224352955818, "epoch_time_s": 3.7597928047180176, "peak_mem_gb": 25.590420722961426, "val_acc": 0.0, "val_tokens": 129.0}
+[09:42:22] {"epoch": 2, "stage": 2, "train_loss": 10.750587552785873, "epoch_time_s": 5.016762018203735, "peak_mem_gb": 30.024968147277832, "val_acc": 0.0, "val_tokens": 129.0}
+[W1210 09:42:27.813164108 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 490733568 bytes (free: 437583872, total: 42278584320).
+[09:42:28] {"epoch": 3, "stage": 3, "train_loss": 7.150185942649841, "epoch_time_s": 6.225914001464844, "peak_mem_gb": 36.86491298675537, "val_acc": 0.0, "val_tokens": 2.0}
+[W1210 09:42:30.440098920 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 228589568 bytes (free: 129302528, total: 42278584320).
+[W1210 09:42:30.484141439 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 115343360 bytes (free: 78970880, total: 42278584320).
+[W1210 09:42:30.488248193 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 115343360 bytes (free: 110428160, total: 42278584320).
+Traceback (most recent call last):
+  File "/root/latent_research/src/train.py", line 220, in <module>
+    main()
+  File "/root/latent_research/src/train.py", line 173, in main
+    loss = model(b)
+           ^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1780, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1791, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/latent_research/src/model.py", line 113, in forward
+    enc_h = self.encode(batch)
+            ^^^^^^^^^^^^^^^^^^
+  File "/root/latent_research/src/model.py", line 87, in encode
+    h = self._run_enc(emb, mask)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/latent_research/src/model.py", line 52, in _run_enc
+    return self.enc(inputs_embeds=emb, attention_mask=mask).last_hidden_state
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1780, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1791, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/latent_research/.venv/lib/python3.12/site-packages/transformers/utils/generic.py", line 1227, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/latent_research/.venv/lib/python3.12/site-packages/transformers/utils/output_capturing.py", line 362, in wrapper
+    outputs = func(self, *args, **kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/latent_research/.venv/lib/python3.12/site-packages/transformers/models/t5gemma/modeling_t5gemma.py", line 684, in forward
+    hidden_states = layer_module(
+                    ^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1780, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1791, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/latent_research/.venv/lib/python3.12/site-packages/transformers/modeling_layers.py", line 124, in forward_with_checkpointing
+    return forward(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/latent_research/.venv/lib/python3.12/site-packages/transformers/models/t5gemma/modeling_t5gemma.py", line 420, in forward
+    hidden_states, _ = self.self_attn(
+                       ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1780, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1791, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/latent_research/.venv/lib/python3.12/site-packages/kernels/_internals/layer/layer.py", line 616, in new_forward
+    return orig_forward(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/latent_research/.venv/lib/python3.12/site-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/root/latent_research/.venv/lib/python3.12/site-packages/transformers/models/t5gemma/modeling_t5gemma.py", line 282, in forward
+    attn_output, attn_weights = attention_interface(
+                                ^^^^^^^^^^^^^^^^^^^^
+  File "/root/latent_research/.venv/lib/python3.12/site-packages/transformers/models/t5gemma/modeling_t5gemma.py", line 208, in eager_attention_forward
+    attn_weights = torch.matmul(query, key_states.transpose(2, 3)) * scaling
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/_native/registry.py", line 989, in eager_router
+    return _fallback.call_boxed(keyset, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 110.00 MiB. GPU 0 has a total capacity of 39.38 GiB of which 105.31 MiB is free. Of the allocated memory 37.22 GiB is allocated by PyTorch, and 1.58 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)

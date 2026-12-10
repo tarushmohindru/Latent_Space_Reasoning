@@ -4,3 +4,4 @@ export CPATH=/usr/local/cuda/targets/x86_64-linux/include${CPATH:+:$CPATH}
 export PYTHONWARNINGS=ignore
 export TOKENIZERS_PARALLELISM=false
 export TRITON_PTXAS_PATH=/usr/local/cuda-13.4/bin/ptxas
+export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True

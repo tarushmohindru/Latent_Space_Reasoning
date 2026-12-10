@@ -26,7 +26,7 @@ DEFAULTS = dict(
     lr=1e-4, weight_decay=0.01, batch_size=128, micro_batch=32, eval_batch=64,
     max_new_tokens=128, seed=0, train_size=None, val_size=None, test_size=None,
     n_slots_override=None, n_passes_parallel=None, init_from=None, start_epoch=0,
-    grad_clip=None, latency_n=100, eval_every=1,
+    grad_clip=None, latency_n=100, eval_every=1, grad_ckpt=False,
 )
 
 
@@ -113,6 +113,8 @@ def load_model(cfg):
     tk = AutoTokenizer.from_pretrained(cfg["model_id"])
     hf = AutoModelForSeq2SeqLM.from_pretrained(cfg["model_id"], dtype=torch.float32, attn_implementation="eager")
     tok = Tok(tk)
+    if cfg.get("grad_ckpt"):  # only affects the naive full-pass paths (enc_parallel, single-pass methods)
+        hf.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
     # D3: initialise special tokens from "<<" in both embedding tables (decoder table is tied to the LM head)
     src = tk.convert_tokens_to_ids("<<")
     with torch.no_grad():

@@ -174,3 +174,21 @@ Written before any results. The encoder-latent idea **fails** on a task if any o
 - **F6 (probing):** linear probes on the latent vectors do not decode the step-i node/frontier above a
   question-only-encoding baseline.
 The idea is **supported** only if F1, F2, F5 and F6 all fail to trigger.
+
+## D2 (evidence added 2026-12-10)
+Measured on ProsQA questions: T5Gemma-S encoder, mean ‖token emb × √d‖ = 20.6 against mean ‖fed-back h‖ = 150.5 (7.3×).
+GPT-2 (what Coconut used): mean ‖wte‖ = 3.96 against mean ‖last hidden, post-ln_f‖ = 242.6 (61×). The original method
+therefore already feeds back vectors far larger than token embeddings, and `h/√d` is faithful (milder, in fact).
+No rescaling. Possible ablation: norm-matched feedback (OPEN_QUESTIONS).
+
+## D9 — KV-cached encoder latents (2026-12-10)
+Decision: implement option (b) as one prefix pass plus K+1 single-token incremental encoder steps with cached
+K/V (`LatentT5._encode_cached`), instead of K+1 full passes. Under the prefix-LM mask the prefix never attends to the
+slots, so its K/V are identical in every pass, and the two implementations are mathematically equal.
+`tests/test_mechanics.py` checks this: fed-back vectors match to 1e-5 and the loss is identical. Coconut does the
+same with its decoder KV cache.
+Options: naive full passes (OOM at K=4 with micro-batch 32, about 5 h per run), gradient checkpointing (fixes
+memory, not time), smaller micro-batch (slower).
+Reason: memory and time. It also makes the wall-clock comparison fair to the method.
+Reverse if: the equality test ever fails.
+`enc_parallel` (option a) cannot be cached because it is bidirectional, so it uses gradient checkpointing (`grad_ckpt: true`).

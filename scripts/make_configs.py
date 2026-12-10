@@ -23,8 +23,9 @@ def main(group):
     os.makedirs(CFG, exist_ok=True)
     if group == "p2_tiny":  # Phase 2 pipeline check: whole curriculum in 7 tiny epochs
         for m in ALL:
+            extra = dict(grad_ckpt=True) if m == "enc_parallel" else {}
             write(f"p2-prosqa-{m}-s0", method=m, data_dir="data/prosqa", seed=0, train_size=512, val_size=64,
-                  test_size=64, num_epochs=7, epochs_per_stage=1, latency_n=10)
+                  test_size=64, num_epochs=7, epochs_per_stage=1, latency_n=10, **extra)
     else:
         raise SystemExit(f"unknown group {group}")
 

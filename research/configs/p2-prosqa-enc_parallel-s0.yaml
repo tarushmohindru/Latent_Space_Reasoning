@@ -8,3 +8,4 @@ test_size: 64
 num_epochs: 7
 epochs_per_stage: 1
 latency_n: 10
+grad_ckpt: true
