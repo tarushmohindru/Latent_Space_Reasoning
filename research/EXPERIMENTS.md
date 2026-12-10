@@ -124,3 +124,16 @@ Raw results: `results/<run_id>/` (metrics.jsonl, final.json, log.txt). Configs: 
 - **Against enc_coconut (99.6%): a 0.4-point gap (2 of 500 questions); F2 met.** The gain over No-CoT (91.8%) comes with the curriculum
   (CoT training followed by gradual removal), not with the latent slots.
 
+## p3-prosqa-nocot-s0 (D16 path) — DONE
+- commit 59339d6 · best validation 94.7% (epoch 36); **test 91.8%**, the same as the pre-D16 run (91.8%). 8.43 tokens; bs1 latency 0.089 s;
+  2958 s training; 15.9 GB peak. **The D16 training path doesn't explain the curriculum gain.**
+
+## p3-prosqa-enc_pause_curr-s0 (control: pause tokens as thoughts, same curriculum) — DONE
+- commit d5dc44a · best validation 100% (epoch 43, stage 8, 6 pause slots); **test 100.0%**, 8.44 tokens; bs1 latency 0.088 s; 3266 s
+  training. **At least as good as enc_coconut (99.6%), with no latent feedback.**
+
+## ProsQA seed-0 summary (test): nocot 91.8 · enc_nothought 99.2 · enc_coconut 99.6 · enc_pause_curr 100.0
+The curriculum gives the gain; the latent content adds nothing (D17). Next: the bottleneck pair (D18).
+Bottleneck enc_coconut started 20:45: stage-0 validation was 17–22% after 2 epochs, against 92% without the bottleneck. As expected, writing the full CoT from
+`<eot>` alone is hard.
+

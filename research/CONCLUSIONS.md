@@ -5,7 +5,8 @@
 - The latents are causally inert: the k-sweep is flat (k=0..6 all 99.6%); constant/zero/swap/reverse/shuffle interventions leave accuracy and
   teacher-forced answer loss unchanged (±0.7%).
 - Probes on the latents equal the question-only `<bot>` encoding; the logit lens is null. (D17)
-- The control without latent slots (enc_nothought) reaches 99.2%. **The gain is a curriculum effect:** training on CoT, then dropping steps, improves the model's
+- The control without latent slots (enc_nothought) reaches 99.2%, and pause tokens through the same curriculum (enc_pause_curr) reach 100%.
+  No-CoT rerun on the D16 path: 91.8%, the same as before, so the training path isn't the cause. **The gain is a curriculum effect:** training on CoT, then dropping steps, improves the model's
   direct answering. Falsification criteria F2, F4, F5 and F6 are met.
 - Likely mechanism: the decoder cross-attends to the question directly, and the prefix-LM mask keeps the question encoding independent of the
   latents, so the latents are a dead end. This motivated the bottleneck variant (D18), now queued.
