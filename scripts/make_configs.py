@@ -10,7 +10,18 @@ ALL = ["nocot", "cot", "dec_coconut", "enc_pause", "enc_coconut",
        "enc_coconut_nocurr", "enc_pause_curr", "enc_nothought", "enc_parallel"]
 
 
+def speed_flags(kw):
+    """D16: one code path per task. ProsQA eager (compile does not help latent recurrence); GSM8K/mult compiled."""
+    if kw.get("data_dir", "").startswith("data/prosqa") and kw["run_id"].startswith("p3"):
+        kw.update(micro_batch=32, fused_adam=True, length_bucket=True, compile=False)
+    elif kw["run_id"].startswith("p3"):
+        kw.update(micro_batch=64, fused_adam=True, length_bucket=True, compile=True)
+    return kw
+
+
 def write(run_id, **kw):
+    kw = speed_flags(dict(kw, run_id=run_id))
+    kw.pop("run_id")
     path = os.path.join(CFG, f"{run_id}.yaml")
     if os.path.exists(path):
         print("exists, not overwriting:", path)

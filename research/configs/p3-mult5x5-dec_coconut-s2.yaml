@@ -4,10 +4,13 @@ seed: 2
 data_dir: data/mult5x5
 lr: 1.0e-05
 grad_clip: 1.0
-micro_batch: 32
+micro_batch: 64
 c_thought: 1
 max_latent_stage: 5
 epochs_per_stage: 1
 num_epochs: 8
 max_new_tokens: 200
 train_size: 200000
+fused_adam: true
+length_bucket: true
+compile: true

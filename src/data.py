@@ -154,8 +154,10 @@ def collate(items, tok: Tok):
     return batch
 
 
-def batches(items, bs, shuffle, rng: random.Random | None = None):
-    """Batches with a uniform slot count (needed for uniform_prob stage mixing). Without mixing, one bucket."""
+def batches(items, bs, shuffle, rng: random.Random | None = None, length_bucket=False):
+    """Batches with a uniform slot count (needed for uniform_prob stage mixing). Without mixing, one bucket.
+    length_bucket (D16): after shuffling, sort windows of 64 batches by length so each batch has little padding;
+    batch order is shuffled afterwards."""
     buckets = {}
     for j, it in enumerate(items):
         buckets.setdefault(it["n_slots"], []).append(j)
@@ -163,6 +165,10 @@ def batches(items, bs, shuffle, rng: random.Random | None = None):
     for _, idx in sorted(buckets.items()):
         if shuffle:
             rng.shuffle(idx)
+        if length_bucket:
+            W = 64 * bs
+            ln = lambda j: len(items[j]["enc"]) + len(items[j].get("dec_in", ()))  # noqa: E731
+            idx = [j for w in range(0, len(idx), W) for j in sorted(idx[w : w + W], key=ln)]
         out += [idx[i : i + bs] for i in range(0, len(idx), bs)]
     if shuffle:
         rng.shuffle(out)

@@ -268,3 +268,24 @@ Cuts: 7×7 multiplication (dropped), ProntoQA (dropped, likely at the ceiling), 
 Never-run configs that were removed from the plan are kept in `research/configs/unrun_dropped/`.
 Consequence: GSM8K headline numbers may be single-seed for the controls. This will be stated where it applies.
 Reverse if: measured costs come in well under the estimates (re-add tier-4 or 7×7), or well over (cut tier 4, then tier 3's N13).
+
+## D16 — Speed optimisations with one code path per task (2026-12-10, user request: "mixed precision, compiling, every optimisation")
+Already in place: bf16 autocast with fp32 master weights, TF32 matmuls, the KV-cached encoder latents (D9), and chunked CE (D13).
+Benchmark (`scripts/bench_speed.py`, training paused, step time at micro-batch 16, in seconds; eager → compiled → compiled + fused AdamW):
+ProsQA encoder Coconut 0.232 → 0.252 → 0.241 (**no gain**; many small incremental steps). ProsQA CoT 0.118 → 0.103 → 0.089.
+GSM8K CoT 0.096 → 0.085 → 0.072. 5×5 CoT 0.148 → 0.104 → 0.090.
+The micro-batch size matters most: at 32 (compiled + fused), per-example time is 2.38 ms (GSM8K) and 3.26 ms (5×5), against 4.5 and 5.6 ms at 16.
+Length bucketing cuts padding: ProsQA encoder 26% → 4%. GSM8K encoder 45% → 24%, decoder 57% → 27%. Multiplication has no padding.
+Two concurrent workers gave no throughput gain (D15). So: **one worker**.
+Numerics: compiled and eager losses agree for CoT (1.4180 vs 1.4178, 2.4900 vs 2.4875). For encoder Coconut (6 recurrent latent steps) they
+differ by 1.6% (5.387 vs 5.472): the feedback loop amplifies bf16 kernel-order differences. Compiled greedy decoding on a trained GSM8K
+CoT checkpoint gives 121/128 identical outputs (accuracy 33.6 vs 32.8%).
+Decision: **one code path per task, so no comparison mixes paths.**
+- ProsQA: eager (compiling gives no gain for the latent methods and shifts their numerics), fused AdamW, length bucketing, micro-batch 32.
+- GSM8K and 5×5: `torch.compile` (attention, MLP, and LM-head + CE chunk; in place, so state_dict keys are unchanged), fused AdamW, length bucketing,
+  micro-batch 64. The effective batch stays 128 everywhere, so the optimisation is unchanged.
+- Restart p3-gsm8k-cot-s0 (it was at epoch 2) on this path. p3-prosqa-nocot-s0 (pre-D16 path: micro-batch 16, no bucketing) is allowed to finish
+  and is kept as `p3pre` reference. The grid's nocot seed 0 is rerun on the D16 path.
+- Isolated latency (`time_eval.py`) uses the eager path for all methods, which is consistent within a task.
+Not done: attention-kernel swaps (SDPA drops Gemma's logit softcap, which changes the math; flex-attention with per-length recompiles is risky), and CUDA graphs (variable shapes).
+Reverse if: a compiled run's curve departs from its eager counterpart's expected behaviour, for example GSM8K CoT validation after epoch 1 far below 36.8%.

@@ -196,11 +196,24 @@ class LatentT5(nn.Module):
         sel = labels != -100
         return self._chunked_ce(h[sel], labels[sel])
 
+    def optimize(self, compile_blocks=True, compile_ce=True):
+        """Speed-only changes (D16): compile attention / MLP / norm submodules in place (state_dict keys unchanged) and
+        the per-chunk LM-head + softcap + CE. Same math; kernels fused by inductor."""
+        if compile_blocks:
+            for layer in list(self.enc.layers) + list(self.dec.layers):
+                for name, mod in layer.named_children():
+                    if name in ("self_attn", "cross_attn", "mlp"):
+                        mod.compile(dynamic=True)
+        if compile_ce:
+            self._ce_part = torch.compile(self._ce_part_eager, dynamic=True)
+
+    def _ce_part_eager(self, hh, yy):
+        return F.cross_entropy(self._logits(hh), yy, reduction="sum")
+
     def _chunked_ce(self, h, y, chunk=1024):
         """Mean CE over label tokens; logits for at most `chunk` tokens exist at once (recomputed in backward).
         Identical to F.cross_entropy(self._logits(h), y) (tests/test_mechanics.py)."""
-        def part(hh, yy):
-            return F.cross_entropy(self._logits(hh), yy, reduction="sum")
+        part = getattr(self, "_ce_part", None) or self._ce_part_eager
         total = 0.0
         for i in range(0, h.shape[0], chunk):
             hh, yy = h[i : i + chunk], y[i : i + chunk]

@@ -6,5 +6,8 @@ variant: N13
 data_dir: data/prosqa
 lr: 1.0e-05
 grad_clip: 1.0
-micro_batch: 16
+micro_batch: 32
 seed: 0
+fused_adam: true
+length_bucket: true
+compile: false

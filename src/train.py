@@ -27,7 +27,7 @@ DEFAULTS = dict(
     max_new_tokens=128, seed=0, train_size=None, val_size=None, test_size=None,
     n_slots_override=None, n_passes_parallel=None, init_from=None, start_epoch=0,
     grad_clip=None, latency_n=100, eval_every=1, grad_ckpt=False, uniform_prob=0.0, stage0_epochs=None,
-    save_epochs=(),
+    save_epochs=(), compile=False, fused_adam=False, length_bucket=False,
 )
 
 
@@ -159,6 +159,8 @@ def main():
     torch.backends.cuda.matmul.allow_tf32 = True
 
     model, tok = load_model(cfg)
+    if cfg["compile"]:
+        model.optimize()
     if cfg["init_from"]:
         sd = torch.load(cfg["init_from"], map_location="cuda")
         log(f"init_from {cfg['init_from']}: {model.load_state_dict(sd, strict=True)}", fh)
@@ -179,14 +181,15 @@ def main():
     for epoch in range(cfg["start_epoch"], cfg["num_epochs"]):
         stage = scheduled_stage(cfg, epoch)
         if opt is None or stage != cur_stage:  # reset optimizer at each stage switch (Coconut)
-            opt = torch.optim.AdamW(model.parameters(), lr=cfg["lr"], weight_decay=cfg["weight_decay"])
+            opt = torch.optim.AdamW(model.parameters(), lr=cfg["lr"], weight_decay=cfg["weight_decay"],
+                                    fused=bool(cfg["fused_adam"]))
             cur_stage = stage
         items = [build_example(ex, cfg["method"], train_stage_for(cfg["method"], stage, ex, cfg, rng), cfg, tok)
                  for ex in train]
         model.train()
         t0 = time.time()
         losses = []
-        mbs = list(batches(items, cfg["micro_batch"], shuffle=True, rng=rng))
+        mbs = list(batches(items, cfg["micro_batch"], shuffle=True, rng=rng, length_bucket=cfg["length_bucket"]))
         for step, mb in enumerate(mbs):
             b = to_dev(collate(mb, tok))
             with torch.autocast("cuda", dtype=torch.bfloat16):
