@@ -1,0 +1,10 @@
+run_id: p2-prosqa-enc_coconut_nocurr-s0
+method: enc_coconut_nocurr
+data_dir: data/prosqa
+seed: 0
+train_size: 512
+val_size: 64
+test_size: 64
+num_epochs: 7
+epochs_per_stage: 1
+latency_n: 10
