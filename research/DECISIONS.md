@@ -241,3 +241,15 @@ are informative, unless a larger checkpoint is used (D-next).
   because 16 examples of 7×7 CoT already ran out of memory unchunked next to two other jobs.
 Reverse if: CoT on 5×5 fails to learn (val < 50% after the CoT stage). Then the budget, not the method, is limiting: increase epochs per
 stage for all methods.
+
+## D14 — Checkpoint selection only from latent-only epochs for curriculum methods (2026-12-10)
+Problem: on ProsQA, T5Gemma reaches 100% validation during CoT or early stages. With Coconut's rule ("best validation accuracy", strict >),
+the selected checkpoint would come from a stage where the decoder still generates language reasoning. The latent-only model could
+never be selected.
+Decision: for curriculum methods, only epochs where **no language step remains in any target** are eligible (ProsQA stage ≥6,
+GSM8K ≥4, 5×5 ≥5, 7×7 ≥7). The best validation at any stage is still recorded (`best_any_stage_*` in final.json) for reference.
+Non-curriculum methods are unchanged.
+Options: Coconut's rule as is (silently reports a CoT model), selecting the last epoch (ignores validation).
+Reason: the research question is about latent-only reasoning. This is also what the paper's setup implies, since its Coconut
+generates about 14 tokens on ProsQA, which means its selected model was latent-only.
+Reverse if: never for the main claim. A config flag `select_any_stage: true` exists for side analyses.

@@ -74,3 +74,12 @@ Raw results: `results/<run_id>/` (metrics.jsonl, final.json, log.txt). Configs: 
   Archived at `results/failed/p3-gsm8k-cot-s0__oom_concurrent/`, and its claim was released so the pool reruns it.
   Lesson: at most 2 workers, and never start a pool worker while another job is running.
 
+## p3-prosqa-enc_coconut-s0 (attempt 1) — KILLED at epoch 11 (checkpoint-selection flaw, D14)
+- commit 0b2aac5 · config `configs/p3-prosqa-enc_coconut-s0.yaml`
+- Validation during the CoT and early-latent stages: 86.3 (ep0, st0), 94.3, 99.3, ... reached 100% before the latent-only stage, then 99.7% at epoch 10
+  (stage 2, 25.6 generated tokens). Epoch time 120–220 s with 2 concurrent jobs. Peak memory 13.2 GB.
+- Killed because selection by best validation accuracy (strict >) would have locked onto a 100% epoch from stage ≤1, where the decoder still
+  writes most of the CoT. The reported "Encoder Coconut" number would then not be a latent-only model. Fixed in D14, and the rerun is queued.
+  Archived: `results/failed/p3-prosqa-enc_coconut-s0__killed_ckpt_selection/`.
+- Side observation: even at stage 2 (first 2 steps as latents) the model keeps 99.7% validation, so it handles 2 thoughts without loss.
+
