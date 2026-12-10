@@ -9,3 +9,12 @@
 [14:26:03]   val sample idx=0 ok=False gold='300' text='<<4-2=2>>\n<<2/2=1>>\n<<100/1=100>>\n### 100'
 [14:26:03]   val sample idx=1 ok=False gold='10' text='<<1.5*2=3>>\n<<3+2.5=5.5>>\n<<1.5+3+5.5=11>>\n### 11'
 [14:26:03] {"epoch": 2, "stage": 0, "train_loss": 0.09001387614253606, "epoch_time_s": 563.5522487163544, "peak_mem_gb": 21.35865879058838, "val_acc": 0.432, "val_tokens": 40.862}
+[14:35:43]   val sample idx=0 ok=False gold='300' text='<<4-2=2>>\n<<2/.5=4>>\n<<4*12=48>>\n<<100/48=2.08>>\n### 2.08'
+[14:35:43]   val sample idx=1 ok=False gold='10' text='<<1.5*2=3>>\n<<3+2.5=5.5>>\n<<1.5+3+5.5=9>>\n### 9'
+[14:35:45] {"epoch": 3, "stage": 0, "train_loss": 0.07627247858278198, "epoch_time_s": 566.0569505691528, "peak_mem_gb": 21.35865879058838, "val_acc": 0.472, "val_tokens": 41.236}
+[14:45:23]   val sample idx=0 ok=False gold='300' text='<<4-2=2>>\n<<2/0.5=4>>\n<<12*4=48>>\n<<100*48/12=320>>\n### 320'
+[14:45:23]   val sample idx=1 ok=False gold='10' text='<<1.5*2=3>>\n<<3+2.5=5.5>>\n<<1.5+3+5.5=10.0>>\n### 10.0'
+[14:45:23] {"epoch": 4, "stage": 0, "train_loss": 0.06593144372157528, "epoch_time_s": 565.0335760116577, "peak_mem_gb": 21.35865879058838, "val_acc": 0.47, "val_tokens": 40.232}
+[14:55:03]   val sample idx=0 ok=False gold='300' text='<<4-2=2>>\n<<2/.5=4>>\n<<12*4=48>>\n<<100*48=4800>>\n### 4800'
+[14:55:03]   val sample idx=1 ok=True gold='10' text='<<2*1.5=3>>\n<<3+2.5=5.5>>\n<<1.5+3+5.5=10>>\n### 10'
+[14:55:04] {"epoch": 5, "stage": 0, "train_loss": 0.057569992478622864, "epoch_time_s": 567.4596104621887, "peak_mem_gb": 21.35865879058838, "val_acc": 0.456, "val_tokens": 40.726}
