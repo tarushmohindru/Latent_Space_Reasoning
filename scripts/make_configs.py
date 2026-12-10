@@ -37,9 +37,10 @@ def main(group):
                 write(f"p2c-prosqa-{m}-lr{lr:.0e}-s0", method=m, data_dir="data/prosqa", seed=0, num_epochs=3,
                       lr=lr, grad_clip=1.0, latency_n=20)
     elif group == "mult_main":  # D13: iCoT multiplication 5x5 / 7x7, one stage per partial product
-        for n, mnt in ((5, 200), (7, 352)):
+        for n, mnt in ((5, 200),):  # D15: 7x7 dropped for the 10-day budget; 5x5 trained on a fixed 200k subset
             base = dict(data_dir=f"data/mult{n}x{n}", lr=1e-5, grad_clip=1.0, micro_batch=32, c_thought=1,
-                        max_latent_stage=n, epochs_per_stage=1, num_epochs=n + 3, max_new_tokens=mnt)
+                        max_latent_stage=n, epochs_per_stage=1, num_epochs=n + 3, max_new_tokens=mnt,
+                        train_size=200000)
             for seed in [0, 1, 2]:
                 for m in ALL:
                     extra = dict(grad_ckpt=True) if m == "enc_parallel" else {}

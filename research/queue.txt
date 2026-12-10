@@ -1,4 +1,5 @@
-# Priority queue for scripts/pool.py (edit freely; workers re-read it). Created 2026-12-10.
+# Priority queue (D15: 10-day GPU budget). Workers re-read this file. Tiers in order.
+# --- Tier 1: seed 0 of everything core (~80 GPU-h)
 research/configs/p3-gsm8k-cot-s0.yaml
 research/configs/p3-prosqa-enc_coconut-s0.yaml
 research/configs/p3-prosqa-nocot-s0.yaml
@@ -9,7 +10,6 @@ research/configs/p3-prosqa-enc_pause_curr-s0.yaml
 research/configs/p3-prosqa-enc_nothought-s0.yaml
 research/configs/p3-prosqa-enc_coconut_nocurr-s0.yaml
 research/configs/p3-prosqa-enc_parallel-s0.yaml
-# multiplication seed 0 (D13)
 research/configs/p3-mult5x5-enc_coconut-s0.yaml
 research/configs/p3-mult5x5-nocot-s0.yaml
 research/configs/p3-mult5x5-cot-s0.yaml
@@ -19,23 +19,14 @@ research/configs/p3-mult5x5-enc_pause_curr-s0.yaml
 research/configs/p3-mult5x5-enc_nothought-s0.yaml
 research/configs/p3-mult5x5-enc_coconut_nocurr-s0.yaml
 research/configs/p3-mult5x5-enc_parallel-s0.yaml
-research/configs/p3-mult7x7-enc_coconut-s0.yaml
-research/configs/p3-mult7x7-nocot-s0.yaml
-research/configs/p3-mult7x7-cot-s0.yaml
-research/configs/p3-mult7x7-dec_coconut-s0.yaml
-research/configs/p3-mult7x7-enc_pause-s0.yaml
-research/configs/p3-mult7x7-enc_pause_curr-s0.yaml
-research/configs/p3-mult7x7-enc_nothought-s0.yaml
-research/configs/p3-mult7x7-enc_coconut_nocurr-s0.yaml
-research/configs/p3-mult7x7-enc_parallel-s0.yaml
 research/configs/p3-gsm8k-nocot-s0.yaml
 research/configs/p3-gsm8k-enc_pause-s0.yaml
 research/configs/p3-gsm8k-enc_coconut-s0.yaml
-research/configs/p3-gsm8k-enc_coconut_nocurr-s0.yaml
 research/configs/p3-gsm8k-dec_coconut-s0.yaml
 research/configs/p3-gsm8k-enc_pause_curr-s0.yaml
 research/configs/p3-gsm8k-enc_nothought-s0.yaml
-research/configs/p3-gsm8k-enc_parallel-s0.yaml
+research/configs/p3-gsm8k-enc_coconut_nocurr-s0.yaml
+# --- Tier 2: seeds 1-2 ProsQA + 5x5, Coconut-style analysis models (~80 GPU-h)
 research/configs/p3-prosqa-enc_coconut-s1.yaml
 research/configs/p3-prosqa-nocot-s1.yaml
 research/configs/p3-prosqa-cot-s1.yaml
@@ -54,25 +45,8 @@ research/configs/p3-prosqa-enc_pause_curr-s2.yaml
 research/configs/p3-prosqa-enc_nothought-s2.yaml
 research/configs/p3-prosqa-enc_coconut_nocurr-s2.yaml
 research/configs/p3-prosqa-enc_parallel-s2.yaml
-research/configs/p3-gsm8k-cot-s1.yaml
-research/configs/p3-gsm8k-nocot-s1.yaml
-research/configs/p3-gsm8k-enc_pause-s1.yaml
-research/configs/p3-gsm8k-enc_coconut-s1.yaml
-research/configs/p3-gsm8k-enc_coconut_nocurr-s1.yaml
-research/configs/p3-gsm8k-dec_coconut-s1.yaml
-research/configs/p3-gsm8k-enc_pause_curr-s1.yaml
-research/configs/p3-gsm8k-enc_nothought-s1.yaml
-research/configs/p3-gsm8k-enc_parallel-s1.yaml
-research/configs/p3-gsm8k-cot-s2.yaml
-research/configs/p3-gsm8k-nocot-s2.yaml
-research/configs/p3-gsm8k-enc_pause-s2.yaml
-research/configs/p3-gsm8k-enc_coconut-s2.yaml
-research/configs/p3-gsm8k-enc_coconut_nocurr-s2.yaml
-research/configs/p3-gsm8k-dec_coconut-s2.yaml
-research/configs/p3-gsm8k-enc_pause_curr-s2.yaml
-research/configs/p3-gsm8k-enc_nothought-s2.yaml
-research/configs/p3-gsm8k-enc_parallel-s2.yaml
-# multiplication seeds 1-2
+research/configs/p3-prosqa-enc_coconut-mix-s0.yaml
+research/configs/p3-prosqa-dec_coconut-mix-s0.yaml
 research/configs/p3-mult5x5-enc_coconut-s1.yaml
 research/configs/p3-mult5x5-nocot-s1.yaml
 research/configs/p3-mult5x5-cot-s1.yaml
@@ -81,16 +55,6 @@ research/configs/p3-mult5x5-enc_pause-s1.yaml
 research/configs/p3-mult5x5-enc_pause_curr-s1.yaml
 research/configs/p3-mult5x5-enc_nothought-s1.yaml
 research/configs/p3-mult5x5-enc_coconut_nocurr-s1.yaml
-research/configs/p3-mult5x5-enc_parallel-s1.yaml
-research/configs/p3-mult7x7-enc_coconut-s1.yaml
-research/configs/p3-mult7x7-nocot-s1.yaml
-research/configs/p3-mult7x7-cot-s1.yaml
-research/configs/p3-mult7x7-dec_coconut-s1.yaml
-research/configs/p3-mult7x7-enc_pause-s1.yaml
-research/configs/p3-mult7x7-enc_pause_curr-s1.yaml
-research/configs/p3-mult7x7-enc_nothought-s1.yaml
-research/configs/p3-mult7x7-enc_coconut_nocurr-s1.yaml
-research/configs/p3-mult7x7-enc_parallel-s1.yaml
 research/configs/p3-mult5x5-enc_coconut-s2.yaml
 research/configs/p3-mult5x5-nocot-s2.yaml
 research/configs/p3-mult5x5-cot-s2.yaml
@@ -99,21 +63,21 @@ research/configs/p3-mult5x5-enc_pause-s2.yaml
 research/configs/p3-mult5x5-enc_pause_curr-s2.yaml
 research/configs/p3-mult5x5-enc_nothought-s2.yaml
 research/configs/p3-mult5x5-enc_coconut_nocurr-s2.yaml
-research/configs/p3-mult5x5-enc_parallel-s2.yaml
-research/configs/p3-mult7x7-enc_coconut-s2.yaml
-research/configs/p3-mult7x7-nocot-s2.yaml
-research/configs/p3-mult7x7-cot-s2.yaml
-research/configs/p3-mult7x7-dec_coconut-s2.yaml
-research/configs/p3-mult7x7-enc_pause-s2.yaml
-research/configs/p3-mult7x7-enc_pause_curr-s2.yaml
-research/configs/p3-mult7x7-enc_nothought-s2.yaml
-research/configs/p3-mult7x7-enc_coconut_nocurr-s2.yaml
-research/configs/p3-mult7x7-enc_parallel-s2.yaml
+# --- Tier 3: K / N study on ProsQA (~15 GPU-h)
 research/configs/p3-prosqa-enc_pause-K1-s0.yaml
-research/configs/p3-prosqa-enc_pause-K12-s0.yaml
 research/configs/p3-prosqa-enc_pause-K3-s0.yaml
+research/configs/p3-prosqa-enc_pause-K12-s0.yaml
 research/configs/p3-prosqa-enc_coconut-c2-s0.yaml
-research/configs/p3-prosqa-enc_parallel-N13-s0.yaml
 research/configs/p3-prosqa-enc_parallel-N3-s0.yaml
-research/configs/p3-prosqa-dec_coconut-mix-s0.yaml
-research/configs/p3-prosqa-enc_coconut-mix-s0.yaml
+research/configs/p3-prosqa-enc_parallel-N13-s0.yaml
+# --- Tier 4 (only if budget remains): GSM8K seeds 1-2 core comparison (~50 GPU-h)
+research/configs/p3-gsm8k-cot-s1.yaml
+research/configs/p3-gsm8k-nocot-s1.yaml
+research/configs/p3-gsm8k-enc_coconut-s1.yaml
+research/configs/p3-gsm8k-dec_coconut-s1.yaml
+research/configs/p3-gsm8k-enc_pause_curr-s1.yaml
+research/configs/p3-gsm8k-cot-s2.yaml
+research/configs/p3-gsm8k-nocot-s2.yaml
+research/configs/p3-gsm8k-enc_coconut-s2.yaml
+research/configs/p3-gsm8k-dec_coconut-s2.yaml
+research/configs/p3-gsm8k-enc_pause_curr-s2.yaml

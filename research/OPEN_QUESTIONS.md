@@ -10,3 +10,4 @@
   (ii) move to a harder split, for example only questions with the longest gold path (5–6 steps), or regenerate ProsQA-style graphs with
   more hops;
   (iii) rely more on GSM8K, which has headroom but is expensive at 385k training examples.
+- Dropped for budget (D15): 7×7 multiplication, ProntoQA, GSM8K enc_parallel, and GSM8K seeds 1–2 for the controls. These are the first to re-add if time remains.

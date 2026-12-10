@@ -10,3 +10,4 @@ max_latent_stage: 5
 epochs_per_stage: 1
 num_epochs: 8
 max_new_tokens: 200
+train_size: 200000

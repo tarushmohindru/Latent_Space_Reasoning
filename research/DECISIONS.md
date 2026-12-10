@@ -253,3 +253,18 @@ Options: Coconut's rule as is (silently reports a CoT model), selecting the last
 Reason: the research question is about latent-only reasoning. This is also what the paper's setup implies, since its Coconut
 generates about 14 tokens on ProsQA, which means its selected model was latent-only.
 Reverse if: never for the main claim. A config flag `select_any_stage: true` exists for side analyses.
+
+## D15 — Fit the plan to a 10-day GPU budget (2026-12-10)
+The user has about 10 days (about 240 GPU-hours) of the single 40 GB MIG slice. Measured costs: ProsQA about 1.3 GPU-h per run. GSM8K CoT about 17 min per
+epoch alone (34 min with 2 concurrent jobs), so about 7 h per 25-epoch run. Two concurrent workers give **no** throughput gain, since per-job epoch
+time roughly doubles. The full queue (116 runs, with 7×7 and GSM8K at 3 seeds) would need about 3–4 weeks.
+Decision: tiered queue (`research/queue.txt`), with an estimated total of about 225 GPU-h:
+1. Seed 0 of the core: the ProsQA grid (9 methods), 5×5 multiplication (9), GSM8K (8, without enc_parallel). About 80 h.
+2. ProsQA seeds 1–2 (9 each), 5×5 seeds 1–2 (8 each, no enc_parallel), and the ProsQA uniform_prob=0.3 analysis models. About 80 h.
+3. The ProsQA K/N study (pause K ∈ {1,3,12}, Coconut c=2, parallel N ∈ {3,13}). About 15 h.
+4. Only if the budget remains: GSM8K seeds 1–2 for cot, nocot, enc_coconut, dec_coconut, enc_pause_curr. About 50 h.
+Cuts: 7×7 multiplication (dropped), ProntoQA (dropped, likely at the ceiling), GSM8K enc_parallel, and GSM8K extra controls beyond seed 0.
+5×5 is trained on a **fixed 200k subset** (the first 200k of 808k) for all methods and seeds.
+Never-run configs that were removed from the plan are kept in `research/configs/unrun_dropped/`.
+Consequence: GSM8K headline numbers may be single-seed for the controls. This will be stated where it applies.
+Reverse if: measured costs come in well under the estimates (re-add tier-4 or 7×7), or well over (cut tier 4, then tier 3's N13).

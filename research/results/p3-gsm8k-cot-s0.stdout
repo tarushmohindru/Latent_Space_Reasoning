@@ -5,3 +5,6 @@ W1210 11:06:16.977000 648305 torch/utils/_pytree.py:630] <enum 'ScaleCalculation
 [11:07:16] data: train=385620 val=500 test=1319
 Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 2088.50it/s]
 Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 2153.82it/s]
+[11:41:40]   val sample idx=0 ok=False gold='300' text='<<4-2=2>>\n<<2*.5=1>>\n<<1*12=12>>\n<<100/12=8.33>>\n<<8.33*100=833>>\n### 833'
+[11:41:40]   val sample idx=1 ok=False gold='10' text='<<1.5*2=3>>\n<<3+2.5=5.5>>\n<<1.5+3+5.5=11>>\n### 11'
+[11:41:41] {"epoch": 0, "stage": 0, "train_loss": 0.20990460210365186, "epoch_time_s": 2047.806424856186, "peak_mem_gb": 15.363272666931152, "val_acc": 0.368, "val_tokens": 42.09}
