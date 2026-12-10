@@ -6,3 +6,20 @@ W1210 13:55:29.962000 814600 torch/utils/_pytree.py:630] <enum 'ScaleCalculation
 Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 1815.72it/s]
 Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 2182.40it/s]
 W1210 13:56:45.860000 814600 torch/_inductor/utils.py:1797] [0/0_1] Not enough SMs to use max_autotune_gemm mode
+W1210 14:06:39.424000 814600 torch/_dynamo/convert_frame.py:2008] [0/8] torch._dynamo hit config.recompile_limit (8)
+W1210 14:06:39.424000 814600 torch/_dynamo/convert_frame.py:2008] [0/8]    function: 'new_forward' (/root/latent_research/.venv/lib/python3.12/site-packages/kernels/_internals/layer/layer.py:601)
+W1210 14:06:39.424000 814600 torch/_dynamo/convert_frame.py:2008] [0/8]    last reason: 0/7: len(kwargs) == 5                                         # return orig_forward(self, *args, **kwargs)  # oot/latent_research/.venv/lib/python3.12/site-packages/kernels/_internals/layer/layer.py:616 in new_forward
+W1210 14:06:39.424000 814600 torch/_dynamo/convert_frame.py:2008] [0/8] User stack trace:
+W1210 14:06:39.424000 814600 torch/_dynamo/convert_frame.py:2008] [0/8]   File "/root/latent_research/.venv/lib/python3.12/site-packages/kernels/_internals/layer/layer.py", line 616, in new_forward
+W1210 14:06:39.424000 814600 torch/_dynamo/convert_frame.py:2008] [0/8]     return orig_forward(self, *args, **kwargs)
+W1210 14:06:39.424000 814600 torch/_dynamo/convert_frame.py:2008] [0/8] To log all recompilation reasons, use TORCH_LOGS="recompiles".
+W1210 14:06:39.424000 814600 torch/_dynamo/convert_frame.py:2008] [0/8] To diagnose recompilation issues, see https://docs.pytorch.org/docs/main/user_guide/torch_compiler/compile/programming_model.recompilation.html
+[14:06:46]   val sample idx=0 ok=False gold='300' text='<<2+2=4>>\n<<4*.5=2>>\n<<4+2=6>>\n<<6*12=72>>\n<<72/4=18>>\n<<100/12=8.33>>\n### 8.33'
+[14:06:46]   val sample idx=1 ok=False gold='10' text='<<1.5*2=3>>\n<<3+2.5=5.5>>\n<<1.5+3+5.5=9>>\n### 9'
+[14:06:47] {"epoch": 0, "stage": 0, "train_loss": 0.2026025114538951, "epoch_time_s": 595.3392479419708, "peak_mem_gb": 21.35865879058838, "val_acc": 0.342, "val_tokens": 39.36}
+[14:16:25]   val sample idx=0 ok=False gold='300' text='<<4-2=2>>\n<<2*.5=1>>\n<<12*.5=6>>\n<<100/6=16.67>>\n### 16.67'
+[14:16:25]   val sample idx=1 ok=True gold='10' text='<<1.5*2=3>>\n<<3+2.5=5.5>>\n<<1.5+3+5.5=10>>\n### 10'
+[14:16:26] {"epoch": 1, "stage": 0, "train_loss": 0.11169902120330184, "epoch_time_s": 564.0959830284119, "peak_mem_gb": 21.35865879058838, "val_acc": 0.448, "val_tokens": 41.67}
+[14:26:03]   val sample idx=0 ok=False gold='300' text='<<4-2=2>>\n<<2/2=1>>\n<<100/1=100>>\n### 100'
+[14:26:03]   val sample idx=1 ok=False gold='10' text='<<1.5*2=3>>\n<<3+2.5=5.5>>\n<<1.5+3+5.5=11>>\n### 11'
+[14:26:03] {"epoch": 2, "stage": 0, "train_loss": 0.09001387614253606, "epoch_time_s": 563.5522487163544, "peak_mem_gb": 21.35865879058838, "val_acc": 0.432, "val_tokens": 40.862}

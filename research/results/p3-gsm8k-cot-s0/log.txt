@@ -1,2 +1,11 @@
 [13:55:25] run p3-gsm8k-cot-s0 cfg={'model_id': 'google/t5gemma-s-s-prefixlm', 'c_thought': 2, 'max_latent_stage': 3, 'epochs_per_stage': 3, 'num_epochs': 25, 'lr': 1e-05, 'weight_decay': 0.01, 'batch_size': 128, 'micro_batch': 64, 'eval_batch': 64, 'max_new_tokens': 64, 'seed': 0, 'train_size': None, 'val_size': None, 'test_size': None, 'n_slots_override': None, 'n_passes_parallel': None, 'init_from': None, 'start_epoch': 0, 'grad_clip': 1.0, 'latency_n': 100, 'eval_every': 1, 'grad_ckpt': False, 'uniform_prob': 0.0, 'stage0_epochs': None, 'save_epochs': [6], 'compile': True, 'fused_adam': True, 'length_bucket': True, 'run_id': 'p3-gsm8k-cot-s0', 'method': 'cot', 'data_dir': 'data/gsm8k', 'git_commit': 'b542ae5'}
 [13:56:29] data: train=385620 val=500 test=1319
+[14:06:46]   val sample idx=0 ok=False gold='300' text='<<2+2=4>>\n<<4*.5=2>>\n<<4+2=6>>\n<<6*12=72>>\n<<72/4=18>>\n<<100/12=8.33>>\n### 8.33'
+[14:06:46]   val sample idx=1 ok=False gold='10' text='<<1.5*2=3>>\n<<3+2.5=5.5>>\n<<1.5+3+5.5=9>>\n### 9'
+[14:06:47] {"epoch": 0, "stage": 0, "train_loss": 0.2026025114538951, "epoch_time_s": 595.3392479419708, "peak_mem_gb": 21.35865879058838, "val_acc": 0.342, "val_tokens": 39.36}
+[14:16:25]   val sample idx=0 ok=False gold='300' text='<<4-2=2>>\n<<2*.5=1>>\n<<12*.5=6>>\n<<100/6=16.67>>\n### 16.67'
+[14:16:25]   val sample idx=1 ok=True gold='10' text='<<1.5*2=3>>\n<<3+2.5=5.5>>\n<<1.5+3+5.5=10>>\n### 10'
+[14:16:26] {"epoch": 1, "stage": 0, "train_loss": 0.11169902120330184, "epoch_time_s": 564.0959830284119, "peak_mem_gb": 21.35865879058838, "val_acc": 0.448, "val_tokens": 41.67}
+[14:26:03]   val sample idx=0 ok=False gold='300' text='<<4-2=2>>\n<<2/2=1>>\n<<100/1=100>>\n### 100'
+[14:26:03]   val sample idx=1 ok=False gold='10' text='<<1.5*2=3>>\n<<3+2.5=5.5>>\n<<1.5+3+5.5=11>>\n### 11'
+[14:26:03] {"epoch": 2, "stage": 0, "train_loss": 0.09001387614253606, "epoch_time_s": 563.5522487163544, "peak_mem_gb": 21.35865879058838, "val_acc": 0.432, "val_tokens": 40.862}

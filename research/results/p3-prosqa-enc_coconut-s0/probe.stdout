@@ -2,3 +2,10 @@ W1210 13:57:13.602000 821639 torch/utils/_pytree.py:630] <enum 'KernelPreference
 W1210 13:57:13.625000 821639 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
 Loading weights:   0%|          | 0/228 [00:00<?, ?it/s]Loading weights:   0%|          | 1/228 [00:00<00:45,  5.04it/s]Loading weights:  61%|██████    | 139/228 [00:00<00:00, 324.43it/s]Loading weights: 100%|██████████| 228/228 [00:00<00:00, 465.61it/s]
 path bot 1 {'top1': 0.796, 'n': 500, 'chance': 0.04626730016567142}
+frontier bot 1 {'auc': 1.0, 'n_pos': 1478, 'n': 10899}
+path bot 2 {'top1': 0.806, 'n': 500, 'chance': 0.04626730016567142}
+frontier bot 2 {'auc': 0.9999409344895538, 'n_pos': 2199, 'n': 10899}
+path bot 3 {'top1': 0.74, 'n': 500, 'chance': 0.04626730016567142}
+frontier bot 3 {'auc': 0.9527576156349797, 'n_pos': 1671, 'n': 10899}
+path bot 4 {'top1': 0.8456375838926175, 'n': 298, 'chance': 0.04626730016567142}
+frontier bot 4 {'auc': 0.9661059762583349, 'n_pos': 660, 'n': 10899}
