@@ -1,0 +1,12 @@
+run_id: p3-prosqa-enc_coconut-bn-s0
+method: enc_coconut
+seed: 0
+bottleneck: true
+variant: bn
+data_dir: data/prosqa
+lr: 1.0e-05
+grad_clip: 1.0
+micro_batch: 32
+fused_adam: true
+length_bucket: true
+compile: false

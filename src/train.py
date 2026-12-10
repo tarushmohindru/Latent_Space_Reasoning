@@ -27,7 +27,7 @@ DEFAULTS = dict(
     max_new_tokens=128, seed=0, train_size=None, val_size=None, test_size=None,
     n_slots_override=None, n_passes_parallel=None, init_from=None, start_epoch=0,
     grad_clip=None, latency_n=100, eval_every=1, grad_ckpt=False, uniform_prob=0.0, stage0_epochs=None,
-    save_epochs=(), compile=False, fused_adam=False, length_bucket=False,
+    save_epochs=(), bottleneck=False, compile=False, fused_adam=False, length_bucket=False,
 )
 
 
@@ -137,7 +137,8 @@ def load_model(cfg):
         for emb in (hf.model.encoder.embed_tokens.weight, hf.model.decoder.embed_tokens.weight):
             for t in (tok.bot, tok.eot, tok.latent, tok.pause):
                 emb[t] = emb[src]
-    model = LatentT5(hf, tok, cfg["method"], n_passes_parallel=cfg.get("n_passes_parallel")).cuda()
+    model = LatentT5(hf, tok, cfg["method"], n_passes_parallel=cfg.get("n_passes_parallel"),
+                     bottleneck=bool(cfg.get("bottleneck"))).cuda()
     return model, tok
 
 

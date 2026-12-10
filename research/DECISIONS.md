@@ -310,3 +310,21 @@ Action, with no change to the run set yet:
   expected to fail, so latents could be needed), then the rest.
 - analyze.py also records the teacher-forced answer loss under each intervention (more sensitive than accuracy).
 Reported to the user, with a proposal for a bottleneck variant (the decoder sees only the slot and `<eot>` positions). Not adopted until the user decides.
+
+## D18 — Bottleneck variant added (2026-12-10, user approved)
+Motivation: D17. With option (b), the decoder bypasses the latents by cross-attending to the question.
+Definition: `bottleneck: true` masks the decoder's cross-attention to every encoder position before `prefix_len`, i.e. the question
+and `<bot>`. The decoder sees only the K slots and `<eot>`; the encoder (prefix-LM mask, latent feedback) is unchanged. Training, generation and
+analysis all go through `LatentT5.encode`, so the mask applies everywhere.
+Test (tests/test_mechanics.py): with encoder states detached, the decoder-loss gradient at question positions is exactly 0 for enc_coconut and
+enc_pause_curr, and each row's visible positions equal K+1.
+This changes the question to: *can encoder latents carry the reasoning when they are the only path to the decoder?*
+Runs (seed 0, otherwise identical to the main grid configs): enc_coconut-bn and its matched control enc_pause_curr-bn (same curriculum, same bottleneck width, no
+feedback) on ProsQA and 5×5. The control is needed to tell latent feedback from "K+1 extra positions to compute in".
+Caveat: at curriculum stage 0 the decoder must write the full CoT from `<eot>` alone (K=0), so early stages are harder than in the main grid.
+This is accepted as part of the variant's definition.
+Pre-stated readings:
+- enc_coconut-bn > enc_pause_curr-bn, with interventions (zero/swap/shuffle) dropping accuracy → latent feedback carries reasoning.
+- ≈ pause control → width or compute, not feedback.
+- Both far below the non-bottleneck runs → the encoder latents can't hold the needed information at this scale.
+Queue: ProsQA pair after the D17 controls; 5×5 pair after mult5x5 enc_coconut/nocot s0. Estimated cost: about 2 h per ProsQA run and 2–3 h per 5×5 run.

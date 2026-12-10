@@ -5,8 +5,12 @@ research/configs/p3-prosqa-enc_coconut-s0.yaml
 research/configs/p3-prosqa-enc_nothought-s0.yaml
 research/configs/p3-prosqa-nocot-s0.yaml
 research/configs/p3-prosqa-enc_pause_curr-s0.yaml
+research/configs/p3-prosqa-enc_coconut-bn-s0.yaml
+research/configs/p3-prosqa-enc_pause_curr-bn-s0.yaml
 research/configs/p3-mult5x5-enc_coconut-s0.yaml
 research/configs/p3-mult5x5-nocot-s0.yaml
+research/configs/p3-mult5x5-enc_coconut-bn-s0.yaml
+research/configs/p3-mult5x5-enc_pause_curr-bn-s0.yaml
 research/configs/p3-prosqa-cot-s0.yaml
 research/configs/p3-prosqa-dec_coconut-s0.yaml
 research/configs/p3-prosqa-enc_pause-s0.yaml

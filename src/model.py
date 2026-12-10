@@ -31,8 +31,10 @@ class _KV:
 
 
 class LatentT5(nn.Module):
-    def __init__(self, hf_model, tok, method, n_passes_parallel=None):
+    def __init__(self, hf_model, tok, method, n_passes_parallel=None, bottleneck=False):
         super().__init__()
+        assert not bottleneck or METHODS[method]["loc"] == "enc", "bottleneck is defined for encoder-side methods only"
+        self.bottleneck = bottleneck
         self.m = hf_model
         self.tok = tok
         self.method = method
@@ -121,7 +123,19 @@ class LatentT5(nn.Module):
 
     # ---------------------------------------------------------------- encoder
     def encode(self, batch, return_trace=False, intervene=None, naive=False):
-        """Returns (encoder hidden states (B,L,d), 2D encoder mask (B,L)) [+ list of fed-back latent vectors]."""
+        """Returns (encoder hidden states (B,L,d), 2D encoder mask (B,L)) [+ list of fed-back latent vectors].
+        bottleneck (D18): the decoder's cross-attention mask keeps only positions at or after prefix_len (the slots and <eot>), so
+        question information can reach the decoder only through them. Both encoder layouts keep the slots after prefix_len."""
+        out = self._encode(batch, return_trace, intervene, naive)
+        if not self.bottleneck:
+            return out
+        h, m2 = out[0], out[1]
+        P = batch["prefix_len"].to(m2.device)
+        keep = torch.arange(m2.shape[1], device=m2.device)[None] >= P[:, None]
+        m2 = m2 * keep.to(m2.dtype)
+        return (h, m2) + tuple(out[2:])
+
+    def _encode(self, batch, return_trace=False, intervene=None, naive=False):
         ids, attn = batch["enc"], batch["enc_attn"]
         K = batch["n_slots"]
         trace = []

@@ -92,6 +92,23 @@ def main():
                 ok &= tf == g
             print(f"[cache==teacher-forced] {meth}: {ok}  sample={tok.tk.decode(gen[0])!r}")
             assert ok
+    # D18 bottleneck: the decoder loss has exactly zero gradient w.r.t. encoder states at question positions
+    for meth in ("enc_coconut", "enc_pause_curr"):
+        cfgb = dict(DEFAULTS, method=meth, bottleneck=True)
+        mb, _ = load_model(cfgb)
+        itb = [build_example(ex, meth, 3, cfgb, tok) for ex in data[:8]]
+        bb = to_dev(collate(itb, tok))
+        orig = mb.encode
+        with torch.no_grad():
+            hb, mm = orig(bb)
+        hl = hb.detach().clone().requires_grad_(True)
+        mb.encode = lambda batch, return_trace=False, intervene=None, naive=False: (hl, mm)
+        mb(bb).backward()
+        g = hl.grad.norm(dim=-1)
+        pre = torch.arange(g.shape[1], device=g.device)[None] < bb["prefix_len"].cuda()[:, None]
+        print(f"[bottleneck] {meth}: max grad at question positions {g[pre].max().item()}, visible {mm.sum(1).tolist()}")
+        assert g[pre].max().item() == 0 and (mm.sum(1) == bb["n_slots"] + 1).all()
+        del mb
     print("ALL MECHANICS TESTS PASSED")
 
 

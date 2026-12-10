@@ -88,6 +88,13 @@ def main(group):
                   variant=f"N{N}", **base)
         for m in ["enc_coconut", "dec_coconut"]:
             write(f"p3-{task}-{m}-mix-s0", method=m, uniform_prob=0.3, variant="mix", **base)
+    elif group == "p3bn":  # D18: bottleneck variant (decoder sees only the slots and <eot>), with its pause control, seed 0
+        tasks = {"prosqa": dict(data_dir="data/prosqa", lr=1e-5, grad_clip=1.0),
+                 "mult5x5": dict(data_dir="data/mult5x5", lr=1e-5, grad_clip=1.0, c_thought=1, max_latent_stage=5,
+                                 epochs_per_stage=1, num_epochs=8, max_new_tokens=200, train_size=200000)}
+        for task, base in tasks.items():
+            for m in ["enc_coconut", "enc_pause_curr"]:
+                write(f"p3-{task}-{m}-bn-s0", method=m, seed=0, bottleneck=True, variant="bn", **base)
     else:
         raise SystemExit(f"unknown group {group}")
 
