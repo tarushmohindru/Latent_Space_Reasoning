@@ -106,3 +106,10 @@ Raw results: `results/<run_id>/` (metrics.jsonl, final.json, log.txt). Configs: 
 - Interventions: answer loss 0.00452–0.00457 against 0.00454 reference (within ±0.7%). This confirms the latents are unused. v1 is kept as `analysis_v1.json`.
 - k-sweep loss rises at k<6 (4.53 at k=0) only because the target there includes language steps the model no longer writes. Generation is unchanged.
 
+## Probes of p3-prosqa-enc_coconut-s0 (`probe.json`)
+- Bilinear path top-1 (chance 4.6%), by depth 1/2/3/4: `<bot>` 0.796/0.806/0.740/0.846; t1..t6 0.794–0.814 / 0.806–0.816 / 0.740–0.750 /
+  0.849–0.883. Frontier AUC: equal to `<bot>`'s within 0.003 at every depth. **The latents hold no more path information than the
+  question-only encoding (F6 met).**
+- Logit lens (LM head and encoder embedding): the path node's first token has median rank about 210–230k of 256k; top-10 hit rate 0 for every source.
+  The latents are not token-like.
+
