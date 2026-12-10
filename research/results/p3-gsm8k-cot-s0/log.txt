@@ -69,3 +69,10 @@
 [17:40:30]   val sample idx=0 ok=False gold='300' text='<<12/2=6>>\n<<100*6=600>>\n### 600'
 [17:40:30]   val sample idx=1 ok=True gold='10' text='<<2*1.5=3>>\n<<3+2.5=5.5>>\n<<1.5+3+5.5=10>>\n### 10'
 [17:40:30] {"epoch": 22, "stage": 0, "train_loss": 0.01186540097539403, "epoch_time_s": 567.275712966919, "peak_mem_gb": 21.35865879058838, "val_acc": 0.432, "val_tokens": 40.7}
+[17:50:12]   val sample idx=0 ok=False gold='300' text='<<4-2=2>>\n<<2/.5=4>>\n<<4*12=48>>\n<<100/48=2.0833>>\n### 2'
+[17:50:12]   val sample idx=1 ok=True gold='10' text='<<1.5*2=3>>\n<<3+2.5=5.5>>\n<<1.5+3+5.5=10>>\n### 10'
+[17:50:12] {"epoch": 23, "stage": 0, "train_loss": 0.011258908921251583, "epoch_time_s": 569.4895401000977, "peak_mem_gb": 21.35865879058838, "val_acc": 0.452, "val_tokens": 40.744}
+[17:59:02]   val sample idx=0 ok=False gold='300' text='<<4-2=2>>\n<<2/.5=4>>\n<<12*4=48>>\n<<100*48=4800>>\n### 48'
+[17:59:02]   val sample idx=1 ok=False gold='10' text='<<1.5*2=3>>\n<<3+2.5=5.5>>\n<<1.5+3+5.5=9>>\n### 9'
+[17:59:02] {"epoch": 24, "stage": 0, "train_loss": 0.01065891255090803, "epoch_time_s": 517.0561740398407, "peak_mem_gb": 21.35865879058838, "val_acc": 0.436, "val_tokens": 40.532}
+[18:00:12] FINAL {"status": "done", "run_id": "p3-gsm8k-cot-s0", "method": "cot", "seed": 0, "git_commit": "b542ae5", "best_val_acc": 0.488, "best_epoch": 7, "best_stage": 0, "n_slots_at_test": 0, "best_any_stage_val_acc": 0.488, "best_any_stage_epoch": 7, "best_any_stage_stage": 0, "selection": "latent_only", "test_acc": 0.43896891584533737, "test_avg_gen_tokens": 40.835481425322214, "test_eval_wall_s": 19.211584091186523, "latency_bs1_s": 0.4796975040435791, "train_time_s": 14198.04040813446, "train_peak_mem_gb": 21.35865879058838, "eval_peak_mem_gb": 4.3185248374938965}
