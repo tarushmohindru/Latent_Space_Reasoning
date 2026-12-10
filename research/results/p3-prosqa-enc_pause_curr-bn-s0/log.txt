@@ -108,3 +108,46 @@
 [23:04:21]   val sample idx=0 ok=True gold='Tom is a lempus.' text='### Tom is a lempus.'
 [23:04:21]   val sample idx=1 ok=True gold='Sally is a worpus.' text='### Sally is a worpus.'
 [23:04:21] {"epoch": 35, "stage": 7, "train_loss": 0.002798650329541992, "epoch_time_s": 59.93436932563782, "peak_mem_gb": 20.31831979751587, "val_acc": 0.9733333333333334, "val_tokens": 8.46}
+[23:05:22]   val sample idx=0 ok=True gold='Tom is a lempus.' text='### Tom is a lempus.'
+[23:05:22]   val sample idx=1 ok=True gold='Sally is a worpus.' text='### Sally is a worpus.'
+[23:05:24] {"epoch": 36, "stage": 7, "train_loss": 0.0030883550770908486, "epoch_time_s": 59.93437623977661, "peak_mem_gb": 20.31831979751587, "val_acc": 0.99, "val_tokens": 8.45}
+[23:06:26]   val sample idx=0 ok=True gold='Tom is a lempus.' text='### Tom is a lempus.'
+[23:06:26]   val sample idx=1 ok=True gold='Sally is a worpus.' text='### Sally is a worpus.'
+[23:06:26] {"epoch": 37, "stage": 7, "train_loss": 0.0031670304787824602, "epoch_time_s": 60.576963663101196, "peak_mem_gb": 20.31831979751587, "val_acc": 0.9866666666666667, "val_tokens": 8.46}
+[23:07:27]   val sample idx=0 ok=True gold='Tom is a lempus.' text='### Tom is a lempus.'
+[23:07:27]   val sample idx=1 ok=True gold='Sally is a worpus.' text='### Sally is a worpus.'
+[23:07:27] {"epoch": 38, "stage": 7, "train_loss": 0.002469158832705498, "epoch_time_s": 59.99066925048828, "peak_mem_gb": 20.31831979751587, "val_acc": 0.9766666666666667, "val_tokens": 8.46}
+[23:08:28]   val sample idx=0 ok=True gold='Tom is a lempus.' text='### Tom is a lempus.'
+[23:08:28]   val sample idx=1 ok=True gold='Sally is a worpus.' text='### Sally is a worpus.'
+[23:08:28] {"epoch": 39, "stage": 7, "train_loss": 0.003098265205397896, "epoch_time_s": 59.920522689819336, "peak_mem_gb": 20.31831979751587, "val_acc": 0.98, "val_tokens": 8.446666666666667}
+[23:09:30]   val sample idx=0 ok=True gold='Tom is a lempus.' text='### Tom is a lempus.'
+[23:09:30]   val sample idx=1 ok=True gold='Sally is a worpus.' text='### Sally is a worpus.'
+[23:09:30] {"epoch": 40, "stage": 8, "train_loss": 0.0027495800021470353, "epoch_time_s": 59.997397661209106, "peak_mem_gb": 20.31831979751587, "val_acc": 0.9733333333333334, "val_tokens": 8.46}
+[23:10:31]   val sample idx=0 ok=False gold='Tom is a lempus.' text='### Tom is a scrompus.'
+[23:10:31]   val sample idx=1 ok=True gold='Sally is a worpus.' text='### Sally is a worpus.'
+[23:10:31] {"epoch": 41, "stage": 8, "train_loss": 0.0021910624758139626, "epoch_time_s": 59.91963863372803, "peak_mem_gb": 20.31831979751587, "val_acc": 0.9766666666666667, "val_tokens": 8.46}
+[23:11:32]   val sample idx=0 ok=True gold='Tom is a lempus.' text='### Tom is a lempus.'
+[23:11:32]   val sample idx=1 ok=True gold='Sally is a worpus.' text='### Sally is a worpus.'
+[23:11:32] {"epoch": 42, "stage": 8, "train_loss": 0.0019442392277868926, "epoch_time_s": 59.89996147155762, "peak_mem_gb": 20.31831979751587, "val_acc": 0.9866666666666667, "val_tokens": 8.46}
+[23:12:34]   val sample idx=0 ok=True gold='Tom is a lempus.' text='### Tom is a lempus.'
+[23:12:34]   val sample idx=1 ok=True gold='Sally is a worpus.' text='### Sally is a worpus.'
+[23:12:35] {"epoch": 43, "stage": 8, "train_loss": 0.002929636077428662, "epoch_time_s": 60.564005613327026, "peak_mem_gb": 20.31831979751587, "val_acc": 0.9933333333333333, "val_tokens": 8.456666666666667}
+[23:13:37]   val sample idx=0 ok=True gold='Tom is a lempus.' text='### Tom is a lempus.'
+[23:13:37]   val sample idx=1 ok=True gold='Sally is a worpus.' text='### Sally is a worpus.'
+[23:13:37] {"epoch": 44, "stage": 8, "train_loss": 0.0026604846480725954, "epoch_time_s": 59.91080403327942, "peak_mem_gb": 20.31831979751587, "val_acc": 0.98, "val_tokens": 8.456666666666667}
+[23:14:38]   val sample idx=0 ok=True gold='Tom is a lempus.' text='### Tom is a lempus.'
+[23:14:38]   val sample idx=1 ok=True gold='Sally is a worpus.' text='### Sally is a worpus.'
+[23:14:38] {"epoch": 45, "stage": 9, "train_loss": 0.0025420959297913566, "epoch_time_s": 59.95483160018921, "peak_mem_gb": 20.31831979751587, "val_acc": 0.9866666666666667, "val_tokens": 8.463333333333333}
+[23:15:39]   val sample idx=0 ok=True gold='Tom is a lempus.' text='### Tom is a lempus.'
+[23:15:39]   val sample idx=1 ok=True gold='Sally is a worpus.' text='### Sally is a worpus.'
+[23:15:39] {"epoch": 46, "stage": 9, "train_loss": 0.0025636397160736504, "epoch_time_s": 60.604201555252075, "peak_mem_gb": 20.31831979751587, "val_acc": 0.9733333333333334, "val_tokens": 8.463333333333333}
+[23:16:40]   val sample idx=0 ok=True gold='Tom is a lempus.' text='### Tom is a lempus.'
+[23:16:40]   val sample idx=1 ok=True gold='Sally is a worpus.' text='### Sally is a worpus.'
+[23:16:40] {"epoch": 47, "stage": 9, "train_loss": 0.0022384876087190165, "epoch_time_s": 59.95240545272827, "peak_mem_gb": 20.31831979751587, "val_acc": 0.98, "val_tokens": 8.46}
+[23:17:41]   val sample idx=0 ok=True gold='Tom is a lempus.' text='### Tom is a lempus.'
+[23:17:41]   val sample idx=1 ok=True gold='Sally is a worpus.' text='### Sally is a worpus.'
+[23:17:41] {"epoch": 48, "stage": 9, "train_loss": 0.002290475582396843, "epoch_time_s": 60.074883460998535, "peak_mem_gb": 20.31831979751587, "val_acc": 0.98, "val_tokens": 8.463333333333333}
+[23:18:43]   val sample idx=0 ok=True gold='Tom is a lempus.' text='### Tom is a lempus.'
+[23:18:43]   val sample idx=1 ok=True gold='Sally is a worpus.' text='### Sally is a worpus.'
+[23:18:43] {"epoch": 49, "stage": 9, "train_loss": 0.001867134046380596, "epoch_time_s": 60.039435625076294, "peak_mem_gb": 20.31831979751587, "val_acc": 0.9866666666666667, "val_tokens": 8.46}
+[23:18:55] FINAL {"status": "done", "run_id": "p3-prosqa-enc_pause_curr-bn-s0", "method": "enc_pause_curr", "seed": 0, "git_commit": "b2ef325", "best_val_acc": 0.9933333333333333, "best_epoch": 43, "best_stage": 8, "n_slots_at_test": 6, "best_any_stage_val_acc": 0.9933333333333333, "best_any_stage_epoch": 43, "best_any_stage_stage": 8, "selection": "latent_only", "test_acc": 0.98, "test_avg_gen_tokens": 8.442, "test_eval_wall_s": 1.424119234085083, "latency_bs1_s": 0.08936511754989623, "train_time_s": 3258.3841528892517, "train_peak_mem_gb": 20.31831979751587, "eval_peak_mem_gb": 4.971228122711182}
