@@ -198,5 +198,6 @@ Generated with the official ProntoQA repo at the commit Coconut names (f0145b8),
 Coconut README (5-hop, fictional ontology, random ordering, 10,000 trials). It was then preprocessed with logic
 identical to `coconut/preprocessing/prontoqa.py` (9000/200/800 split). Result: 10,000 examples, all with 6 steps,
 answers True 4917 / False 5083. md5 of train/valid/test is recorded in `data/prontoqa/MD5`.
-Caveat: the instances are probably not the paper's exact ones (the generator's seed handling was not verified to
-match), but the distribution and settings are the same. Published numbers are therefore reference points, not exact targets.
+The generator seeds `random` and `numpy` with a fixed default (`--seed 62471893`), so these instances are very
+likely the paper's exact ones. This would only fail if Python or numpy RNG behaviour differs across versions.
+Not verified against the paper's files, which are not distributed.
