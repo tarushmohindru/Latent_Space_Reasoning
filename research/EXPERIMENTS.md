@@ -113,3 +113,14 @@ Raw results: `results/<run_id>/` (metrics.jsonl, final.json, log.txt). Configs: 
 - Logit lens (LM head and encoder embedding): the path node's first token has median rank about 210–230k of 256k; top-10 hit rate 0 for every source.
   The latents are not token-like.
 
+## p3-gsm8k-cot-s0 (attempt 3, D16 path) — DONE
+- commit b542ae5 · best validation 48.8% (epoch 7); **test 43.9%** (GPT-2 CoT in the paper: 42.9%). 40.8 generated tokens; bs1 latency 0.48 s; 14198 s
+  training (about 570 s per epoch, against about 2048 s with two concurrent jobs pre-D16); 21.4 GB peak. `epoch6.pt` saved for the GSM8K curriculum runs.
+- Validation peaked at epoch 7 and drifted to 44–46% by epoch 19 (overfitting); test is from epoch 7.
+
+## p3-prosqa-enc_nothought-s0 (control: curriculum without latent slots) — DONE
+- commit 1a4a095 · latent_only selection: best validation 99.7% (epoch 35); **test 99.2%**, 8.44 tokens, bs1 latency 0.089 s; 3214 s training.
+- Curve mirrors enc_coconut: 91.7% at epoch 0, 98–100% through every stage, 97.3–99.7% after the steps are dropped.
+- **Against enc_coconut (99.6%): a 0.4-point gap (2 of 500 questions); F2 met.** The gain over No-CoT (91.8%) comes with the curriculum
+  (CoT training followed by gradual removal), not with the latent slots.
+

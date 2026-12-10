@@ -1,0 +1,8 @@
+[18:56:41] run p3-prosqa-nocot-s0 cfg={'model_id': 'google/t5gemma-s-s-prefixlm', 'c_thought': 1, 'max_latent_stage': 6, 'epochs_per_stage': 5, 'num_epochs': 50, 'lr': 1e-05, 'weight_decay': 0.01, 'batch_size': 128, 'micro_batch': 32, 'eval_batch': 64, 'max_new_tokens': 128, 'seed': 0, 'train_size': None, 'val_size': None, 'test_size': None, 'n_slots_override': None, 'n_passes_parallel': None, 'init_from': None, 'start_epoch': 0, 'grad_clip': 1.0, 'latency_n': 100, 'eval_every': 1, 'grad_ckpt': False, 'uniform_prob': 0.0, 'stage0_epochs': None, 'save_epochs': (), 'bottleneck': False, 'compile': False, 'fused_adam': True, 'length_bucket': True, 'run_id': 'p3-prosqa-nocot-s0', 'method': 'nocot', 'data_dir': 'data/prosqa', 'git_commit': '59339d6'}
+[18:57:26] data: train=17886 val=300 test=500
+[18:58:30]   val sample idx=0 ok=True gold='Tom is a lempus.' text='### Tom is a lempus.'
+[18:58:30]   val sample idx=1 ok=False gold='Sally is a worpus.' text='### Sally is a fompus.'
+[18:58:31] {"epoch": 0, "stage": 0, "train_loss": 0.15600277941294136, "epoch_time_s": 60.192089557647705, "peak_mem_gb": 15.929344654083252, "val_acc": 0.62, "val_tokens": 8.353333333333333}
+[18:59:32]   val sample idx=0 ok=True gold='Tom is a lempus.' text='### Tom is a lempus.'
+[18:59:32]   val sample idx=1 ok=True gold='Sally is a worpus.' text='### Sally is a worpus.'
+[18:59:34] {"epoch": 1, "stage": 0, "train_loss": 0.039544132120794016, "epoch_time_s": 59.01652383804321, "peak_mem_gb": 15.929344654083252, "val_acc": 0.9, "val_tokens": 8.436666666666667}
