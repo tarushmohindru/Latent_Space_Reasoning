@@ -153,8 +153,24 @@ def collate(items, tok: Tok):
 
 
 def batches(items, bs, shuffle, rng: random.Random | None = None):
-    order = list(range(len(items)))
+    """Batches with a uniform slot count (needed for uniform_prob stage mixing). Without mixing, one bucket."""
+    buckets = {}
+    for j, it in enumerate(items):
+        buckets.setdefault(it["n_slots"], []).append(j)
+    out = []
+    for _, idx in sorted(buckets.items()):
+        if shuffle:
+            rng.shuffle(idx)
+        out += [idx[i : i + bs] for i in range(0, len(idx), bs)]
     if shuffle:
-        rng.shuffle(order)
-    for i in range(0, len(order), bs):
-        yield [items[j] for j in order[i : i + bs]]
+        rng.shuffle(out)
+    for b in out:
+        yield [items[j] for j in b]
+
+
+def train_stage_for(method, stage, ex, cfg, rng):
+    """Coconut uniform_prob: with prob p, train this example at a stage drawn uniformly from 0..n_steps."""
+    p = cfg.get("uniform_prob", 0.0)
+    if p > 0 and METHODS[method]["curriculum"] and rng.random() < p:
+        return rng.choice(range(len(ex["steps"]) + 1))
+    return stage

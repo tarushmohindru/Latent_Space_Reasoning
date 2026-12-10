@@ -16,7 +16,7 @@ import torch
 import yaml
 
 sys.path.insert(0, os.path.dirname(__file__))
-from data import METHODS, Tok, batches, build_example, collate, load_split  # noqa: E402
+from data import METHODS, Tok, batches, build_example, collate, load_split, train_stage_for  # noqa: E402
 from model import LatentT5  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -26,7 +26,7 @@ DEFAULTS = dict(
     lr=1e-4, weight_decay=0.01, batch_size=128, micro_batch=32, eval_batch=64,
     max_new_tokens=128, seed=0, train_size=None, val_size=None, test_size=None,
     n_slots_override=None, n_passes_parallel=None, init_from=None, start_epoch=0,
-    grad_clip=None, latency_n=100, eval_every=1, grad_ckpt=False,
+    grad_clip=None, latency_n=100, eval_every=1, grad_ckpt=False, uniform_prob=0.0,
 )
 
 
@@ -164,7 +164,8 @@ def main():
         if opt is None or stage != cur_stage:  # reset optimizer at each stage switch (Coconut)
             opt = torch.optim.AdamW(model.parameters(), lr=cfg["lr"], weight_decay=cfg["weight_decay"])
             cur_stage = stage
-        items = [build_example(ex, cfg["method"], stage, cfg, tok) for ex in train]
+        items = [build_example(ex, cfg["method"], train_stage_for(cfg["method"], stage, ex, cfg, rng), cfg, tok)
+                 for ex in train]
         model.train()
         t0 = time.time()
         losses = []
