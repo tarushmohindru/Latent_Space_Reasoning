@@ -92,3 +92,13 @@ Raw results: `results/<run_id>/` (metrics.jsonl, final.json, log.txt). Configs: 
 - p3-prosqa-nocot-s0 and p3-gsm8k-cot-s0 were paused (SIGSTOP) for about 2 min each while `scripts/bench_speed.py` ran (D16). Their epoch times
   around those minutes include the pause.
 
+## p3-prosqa-nocot-s0 → filed as p3pre-prosqa-nocot-s0 (pre-D16 path: micro-batch 16, no bucketing) — DONE
+- commit 0b2aac5 · best validation 94.0% (epoch 5); **test 91.8%**, 8.4 generated tokens, bs1 latency 0.123 s; 7896 s training; 10.5 GB peak.
+- Validation was flat (92–94%) from about epoch 5 onwards. A reference run; the grid's nocot seed 0 is rerun on the D16 path.
+
+## p3-prosqa-enc_coconut-s0 — DONE (D16 path, eager)
+- commit 6e6c3d5 · selection latent_only (D14): best validation 100% at epoch 36 (stage 7, 6 slots); **test 99.6%**, 8.44 generated tokens,
+  bs1 latency 0.128 s; 6797 s training; 20.7 GB peak (micro-batch 32).
+- Curve: 91.3% validation at epoch 0 (full CoT, 47.8 tokens); 98–100% at every stage; 97.7–100% in every fully latent epoch (30–49).
+- Interpretation pending the controls (enc_pause_curr, enc_nothought: F2) and the analyses (k-sweep, interventions F5, probes F6).
+

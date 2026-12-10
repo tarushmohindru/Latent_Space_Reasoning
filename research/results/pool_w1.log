@@ -5,3 +5,5 @@
 [w1] 2026-12-10 11:06:10 START p3-gsm8k-cot-s0
 [w1] 2026-12-10 11:58:31 END p3-gsm8k-cot-s0 rc=-15
 [w1] 2026-12-10 11:58:31 START p3-prosqa-enc_coconut-s0
+[w1] 2026-12-10 13:55:23 END p3-prosqa-enc_coconut-s0 rc=0
+[w1] 2026-12-10 13:55:23 START p3-gsm8k-cot-s0
