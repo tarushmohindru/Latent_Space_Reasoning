@@ -230,3 +230,14 @@ Options: ProsQA only (ceiling risk), a harder ProsQA with our own generator (no 
 T5Gemma-S scores 2% on GSM8K 5-shot).
 Reverse if: GSM8K CoT on T5Gemma-S stays near 0 after the CoT stage. Then the task is beyond the model, and only multiplication and ProsQA
 are informative, unless a larger checkpoint is used (D-next).
+
+## D13 — Multiplication protocol and chunked loss (2026-12-10)
+- Tasks: 5×5 and 7×7 multiplication, iCoT data (808k train / 1000 valid / 1000 test_bigbench). Steps = partial products (each with its
+  running sum), so there are n steps. Curriculum: c=1, max_latent_stage=n, **1 epoch per stage** (each epoch is about 6.3k optimizer steps at
+  batch 128), plus 2 final-stage epochs: 8 epochs (5×5) and 10 epochs (7×7) for every method. max_new_tokens 200 / 352.
+  lr 1e-5 and clip 1.0, as chosen on ProsQA baselines (D11). Not retuned per task, so that methods stay comparable.
+- Cross-entropy over the 256k vocabulary is computed in chunks of 1024 label tokens with recomputation in backward
+  (`LatentT5._chunked_ce`). Bit-identical loss and gradients against the unchunked version (scratch test, 1216 label tokens). It is needed
+  because 16 examples of 7×7 CoT already ran out of memory unchunked next to two other jobs.
+Reverse if: CoT on 5×5 fails to learn (val < 50% after the CoT stage). Then the budget, not the method, is limiting: increase epochs per
+stage for all methods.

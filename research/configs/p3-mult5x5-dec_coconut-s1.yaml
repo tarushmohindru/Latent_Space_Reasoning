@@ -1,0 +1,12 @@
+run_id: p3-mult5x5-dec_coconut-s1
+method: dec_coconut
+seed: 1
+data_dir: data/mult5x5
+lr: 1.0e-05
+grad_clip: 1.0
+micro_batch: 32
+c_thought: 1
+max_latent_stage: 5
+epochs_per_stage: 1
+num_epochs: 8
+max_new_tokens: 200

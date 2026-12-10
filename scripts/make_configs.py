@@ -36,6 +36,14 @@ def main(group):
             for lr in [1e-5, 3e-5]:
                 write(f"p2c-prosqa-{m}-lr{lr:.0e}-s0", method=m, data_dir="data/prosqa", seed=0, num_epochs=3,
                       lr=lr, grad_clip=1.0, latency_n=20)
+    elif group == "mult_main":  # D13: iCoT multiplication 5x5 / 7x7, one stage per partial product
+        for n, mnt in ((5, 200), (7, 352)):
+            base = dict(data_dir=f"data/mult{n}x{n}", lr=1e-5, grad_clip=1.0, micro_batch=32, c_thought=1,
+                        max_latent_stage=n, epochs_per_stage=1, num_epochs=n + 3, max_new_tokens=mnt)
+            for seed in [0, 1, 2]:
+                for m in ALL:
+                    extra = dict(grad_ckpt=True) if m == "enc_parallel" else {}
+                    write(f"p3-mult{n}x{n}-{m}-s{seed}", method=m, seed=seed, **base, **extra)
     elif group == "gsm8k_main":  # Coconut GSM8K protocol (args/gsm_*.yaml + paper: 6 CoT epochs before the curriculum)
         base = dict(data_dir="data/gsm8k", lr=1e-5, grad_clip=1.0, micro_batch=32, c_thought=2, max_latent_stage=3,
                     epochs_per_stage=3, num_epochs=25, max_new_tokens=64)

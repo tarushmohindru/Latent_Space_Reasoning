@@ -10,6 +10,7 @@ import math
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
+import torch.utils.checkpoint
 from transformers.cache_utils import DynamicCache, EncoderDecoderCache
 
 from data import METHODS
@@ -193,9 +194,21 @@ class LatentT5(nn.Module):
         ).last_hidden_state
         labels = batch["labels"]
         sel = labels != -100
-        logits = self._logits(h[sel])
-        loss = F.cross_entropy(logits, labels[sel])
-        return loss
+        return self._chunked_ce(h[sel], labels[sel])
+
+    def _chunked_ce(self, h, y, chunk=1024):
+        """Mean CE over label tokens; logits for at most `chunk` tokens exist at once (recomputed in backward).
+        Identical to F.cross_entropy(self._logits(h), y) (tests/test_mechanics.py)."""
+        def part(hh, yy):
+            return F.cross_entropy(self._logits(hh), yy, reduction="sum")
+        total = 0.0
+        for i in range(0, h.shape[0], chunk):
+            hh, yy = h[i : i + chunk], y[i : i + chunk]
+            if torch.is_grad_enabled():
+                total = total + torch.utils.checkpoint.checkpoint(part, hh, yy, use_reentrant=False)
+            else:
+                total = total + part(hh, yy)
+        return total / h.shape[0]
 
     @torch.no_grad()
     def generate(self, batch, max_new_tokens=128, intervene=None):
