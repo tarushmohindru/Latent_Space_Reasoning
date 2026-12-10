@@ -26,6 +26,11 @@ def main(group):
             extra = dict(grad_ckpt=True) if m == "enc_parallel" else {}
             write(f"p2-prosqa-{m}-s0", method=m, data_dir="data/prosqa", seed=0, train_size=512, val_size=64,
                   test_size=64, num_epochs=7, epochs_per_stage=1, latency_n=10, **extra)
+    elif group == "p2b_learn":  # Phase 2b: prove learning on full data, short schedules
+        for m in ["nocot", "cot"]:
+            write(f"p2b-prosqa-{m}-s0", method=m, data_dir="data/prosqa", seed=0, num_epochs=3, latency_n=20)
+        write("p2b-prosqa-enc_coconut-s0", method="enc_coconut", data_dir="data/prosqa", seed=0, num_epochs=8,
+              epochs_per_stage=1, latency_n=20)
     else:
         raise SystemExit(f"unknown group {group}")
 

@@ -1,0 +1,18 @@
+{
+ "status": "done",
+ "run_id": "p2-prosqa-dec_coconut-s0",
+ "method": "dec_coconut",
+ "seed": 0,
+ "git_commit": "b6e7850",
+ "best_val_acc": 0.0,
+ "best_epoch": 0,
+ "best_stage": 0,
+ "n_slots_at_test": 0,
+ "test_acc": 0.0,
+ "test_avg_gen_tokens": 129.0,
+ "test_eval_wall_s": 1.537149429321289,
+ "latency_bs1_s": 1.1996816396713257,
+ "train_time_s": 26.586439847946167,
+ "train_peak_mem_gb": 19.18901824951172,
+ "eval_peak_mem_gb": 4.914107322692871
+}

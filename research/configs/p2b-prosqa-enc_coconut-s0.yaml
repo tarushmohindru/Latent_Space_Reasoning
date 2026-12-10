@@ -1,0 +1,7 @@
+run_id: p2b-prosqa-enc_coconut-s0
+method: enc_coconut
+data_dir: data/prosqa
+seed: 0
+num_epochs: 8
+epochs_per_stage: 1
+latency_n: 20

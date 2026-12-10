@@ -1,0 +1,18 @@
+{
+ "status": "done",
+ "run_id": "p2-prosqa-nocot-s0",
+ "method": "nocot",
+ "seed": 0,
+ "git_commit": "b6e7850",
+ "best_val_acc": 0.0,
+ "best_epoch": 0,
+ "best_stage": 0,
+ "n_slots_at_test": 0,
+ "test_acc": 0.0,
+ "test_avg_gen_tokens": 2.0,
+ "test_eval_wall_s": 0.09573745727539062,
+ "latency_bs1_s": 0.02868962287902832,
+ "train_time_s": 15.283642053604126,
+ "train_peak_mem_gb": 13.858822345733643,
+ "eval_peak_mem_gb": 4.914098739624023
+}

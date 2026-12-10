@@ -1,0 +1,18 @@
+{
+ "status": "done",
+ "run_id": "p2-prosqa-enc_nothought-s0",
+ "method": "enc_nothought",
+ "seed": 0,
+ "git_commit": "b6e7850",
+ "best_val_acc": 0.0,
+ "best_epoch": 0,
+ "best_stage": 0,
+ "n_slots_at_test": 0,
+ "test_acc": 0.0,
+ "test_avg_gen_tokens": 129.0,
+ "test_eval_wall_s": 1.526667833328247,
+ "latency_bs1_s": 1.1991987943649292,
+ "train_time_s": 16.316850185394287,
+ "train_peak_mem_gb": 19.14907455444336,
+ "eval_peak_mem_gb": 4.914098739624023
+}

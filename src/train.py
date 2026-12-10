@@ -190,8 +190,10 @@ def main():
         rec = dict(epoch=epoch, stage=stage, train_loss=float(np.mean(losses)), epoch_time_s=ep_time,
                    peak_mem_gb=torch.cuda.max_memory_allocated() / 2**30)
         if (epoch + 1) % cfg["eval_every"] == 0 or epoch == cfg["num_epochs"] - 1:
-            vm, _ = evaluate(model, val, cfg, tok, stage, cfg["eval_batch"])
+            vm, vp = evaluate(model, val, cfg, tok, stage, cfg["eval_batch"], record=True)
             rec.update(val_acc=vm["acc"], val_tokens=vm["avg_tokens"])
+            for p in vp[:2]:
+                log(f"  val sample idx={p['idx']} ok={p['correct']} gold={p['gold']!r} text={p['text'][:160]!r}", fh)
             if vm["acc"] > best["acc"]:
                 best = dict(acc=vm["acc"], epoch=epoch, stage=stage)
                 torch.save(model.state_dict(), os.path.join(ck_dir, "best.pt"))

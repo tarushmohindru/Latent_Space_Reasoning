@@ -1,0 +1,18 @@
+{
+ "status": "done",
+ "run_id": "p2-prosqa-enc_coconut-s0",
+ "method": "enc_coconut",
+ "seed": 0,
+ "git_commit": "b6e7850",
+ "best_val_acc": 0.0,
+ "best_epoch": 0,
+ "best_stage": 0,
+ "n_slots_at_test": 0,
+ "test_acc": 0.0,
+ "test_avg_gen_tokens": 129.0,
+ "test_eval_wall_s": 1.505795955657959,
+ "latency_bs1_s": 1.2060383796691894,
+ "train_time_s": 24.53049612045288,
+ "train_peak_mem_gb": 19.197843551635742,
+ "eval_peak_mem_gb": 4.92438268661499
+}

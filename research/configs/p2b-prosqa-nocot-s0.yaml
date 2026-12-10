@@ -1,0 +1,6 @@
+run_id: p2b-prosqa-nocot-s0
+method: nocot
+data_dir: data/prosqa
+seed: 0
+num_epochs: 3
+latency_n: 20
