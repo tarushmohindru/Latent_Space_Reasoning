@@ -2,3 +2,7 @@
 W1210 13:55:29.939000 814600 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
 W1210 13:55:29.962000 814600 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
 Loading weights:   0%|          | 0/228 [00:00<?, ?it/s]Loading weights:   0%|          | 1/228 [00:00<00:40,  5.62it/s]Loading weights:  61%|██████    | 139/228 [00:00<00:00, 332.41it/s]Loading weights: 100%|██████████| 228/228 [00:00<00:00, 479.82it/s]
+[13:56:29] data: train=385620 val=500 test=1319
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 1815.72it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 2182.40it/s]
+W1210 13:56:45.860000 814600 torch/_inductor/utils.py:1797] [0/0_1] Not enough SMs to use max_autotune_gemm mode

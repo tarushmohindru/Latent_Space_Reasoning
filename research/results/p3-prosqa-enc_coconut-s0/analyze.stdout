@@ -1,0 +1,17 @@
+W1210 13:56:27.095000 816534 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1210 13:56:27.117000 816534 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+Loading weights:   0%|          | 0/228 [00:00<?, ?it/s]Loading weights:   0%|          | 1/228 [00:00<00:35,  6.40it/s]Loading weights:  61%|██████    | 139/228 [00:00<00:00, 345.35it/s]Loading weights: 100%|██████████| 228/228 [00:00<00:00, 505.51it/s]
+reference {'acc': 0.996, 'avg_tokens': 8.442, 'n_slots': 6}
+k 0 {'acc': 0.996, 'avg_tokens': 8.442, 'n_slots': 0}
+k 1 {'acc': 0.996, 'avg_tokens': 8.442, 'n_slots': 1}
+k 2 {'acc': 0.996, 'avg_tokens': 8.442, 'n_slots': 2}
+k 3 {'acc': 0.996, 'avg_tokens': 8.442, 'n_slots': 3}
+k 4 {'acc': 0.996, 'avg_tokens': 8.442, 'n_slots': 4}
+k 5 {'acc': 0.996, 'avg_tokens': 8.442, 'n_slots': 5}
+k 6 {'acc': 0.996, 'avg_tokens': 8.442, 'n_slots': 6}
+intervention constant {'acc': 0.996, 'avg_tokens': 8.442, 'n_slots': 6}
+intervention zero {'acc': 0.996, 'avg_tokens': 8.442, 'n_slots': 6}
+intervention swap {'acc': 0.996, 'avg_tokens': 8.442, 'n_slots': 6}
+intervention reverse {'acc': 0.996, 'avg_tokens': 8.442, 'n_slots': 6}
+intervention shuffle {'acc': 0.996, 'avg_tokens': 8.442, 'n_slots': 6}
+intervention first_only {'acc': 0.996, 'avg_tokens': 8.442, 'n_slots': 6}

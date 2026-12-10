@@ -1,0 +1,80 @@
+{
+ "run_id": "p3-prosqa-enc_coconut-s0",
+ "method": "enc_coconut",
+ "split": "test",
+ "best_stage": 7,
+ "reference": {
+  "acc": 0.996,
+  "avg_tokens": 8.442,
+  "n_slots": 6
+ },
+ "k_sweep": {
+  "0": {
+   "acc": 0.996,
+   "avg_tokens": 8.442,
+   "n_slots": 0
+  },
+  "1": {
+   "acc": 0.996,
+   "avg_tokens": 8.442,
+   "n_slots": 1
+  },
+  "2": {
+   "acc": 0.996,
+   "avg_tokens": 8.442,
+   "n_slots": 2
+  },
+  "3": {
+   "acc": 0.996,
+   "avg_tokens": 8.442,
+   "n_slots": 3
+  },
+  "4": {
+   "acc": 0.996,
+   "avg_tokens": 8.442,
+   "n_slots": 4
+  },
+  "5": {
+   "acc": 0.996,
+   "avg_tokens": 8.442,
+   "n_slots": 5
+  },
+  "6": {
+   "acc": 0.996,
+   "avg_tokens": 8.442,
+   "n_slots": 6
+  }
+ },
+ "interventions": {
+  "constant": {
+   "acc": 0.996,
+   "avg_tokens": 8.442,
+   "n_slots": 6
+  },
+  "zero": {
+   "acc": 0.996,
+   "avg_tokens": 8.442,
+   "n_slots": 6
+  },
+  "swap": {
+   "acc": 0.996,
+   "avg_tokens": 8.442,
+   "n_slots": 6
+  },
+  "reverse": {
+   "acc": 0.996,
+   "avg_tokens": 8.442,
+   "n_slots": 6
+  },
+  "shuffle": {
+   "acc": 0.996,
+   "avg_tokens": 8.442,
+   "n_slots": 6
+  },
+  "first_only": {
+   "acc": 0.996,
+   "avg_tokens": 8.442,
+   "n_slots": 6
+  }
+ }
+}

@@ -1,0 +1,4 @@
+W1210 13:57:13.602000 821639 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1210 13:57:13.625000 821639 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+Loading weights:   0%|          | 0/228 [00:00<?, ?it/s]Loading weights:   0%|          | 1/228 [00:00<00:45,  5.04it/s]Loading weights:  61%|██████    | 139/228 [00:00<00:00, 324.43it/s]Loading weights: 100%|██████████| 228/228 [00:00<00:00, 465.61it/s]
+path bot 1 {'top1': 0.796, 'n': 500, 'chance': 0.04626730016567142}
