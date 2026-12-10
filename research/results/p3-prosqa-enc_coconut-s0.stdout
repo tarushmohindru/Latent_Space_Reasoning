@@ -35,3 +35,6 @@ W1210 10:27:10.909000 499385 torch/utils/_pytree.py:630] <enum 'ScaleCalculation
 [11:00:49]   val sample idx=0 ok=True gold='Tom is a lempus.' text='Every terpus is a brimpus.\nEvery brimpus is a lempus.\n### Tom is a lempus.'
 [11:00:49]   val sample idx=1 ok=True gold='Sally is a worpus.' text='Every zhorpus is a zumpus.\nEvery zumpus is a vumpus.\nEvery vumpus is a worpus.\n### Sally is a worpus.'
 [11:00:49] {"epoch": 9, "stage": 1, "train_loss": 0.0073993758918071495, "epoch_time_s": 212.63876676559448, "peak_mem_gb": 13.216628074645996, "val_acc": 0.99, "val_tokens": 36.52}
+[11:04:37]   val sample idx=0 ok=True gold='Tom is a lempus.' text='Every brimpus is a lempus.\n### Tom is a lempus.'
+[11:04:37]   val sample idx=1 ok=True gold='Sally is a worpus.' text='Every zumpus is a vumpus.\nEvery vumpus is a worpus.\n### Sally is a worpus.'
+[11:04:37] {"epoch": 10, "stage": 2, "train_loss": 0.02047096515907502, "epoch_time_s": 223.1701159477234, "peak_mem_gb": 13.216628074645996, "val_acc": 0.9966666666666667, "val_tokens": 25.65}

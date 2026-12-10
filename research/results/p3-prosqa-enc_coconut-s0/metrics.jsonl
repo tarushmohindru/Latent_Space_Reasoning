@@ -8,3 +8,4 @@
 {"epoch": 7, "stage": 1, "train_loss": 0.010467094636113217, "epoch_time_s": 212.30929255485535, "peak_mem_gb": 13.216628074645996, "val_acc": 0.9933333333333333, "val_tokens": 36.04333333333334}
 {"epoch": 8, "stage": 1, "train_loss": 0.009188812793295394, "epoch_time_s": 212.30276918411255, "peak_mem_gb": 13.216628074645996, "val_acc": 0.9766666666666667, "val_tokens": 35.77333333333333}
 {"epoch": 9, "stage": 1, "train_loss": 0.0073993758918071495, "epoch_time_s": 212.63876676559448, "peak_mem_gb": 13.216628074645996, "val_acc": 0.99, "val_tokens": 36.52}
+{"epoch": 10, "stage": 2, "train_loss": 0.02047096515907502, "epoch_time_s": 223.1701159477234, "peak_mem_gb": 13.216628074645996, "val_acc": 0.9966666666666667, "val_tokens": 25.65}

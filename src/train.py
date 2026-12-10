@@ -63,6 +63,15 @@ def scheduled_stage(cfg, epoch):
     return 0 if epoch < s0 else 1 + (epoch - s0) // cfg["epochs_per_stage"]
 
 
+def latent_only(cfg, stage, data, tok):
+    """D14: an epoch is eligible for checkpoint selection only if no language reasoning step remains in any target
+    (always true for non-curriculum methods: nocot / cot / pause / nocurr are trained in one fixed format)."""
+    if not METHODS[cfg["method"]]["curriculum"]:
+        return True
+    from data import stage_plan
+    return all(stage_plan(cfg["method"], stage, len(ex["steps"]), cfg)[0] >= len(ex["steps"]) for ex in data)
+
+
 def to_dev(b):
     return {k: (v.cuda(non_blocking=True) if torch.is_tensor(v) else v) for k, v in b.items()}
 
@@ -162,7 +171,8 @@ def main():
     rng = random.Random(cfg["seed"])
     accum = cfg["batch_size"] // cfg["micro_batch"]
     opt, cur_stage = None, None
-    best = dict(acc=-1.0, epoch=-1, stage=None)
+    best = dict(acc=-1.0, epoch=-1, stage=None)  # selection pool (D14): latent-only epochs for curriculum methods
+    best_any = dict(acc=-1.0, epoch=-1, stage=None)  # reference: best at any stage
     mfh = open(os.path.join(out_dir, "metrics.jsonl"), "a")
     torch.cuda.reset_peak_memory_stats()
     t_train = 0.0
@@ -202,7 +212,10 @@ def main():
             rec.update(val_acc=vm["acc"], val_tokens=vm["avg_tokens"])
             for p in vp[:2]:
                 log(f"  val sample idx={p['idx']} ok={p['correct']} gold={p['gold']!r} text={p['text'][:160]!r}", fh)
-            if vm["acc"] > best["acc"]:
+            if vm["acc"] > best_any["acc"]:
+                best_any = dict(acc=vm["acc"], epoch=epoch, stage=stage)
+            eligible = latent_only(cfg, stage, val, tok) or cfg.get("select_any_stage")
+            if eligible and vm["acc"] > best["acc"]:
                 best = dict(acc=vm["acc"], epoch=epoch, stage=stage)
                 torch.save(model.state_dict(), os.path.join(ck_dir, "best.pt"))
         if epoch + 1 in cfg["save_epochs"]:  # e.g. CoT checkpoint after 6 epochs to initialise GSM8K curriculum runs
@@ -224,6 +237,8 @@ def main():
     n_slots = build_example(test[0], cfg["method"], best["stage"], cfg, tok, with_target=False)["n_slots"]
     final = dict(status="done", run_id=run_id, method=cfg["method"], seed=cfg["seed"], git_commit=cfg["git_commit"],
                  best_val_acc=best["acc"], best_epoch=best["epoch"], best_stage=best["stage"], n_slots_at_test=n_slots,
+                 best_any_stage_val_acc=best_any["acc"], best_any_stage_epoch=best_any["epoch"],
+                 best_any_stage_stage=best_any["stage"], selection="latent_only" if not cfg.get("select_any_stage") else "any",
                  test_acc=tm["acc"], test_avg_gen_tokens=tm["avg_tokens"], test_eval_wall_s=tm["wall_s"],
                  latency_bs1_s=lat, train_time_s=t_train, train_peak_mem_gb=train_peak, eval_peak_mem_gb=eval_peak)
     json.dump(final, open(os.path.join(out_dir, "final.json"), "w"), indent=1)
