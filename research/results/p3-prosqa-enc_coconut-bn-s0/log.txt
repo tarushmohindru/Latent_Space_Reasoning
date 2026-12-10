@@ -126,3 +126,28 @@
 [22:04:06]   val sample idx=0 ok=True gold='Tom is a lempus.' text='### Tom is a lempus.'
 [22:04:06]   val sample idx=1 ok=True gold='Sally is a worpus.' text='### Sally is a worpus.'
 [22:04:06] {"epoch": 41, "stage": 8, "train_loss": 0.0026362468801911817, "epoch_time_s": 131.50796842575073, "peak_mem_gb": 20.68195676803589, "val_acc": 0.99, "val_tokens": 8.453333333333333}
+[22:06:18]   val sample idx=0 ok=True gold='Tom is a lempus.' text='### Tom is a lempus.'
+[22:06:18]   val sample idx=1 ok=True gold='Sally is a worpus.' text='### Sally is a worpus.'
+[22:06:18] {"epoch": 42, "stage": 8, "train_loss": 0.0016835304060259498, "epoch_time_s": 130.81342148780823, "peak_mem_gb": 20.68195676803589, "val_acc": 0.9833333333333333, "val_tokens": 8.453333333333333}
+[22:08:31]   val sample idx=0 ok=True gold='Tom is a lempus.' text='### Tom is a lempus.'
+[22:08:31]   val sample idx=1 ok=True gold='Sally is a worpus.' text='### Sally is a worpus.'
+[22:08:31] {"epoch": 43, "stage": 8, "train_loss": 0.002204144358674759, "epoch_time_s": 131.4750213623047, "peak_mem_gb": 20.68195676803589, "val_acc": 0.99, "val_tokens": 8.456666666666667}
+[22:10:42]   val sample idx=0 ok=True gold='Tom is a lempus.' text='### Tom is a lempus.'
+[22:10:42]   val sample idx=1 ok=True gold='Sally is a worpus.' text='### Sally is a worpus.'
+[22:10:45] {"epoch": 44, "stage": 8, "train_loss": 0.0017818931073243823, "epoch_time_s": 130.2657482624054, "peak_mem_gb": 20.68195676803589, "val_acc": 0.9933333333333333, "val_tokens": 8.456666666666667}
+[22:12:57]   val sample idx=0 ok=True gold='Tom is a lempus.' text='### Tom is a lempus.'
+[22:12:57]   val sample idx=1 ok=True gold='Sally is a worpus.' text='### Sally is a worpus.'
+[22:12:57] {"epoch": 45, "stage": 9, "train_loss": 0.0016352569407488843, "epoch_time_s": 130.9601182937622, "peak_mem_gb": 20.68195676803589, "val_acc": 0.9933333333333333, "val_tokens": 8.456666666666667}
+[22:15:10]   val sample idx=0 ok=True gold='Tom is a lempus.' text='### Tom is a lempus.'
+[22:15:10]   val sample idx=1 ok=True gold='Sally is a worpus.' text='### Sally is a worpus.'
+[22:15:10] {"epoch": 46, "stage": 9, "train_loss": 0.001685619312472405, "epoch_time_s": 131.30481910705566, "peak_mem_gb": 20.68195676803589, "val_acc": 0.9933333333333333, "val_tokens": 8.453333333333333}
+[22:17:22]   val sample idx=0 ok=True gold='Tom is a lempus.' text='### Tom is a lempus.'
+[22:17:22]   val sample idx=1 ok=True gold='Sally is a worpus.' text='### Sally is a worpus.'
+[22:17:22] {"epoch": 47, "stage": 9, "train_loss": 0.0028150359994905134, "epoch_time_s": 131.2943413257599, "peak_mem_gb": 20.68195676803589, "val_acc": 0.99, "val_tokens": 8.456666666666667}
+[22:19:35]   val sample idx=0 ok=True gold='Tom is a lempus.' text='### Tom is a lempus.'
+[22:19:35]   val sample idx=1 ok=True gold='Sally is a worpus.' text='### Sally is a worpus.'
+[22:19:35] {"epoch": 48, "stage": 9, "train_loss": 0.00156341163167859, "epoch_time_s": 130.94223880767822, "peak_mem_gb": 20.68195676803589, "val_acc": 0.9866666666666667, "val_tokens": 8.453333333333333}
+[22:21:48]   val sample idx=0 ok=True gold='Tom is a lempus.' text='### Tom is a lempus.'
+[22:21:48]   val sample idx=1 ok=True gold='Sally is a worpus.' text='### Sally is a worpus.'
+[22:21:48] {"epoch": 49, "stage": 9, "train_loss": 0.0019922359478994796, "epoch_time_s": 130.88840770721436, "peak_mem_gb": 20.68195676803589, "val_acc": 0.9866666666666667, "val_tokens": 8.456666666666667}
+[22:22:03] FINAL {"status": "done", "run_id": "p3-prosqa-enc_coconut-bn-s0", "method": "enc_coconut", "seed": 0, "git_commit": "c7f857a", "best_val_acc": 0.9933333333333333, "best_epoch": 44, "best_stage": 8, "n_slots_at_test": 6, "best_any_stage_val_acc": 0.9933333333333333, "best_any_stage_epoch": 44, "best_any_stage_stage": 8, "selection": "latent_only", "test_acc": 0.992, "test_avg_gen_tokens": 8.436, "test_eval_wall_s": 1.656914472579956, "latency_bs1_s": 0.1318037247657776, "train_time_s": 5627.084295749664, "train_peak_mem_gb": 20.68195676803589, "eval_peak_mem_gb": 5.941850185394287}
