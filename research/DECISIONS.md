@@ -289,3 +289,24 @@ Decision: **one code path per task, so no comparison mixes paths.**
 - Isolated latency (`time_eval.py`) uses the eager path for all methods, which is consistent within a task.
 Not done: attention-kernel swaps (SDPA drops Gemma's logit softcap, which changes the math; flex-attention with per-length recompiles is risky), and CUDA graphs (variable shapes).
 Reverse if: a compiled run's curve departs from its eager counterpart's expected behaviour, for example GSM8K CoT validation after epoch 1 far below 36.8%.
+
+## D17 — ProsQA seed 0: the encoder latents are causally unused (F5, F6 met); queue reprioritised (2026-12-10 17:30)
+Evidence (p3-prosqa-enc_coconut-s0; test 99.6% vs p3pre nocot 91.8%):
+- k-sweep: accuracy 99.6% and 8.44 tokens for every k = 0..6. With k=0 the model skips the language steps it was once trained to write.
+- Interventions (constant, zero, swap, reverse, shuffle, first_only): all exactly 99.6%, 8.44 tokens.
+- Direct check (64 test questions): zeroing the fed-back inputs changes slot outputs by 153 (mean norm 148) and the prefix by exactly 0
+  (prefix-LM mask, by design). Teacher-forced answer loss is 0.00025 for reference, zeroed and swapped latents alike. **The decoder reads
+  nothing from the slot or `<eot>` positions.**
+- Probes: path top-1 and frontier AUC from t1..t6 equal those from `<bot>` (the question-only encoding) at every depth, e.g. depth 1: 0.796 vs
+  0.794–0.814. F6 met.
+Reading: on ProsQA, the pre-registered falsification criteria F4, F5 and F6 hold for option (b). The 7.8-point gain over No-CoT is not latent reasoning.
+Candidates: (i) the CoT stages of the curriculum improve the question encoding itself (the enc_nothought control tests this); (ii) the D16 vs
+pre-D16 training path (the nocot rerun tests this); (iii) seed noise (seeds 1–2).
+Structural cause, a hypothesis: in option (b) the decoder cross-attends to the question tokens directly, and the bidirectional 8-layer encoder plus 8-layer
+decoder can solve ProsQA without the slots. Nothing forces information through the latents. GPT-2 Coconut had no such bypass of depth-limited
+computation on a 1-hop-per-layer-limited task.
+Action, with no change to the run set yet:
+- Queue order: enc_nothought s0, nocot s0 (D16 path), enc_pause_curr s0, then mult5x5 enc_coconut and nocot s0 (a task where No-CoT is
+  expected to fail, so latents could be needed), then the rest.
+- analyze.py also records the teacher-forced answer loss under each intervention (more sensitive than accuracy).
+Reported to the user, with a proposal for a bottleneck variant (the decoder sees only the slot and `<eot>` positions). Not adopted until the user decides.

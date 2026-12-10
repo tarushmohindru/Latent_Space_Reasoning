@@ -24,7 +24,9 @@ def run_eval(model, data, cfg, tok, stage, intervention=None, bs=64, seed=0):
     by_idx = {ex["idx"]: ex for ex in data}
     g = torch.Generator(device="cpu").manual_seed(seed)
     cor = ntok = 0
-    for chunk in batches(items, bs, shuffle=False):
+    tf_items = [build_example(ex, cfg["method"], stage, cfg, tok) for ex in data]  # with targets, for teacher-forced loss
+    tf_loss = tf_n = 0.0
+    for ci, chunk in enumerate(batches(items, bs, shuffle=False)):
         b = to_dev(collate(chunk, tok))
         fn = None
         if intervention:
@@ -50,10 +52,14 @@ def run_eval(model, data, cfg, tok, stage, intervention=None, bs=64, seed=0):
                 raise ValueError(intervention)
         with torch.autocast("cuda", dtype=torch.bfloat16):
             gen = model.generate(b, max_new_tokens=cfg["max_new_tokens"], intervene=fn)
+            # D17: teacher-forced loss of the gold target under the same intervention (more sensitive than accuracy)
+            tb = to_dev(collate(tf_items[ci * bs : (ci + 1) * bs], tok))
+            tf_loss += model(tb, intervene=fn).item() * len(chunk)
+            tf_n += len(chunk)
         for it, gtoks in zip(chunk, gen):
             cor += extract_answer(tok.tk.decode(gtoks, skip_special_tokens=True)) == by_idx[it["idx"]]["answer"]
             ntok += len(gtoks) + 1
-    return dict(acc=cor / len(items), avg_tokens=ntok / len(items), n_slots=items[0]["n_slots"])
+    return dict(acc=cor / len(items), avg_tokens=ntok / len(items), n_slots=items[0]["n_slots"], tf_loss=tf_loss / tf_n)
 
 
 def main():

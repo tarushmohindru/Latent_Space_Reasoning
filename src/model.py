@@ -182,12 +182,13 @@ class LatentT5(nn.Module):
             dec_emb = dec_emb.index_put((ar, idx), (src / self.scale).to(dec_emb.dtype))
         return dec_emb
 
-    def forward(self, batch):
-        enc_h, enc_attn = self.encode(batch)
+    def forward(self, batch, intervene=None):
+        enc_h, enc_attn = self.encode(batch, intervene=intervene)
         dec_emb = self.dec.embed_tokens(batch["dec_in"])
         K = batch["n_slots"]
         if self.spec["loc"] == "dec" and self.spec["slot"] == "latent" and K > 0:
-            dec_emb = self._dec_latent_embeds(dec_emb, enc_h, enc_attn, K, batch["dec_slot_start"])
+            dec_emb = self._dec_latent_embeds(dec_emb, enc_h, enc_attn, K, batch["dec_slot_start"],
+                                              intervene=intervene, batch=batch)
         h = self.dec(
             inputs_embeds=dec_emb, attention_mask=batch["dec_attn"], encoder_hidden_states=enc_h,
             encoder_attention_mask=enc_attn, use_cache=False,

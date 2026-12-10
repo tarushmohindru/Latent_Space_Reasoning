@@ -2,16 +2,16 @@
 # --- Tier 1: seed 0 of everything core (~80 GPU-h)
 research/configs/p3-gsm8k-cot-s0.yaml
 research/configs/p3-prosqa-enc_coconut-s0.yaml
+research/configs/p3-prosqa-enc_nothought-s0.yaml
 research/configs/p3-prosqa-nocot-s0.yaml
+research/configs/p3-prosqa-enc_pause_curr-s0.yaml
+research/configs/p3-mult5x5-enc_coconut-s0.yaml
+research/configs/p3-mult5x5-nocot-s0.yaml
 research/configs/p3-prosqa-cot-s0.yaml
 research/configs/p3-prosqa-dec_coconut-s0.yaml
 research/configs/p3-prosqa-enc_pause-s0.yaml
-research/configs/p3-prosqa-enc_pause_curr-s0.yaml
-research/configs/p3-prosqa-enc_nothought-s0.yaml
 research/configs/p3-prosqa-enc_coconut_nocurr-s0.yaml
 research/configs/p3-prosqa-enc_parallel-s0.yaml
-research/configs/p3-mult5x5-enc_coconut-s0.yaml
-research/configs/p3-mult5x5-nocot-s0.yaml
 research/configs/p3-mult5x5-cot-s0.yaml
 research/configs/p3-mult5x5-dec_coconut-s0.yaml
 research/configs/p3-mult5x5-enc_pause-s0.yaml
