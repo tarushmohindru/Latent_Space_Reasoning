@@ -29,3 +29,5 @@
 [w1] 2026-12-11 03:43:19 START p3-prosqa-cot-s0
 [w1] 2026-12-11 04:55:01 END p3-prosqa-cot-s0 rc=0
 [w1] 2026-12-11 04:55:01 START p3-prosqa-dec_coconut-s0
+[w1] 2026-12-11 06:49:16 END p3-prosqa-dec_coconut-s0 rc=0
+[w1] 2026-12-11 06:49:16 START p3-prosqa-enc_pause-s0

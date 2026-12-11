@@ -1,0 +1,22 @@
+{
+ "status": "done",
+ "run_id": "p3-prosqa-dec_coconut-s0",
+ "method": "dec_coconut",
+ "seed": 0,
+ "git_commit": "0617150",
+ "best_val_acc": 1.0,
+ "best_epoch": 34,
+ "best_stage": 6,
+ "n_slots_at_test": 6,
+ "best_any_stage_val_acc": 1.0,
+ "best_any_stage_epoch": 7,
+ "best_any_stage_stage": 1,
+ "selection": "latent_only",
+ "test_acc": 0.996,
+ "test_avg_gen_tokens": 8.444,
+ "test_eval_wall_s": 1.9253425598144531,
+ "latency_bs1_s": 0.14575528144836425,
+ "train_time_s": 6656.120788097382,
+ "train_peak_mem_gb": 20.71042490005493,
+ "eval_peak_mem_gb": 4.929646015167236
+}

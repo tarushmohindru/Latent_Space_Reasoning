@@ -140,3 +140,19 @@ W1211 04:55:08.292000 982903 torch/utils/_pytree.py:630] <enum 'ScaleCalculation
 [06:35:12]   val sample idx=0 ok=True gold='Tom is a lempus.' text='### Tom is a lempus.'
 [06:35:12]   val sample idx=1 ok=True gold='Sally is a worpus.' text='### Sally is a worpus.'
 [06:35:12] {"epoch": 44, "stage": 8, "train_loss": 0.001332594271472482, "epoch_time_s": 163.93180346488953, "peak_mem_gb": 20.71042490005493, "val_acc": 0.9933333333333333, "val_tokens": 8.453333333333333}
+[06:37:56]   val sample idx=0 ok=True gold='Tom is a lempus.' text='### Tom is a lempus.'
+[06:37:56]   val sample idx=1 ok=True gold='Sally is a worpus.' text='### Sally is a worpus.'
+[06:37:56] {"epoch": 45, "stage": 9, "train_loss": 0.0024644976901902547, "epoch_time_s": 162.62897109985352, "peak_mem_gb": 20.71042490005493, "val_acc": 0.9866666666666667, "val_tokens": 8.456666666666667}
+[06:40:42]   val sample idx=0 ok=False gold='Tom is a lempus.' text='### Tom is a scrompus.'
+[06:40:42]   val sample idx=1 ok=True gold='Sally is a worpus.' text='### Sally is a worpus.'
+[06:40:42] {"epoch": 46, "stage": 9, "train_loss": 0.0023383456913131126, "epoch_time_s": 163.6835629940033, "peak_mem_gb": 20.71042490005493, "val_acc": 0.9866666666666667, "val_tokens": 8.463333333333333}
+[06:43:26]   val sample idx=0 ok=True gold='Tom is a lempus.' text='### Tom is a lempus.'
+[06:43:26]   val sample idx=1 ok=True gold='Sally is a worpus.' text='### Sally is a worpus.'
+[06:43:26] {"epoch": 47, "stage": 9, "train_loss": 0.0014712571987648112, "epoch_time_s": 162.42612957954407, "peak_mem_gb": 20.71042490005493, "val_acc": 0.9933333333333333, "val_tokens": 8.463333333333333}
+[06:46:11]   val sample idx=0 ok=True gold='Tom is a lempus.' text='### Tom is a lempus.'
+[06:46:11]   val sample idx=1 ok=True gold='Sally is a worpus.' text='### Sally is a worpus.'
+[06:46:11] {"epoch": 48, "stage": 9, "train_loss": 0.002922654837040571, "epoch_time_s": 163.7786259651184, "peak_mem_gb": 20.71042490005493, "val_acc": 0.9966666666666667, "val_tokens": 8.456666666666667}
+[06:48:57]   val sample idx=0 ok=True gold='Tom is a lempus.' text='### Tom is a lempus.'
+[06:48:57]   val sample idx=1 ok=True gold='Sally is a worpus.' text='### Sally is a worpus.'
+[06:48:57] {"epoch": 49, "stage": 9, "train_loss": 0.0009570120840232265, "epoch_time_s": 164.73104047775269, "peak_mem_gb": 20.71042490005493, "val_acc": 0.9966666666666667, "val_tokens": 8.456666666666667}
+[06:49:15] FINAL {"status": "done", "run_id": "p3-prosqa-dec_coconut-s0", "method": "dec_coconut", "seed": 0, "git_commit": "0617150", "best_val_acc": 1.0, "best_epoch": 34, "best_stage": 6, "n_slots_at_test": 6, "best_any_stage_val_acc": 1.0, "best_any_stage_epoch": 7, "best_any_stage_stage": 1, "selection": "latent_only", "test_acc": 0.996, "test_avg_gen_tokens": 8.444, "test_eval_wall_s": 1.9253425598144531, "latency_bs1_s": 0.14575528144836425, "train_time_s": 6656.120788097382, "train_peak_mem_gb": 20.71042490005493, "eval_peak_mem_gb": 4.929646015167236}
