@@ -40,3 +40,18 @@ W1211 22:16:20.591000 991551 torch/_dynamo/convert_frame.py:2008] [0/8] To diagn
 [23:04:41]   val sample idx=0 ok=False gold='300' text='### 1500'
 [23:04:41]   val sample idx=1 ok=True gold='10' text='### 10'
 [23:04:43] {"epoch": 8, "stage": 0, "train_loss": 0.2074396147607825, "epoch_time_s": 358.39171051979065, "peak_mem_gb": 10.787347793579102, "val_acc": 0.294, "val_tokens": 5.454}
+[23:10:43]   val sample idx=0 ok=True gold='300' text='### 300'
+[23:10:43]   val sample idx=1 ok=True gold='10' text='### 10'
+[23:10:43] {"epoch": 9, "stage": 0, "train_loss": 0.18785366455766558, "epoch_time_s": 354.55144739151, "peak_mem_gb": 10.787347793579102, "val_acc": 0.274, "val_tokens": 5.428}
+[23:16:43]   val sample idx=0 ok=False gold='300' text='### 1500'
+[23:16:43]   val sample idx=1 ok=True gold='10' text='### 10'
+[23:16:45] {"epoch": 10, "stage": 0, "train_loss": 0.17040298266264148, "epoch_time_s": 354.3110113143921, "peak_mem_gb": 10.787347793579102, "val_acc": 0.296, "val_tokens": 5.43}
+[23:22:46]   val sample idx=0 ok=False gold='300' text='### 1500'
+[23:22:46]   val sample idx=1 ok=True gold='10' text='### 10'
+[23:22:48] {"epoch": 11, "stage": 0, "train_loss": 0.1543785996323682, "epoch_time_s": 355.26035737991333, "peak_mem_gb": 10.787347793579102, "val_acc": 0.298, "val_tokens": 5.46}
+[23:28:50]   val sample idx=0 ok=True gold='300' text='### 300'
+[23:28:50]   val sample idx=1 ok=True gold='10' text='### 10'
+[23:28:52] {"epoch": 12, "stage": 0, "train_loss": 0.1392657344427808, "epoch_time_s": 356.2181570529938, "peak_mem_gb": 10.794514656066895, "val_acc": 0.302, "val_tokens": 5.45}
+[23:34:54]   val sample idx=0 ok=False gold='300' text='### 150'
+[23:34:54]   val sample idx=1 ok=True gold='10' text='### 10'
+[23:34:54] {"epoch": 13, "stage": 0, "train_loss": 0.1255706946758268, "epoch_time_s": 355.5764033794403, "peak_mem_gb": 11.012250900268555, "val_acc": 0.296, "val_tokens": 5.456}
