@@ -15,3 +15,13 @@
 [17:33:47]   val sample idx=0 ok=False gold='6 3 6 6 8 0 6 4 6 0' text='0 0 0 0 5 6 2 7 5 0\n### 6 3 0 0 0 0 0 5 6 0'
 [17:33:47]   val sample idx=1 ok=False gold='4 8 4 4 6 1 2 7 2 1' text='0 0 0 0 8 6 0 0 0 1\n### 4 8 0 0 4 0 0 7 2 1'
 [17:33:47] {"epoch": 4, "stage": 4, "train_loss": 0.30702399759292603, "epoch_time_s": 253.52371263504028, "peak_mem_gb": 11.430994510650635, "val_acc": 0.0, "val_tokens": 42.0}
+[17:37:28]   val sample idx=0 ok=False gold='6 3 6 6 8 0 6 4 6 0' text='### 6 3 0 0 0 0 0 5 6 0'
+[17:37:28]   val sample idx=1 ok=False gold='4 8 4 4 6 1 2 7 2 1' text='### 4 8 0 4 0 0 0 6 2 1'
+[17:37:29] {"epoch": 5, "stage": 5, "train_loss": 0.5913570463752746, "epoch_time_s": 213.36896204948425, "peak_mem_gb": 11.430994510650635, "val_acc": 0.0, "val_tokens": 22.0}
+[17:41:12]   val sample idx=0 ok=False gold='6 3 6 6 8 0 6 4 6 0' text='### 6 3 0 8 0 0 0 5 6 0'
+[17:41:12]   val sample idx=1 ok=False gold='4 8 4 4 6 1 2 7 2 1' text='### 4 8 9 0 0 9 0 8 2 1'
+[17:41:12] {"epoch": 6, "stage": 6, "train_loss": 0.5605627298927307, "epoch_time_s": 214.09734916687012, "peak_mem_gb": 11.430994510650635, "val_acc": 0.0, "val_tokens": 22.0}
+[17:44:51]   val sample idx=0 ok=False gold='6 3 6 6 8 0 6 4 6 0' text='### 6 3 3 2 6 2 2 4 6 0'
+[17:44:51]   val sample idx=1 ok=False gold='4 8 4 4 6 1 2 7 2 1' text='### 4 8 3 2 6 0 2 7 2 1'
+[17:44:51] {"epoch": 7, "stage": 7, "train_loss": 0.5385933595275879, "epoch_time_s": 211.5781192779541, "peak_mem_gb": 11.430994510650635, "val_acc": 0.0, "val_tokens": 22.0}
+[17:45:25] FINAL {"status": "done", "run_id": "p3-mult5x5-enc_pause_curr-s0", "method": "enc_pause_curr", "seed": 0, "git_commit": "5b55d61", "best_val_acc": 0.0, "best_epoch": 5, "best_stage": 5, "n_slots_at_test": 5, "best_any_stage_val_acc": 1.0, "best_any_stage_epoch": 0, "best_any_stage_stage": 0, "selection": "latent_only", "test_acc": 0.0, "test_avg_gen_tokens": 22.0, "test_eval_wall_s": 4.988904714584351, "latency_bs1_s": 0.2708693742752075, "train_time_s": 2796.0424473285675, "train_peak_mem_gb": 11.430994510650635, "eval_peak_mem_gb": 4.076235771179199}
