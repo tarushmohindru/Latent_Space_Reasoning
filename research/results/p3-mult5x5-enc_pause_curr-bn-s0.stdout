@@ -31,3 +31,10 @@ W1211 03:03:03.982000 981447 torch/_dynamo/convert_frame.py:2008] [0/8] To diagn
 [03:35:15]   val sample idx=0 ok=True gold='6 3 6 6 8 0 6 4 6 0' text='### 6 3 6 6 8 0 6 4 6 0'
 [03:35:15]   val sample idx=1 ok=False gold='4 8 4 4 6 1 2 7 2 1' text='### 4 8 4 4 7 1 2 7 2 1'
 [03:35:16] {"epoch": 5, "stage": 5, "train_loss": 0.3766434713459015, "epoch_time_s": 214.57402920722961, "peak_mem_gb": 11.428911685943604, "val_acc": 0.149, "val_tokens": 22.0}
+[03:38:57]   val sample idx=0 ok=True gold='6 3 6 6 8 0 6 4 6 0' text='### 6 3 6 6 8 0 6 4 6 0'
+[03:38:57]   val sample idx=1 ok=True gold='4 8 4 4 6 1 2 7 2 1' text='### 4 8 4 4 6 1 2 7 2 1'
+[03:38:59] {"epoch": 6, "stage": 6, "train_loss": 0.21545379073619841, "epoch_time_s": 212.52723574638367, "peak_mem_gb": 11.428911685943604, "val_acc": 0.3, "val_tokens": 22.0}
+[03:42:41]   val sample idx=0 ok=True gold='6 3 6 6 8 0 6 4 6 0' text='### 6 3 6 6 8 0 6 4 6 0'
+[03:42:41]   val sample idx=1 ok=True gold='4 8 4 4 6 1 2 7 2 1' text='### 4 8 4 4 6 1 2 7 2 1'
+[03:42:42] {"epoch": 7, "stage": 7, "train_loss": 0.16166032009840012, "epoch_time_s": 213.9195466041565, "peak_mem_gb": 11.428911685943604, "val_acc": 0.342, "val_tokens": 22.0}
+[03:43:16] FINAL {"status": "done", "run_id": "p3-mult5x5-enc_pause_curr-bn-s0", "method": "enc_pause_curr", "seed": 0, "git_commit": "9aa879d", "best_val_acc": 0.342, "best_epoch": 7, "best_stage": 7, "n_slots_at_test": 5, "best_any_stage_val_acc": 0.764, "best_any_stage_epoch": 1, "best_any_stage_stage": 1, "selection": "latent_only", "test_acc": 0.36, "test_avg_gen_tokens": 22.0, "test_eval_wall_s": 4.9801647663116455, "latency_bs1_s": 0.27292519092559814, "train_time_s": 2809.6278376579285, "train_peak_mem_gb": 11.428911685943604, "eval_peak_mem_gb": 4.076249599456787}

@@ -1,0 +1,22 @@
+{
+ "status": "done",
+ "run_id": "p3-mult5x5-enc_pause_curr-bn-s0",
+ "method": "enc_pause_curr",
+ "seed": 0,
+ "git_commit": "9aa879d",
+ "best_val_acc": 0.342,
+ "best_epoch": 7,
+ "best_stage": 7,
+ "n_slots_at_test": 5,
+ "best_any_stage_val_acc": 0.764,
+ "best_any_stage_epoch": 1,
+ "best_any_stage_stage": 1,
+ "selection": "latent_only",
+ "test_acc": 0.36,
+ "test_avg_gen_tokens": 22.0,
+ "test_eval_wall_s": 4.9801647663116455,
+ "latency_bs1_s": 0.27292519092559814,
+ "train_time_s": 2809.6278376579285,
+ "train_peak_mem_gb": 11.428911685943604,
+ "eval_peak_mem_gb": 4.076249599456787
+}
