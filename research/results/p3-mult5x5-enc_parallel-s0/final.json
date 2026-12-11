@@ -1,0 +1,22 @@
+{
+ "status": "done",
+ "run_id": "p3-mult5x5-enc_parallel-s0",
+ "method": "enc_parallel",
+ "seed": 0,
+ "git_commit": "d35f80d",
+ "best_val_acc": 0.0,
+ "best_epoch": 5,
+ "best_stage": 5,
+ "n_slots_at_test": 5,
+ "best_any_stage_val_acc": 1.0,
+ "best_any_stage_epoch": 0,
+ "best_any_stage_stage": 0,
+ "selection": "latent_only",
+ "test_acc": 0.0,
+ "test_avg_gen_tokens": 22.0,
+ "test_eval_wall_s": 5.47684645652771,
+ "latency_bs1_s": 0.3118249344825745,
+ "train_time_s": 6989.460752487183,
+ "train_peak_mem_gb": 7.203188419342041,
+ "eval_peak_mem_gb": 4.076235771179199
+}

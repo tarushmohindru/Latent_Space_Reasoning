@@ -49,3 +49,5 @@
 [w1] 2026-12-11 18:36:16 START p3-mult5x5-enc_coconut_nocurr-s0
 [w1] 2026-12-11 20:08:14 END p3-mult5x5-enc_coconut_nocurr-s0 rc=0
 [w1] 2026-12-11 20:08:14 START p3-mult5x5-enc_parallel-s0
+[w1] 2026-12-11 22:09:04 END p3-mult5x5-enc_parallel-s0 rc=0
+[w1] 2026-12-11 22:09:04 START p3-gsm8k-nocot-s0

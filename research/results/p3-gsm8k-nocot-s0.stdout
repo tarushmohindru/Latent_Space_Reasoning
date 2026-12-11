@@ -1,0 +1,27 @@
+[22:09:06] run p3-gsm8k-nocot-s0 cfg={'model_id': 'google/t5gemma-s-s-prefixlm', 'c_thought': 2, 'max_latent_stage': 3, 'epochs_per_stage': 3, 'num_epochs': 25, 'lr': 1e-05, 'weight_decay': 0.01, 'batch_size': 128, 'micro_batch': 64, 'eval_batch': 64, 'max_new_tokens': 64, 'seed': 0, 'train_size': None, 'val_size': None, 'test_size': None, 'n_slots_override': None, 'n_passes_parallel': None, 'init_from': None, 'start_epoch': 0, 'grad_clip': 1.0, 'latency_n': 100, 'eval_every': 1, 'grad_ckpt': False, 'uniform_prob': 0.0, 'stage0_epochs': None, 'save_epochs': (), 'bottleneck': False, 'compile': True, 'fused_adam': True, 'length_bucket': True, 'run_id': 'p3-gsm8k-nocot-s0', 'method': 'nocot', 'data_dir': 'data/gsm8k', 'git_commit': '54e7937'}
+W1211 22:09:10.520000 991551 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1211 22:09:10.548000 991551 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+Loading weights:   0%|          | 0/228 [00:00<?, ?it/s]Loading weights:   0%|          | 1/228 [00:00<00:34,  6.63it/s]Loading weights:  61%|██████    | 139/228 [00:00<00:00, 343.35it/s]Loading weights: 100%|██████████| 228/228 [00:00<00:00, 504.61it/s]
+[22:10:10] data: train=385620 val=500 test=1319
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 2157.25it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 2658.62it/s]
+W1211 22:16:20.591000 991551 torch/_dynamo/convert_frame.py:2008] [0/8] torch._dynamo hit config.recompile_limit (8)
+W1211 22:16:20.591000 991551 torch/_dynamo/convert_frame.py:2008] [0/8]    function: 'new_forward' (/root/latent_research/.venv/lib/python3.12/site-packages/kernels/_internals/layer/layer.py:601)
+W1211 22:16:20.591000 991551 torch/_dynamo/convert_frame.py:2008] [0/8]    last reason: 0/7: len(kwargs) == 5                                         # return orig_forward(self, *args, **kwargs)  # oot/latent_research/.venv/lib/python3.12/site-packages/kernels/_internals/layer/layer.py:616 in new_forward
+W1211 22:16:20.591000 991551 torch/_dynamo/convert_frame.py:2008] [0/8] User stack trace:
+W1211 22:16:20.591000 991551 torch/_dynamo/convert_frame.py:2008] [0/8]   File "/root/latent_research/.venv/lib/python3.12/site-packages/kernels/_internals/layer/layer.py", line 616, in new_forward
+W1211 22:16:20.591000 991551 torch/_dynamo/convert_frame.py:2008] [0/8]     return orig_forward(self, *args, **kwargs)
+W1211 22:16:20.591000 991551 torch/_dynamo/convert_frame.py:2008] [0/8] To log all recompilation reasons, use TORCH_LOGS="recompiles".
+W1211 22:16:20.591000 991551 torch/_dynamo/convert_frame.py:2008] [0/8] To diagnose recompilation issues, see https://docs.pytorch.org/docs/main/user_guide/torch_compiler/compile/programming_model.recompilation.html
+[22:16:21]   val sample idx=0 ok=False gold='300' text='### 120'
+[22:16:21]   val sample idx=1 ok=False gold='10' text='### 11.5'
+[22:16:22] {"epoch": 0, "stage": 0, "train_loss": 0.7631822162803289, "epoch_time_s": 362.2772035598755, "peak_mem_gb": 10.099401473999023, "val_acc": 0.1, "val_tokens": 5.572}
+[22:22:22]   val sample idx=0 ok=False gold='300' text='### 180'
+[22:22:22]   val sample idx=1 ok=False gold='10' text='### 8.5'
+[22:22:24] {"epoch": 1, "stage": 0, "train_loss": 0.5207089087259738, "epoch_time_s": 351.77330446243286, "peak_mem_gb": 10.745709419250488, "val_acc": 0.168, "val_tokens": 5.59}
+[22:28:25]   val sample idx=0 ok=False gold='300' text='### 1200'
+[22:28:25]   val sample idx=1 ok=True gold='10' text='### 10'
+[22:28:27] {"epoch": 2, "stage": 0, "train_loss": 0.4236679391294391, "epoch_time_s": 352.17824697494507, "peak_mem_gb": 10.745709419250488, "val_acc": 0.226, "val_tokens": 5.458}
+[22:34:31]   val sample idx=0 ok=False gold='300' text='### 1200'
+[22:34:31]   val sample idx=1 ok=False gold='10' text='### 9'
+[22:34:31] {"epoch": 3, "stage": 0, "train_loss": 0.36296984589934705, "epoch_time_s": 355.74609899520874, "peak_mem_gb": 10.780180931091309, "val_acc": 0.222, "val_tokens": 5.42}
