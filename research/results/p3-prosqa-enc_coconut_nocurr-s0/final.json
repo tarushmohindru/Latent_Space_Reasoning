@@ -1,0 +1,22 @@
+{
+ "status": "done",
+ "run_id": "p3-prosqa-enc_coconut_nocurr-s0",
+ "method": "enc_coconut_nocurr",
+ "seed": 0,
+ "git_commit": "99d8fee",
+ "best_val_acc": 0.95,
+ "best_epoch": 6,
+ "best_stage": 0,
+ "n_slots_at_test": 6,
+ "best_any_stage_val_acc": 0.95,
+ "best_any_stage_epoch": 6,
+ "best_any_stage_stage": 0,
+ "selection": "latent_only",
+ "test_acc": 0.902,
+ "test_avg_gen_tokens": 8.412,
+ "test_eval_wall_s": 1.6742455959320068,
+ "latency_bs1_s": 0.1323928689956665,
+ "train_time_s": 6654.834219694138,
+ "train_peak_mem_gb": 17.982497692108154,
+ "eval_peak_mem_gb": 5.941850185394287
+}
