@@ -1,0 +1,22 @@
+{
+ "status": "done",
+ "run_id": "p3-prosqa-enc_pause-s0",
+ "method": "enc_pause",
+ "seed": 0,
+ "git_commit": "9ff5b29",
+ "best_val_acc": 0.9466666666666667,
+ "best_epoch": 6,
+ "best_stage": 0,
+ "n_slots_at_test": 6,
+ "best_any_stage_val_acc": 0.9466666666666667,
+ "best_any_stage_epoch": 6,
+ "best_any_stage_stage": 0,
+ "selection": "latent_only",
+ "test_acc": 0.902,
+ "test_avg_gen_tokens": 8.424,
+ "test_eval_wall_s": 1.422487497329712,
+ "latency_bs1_s": 0.08993482112884521,
+ "train_time_s": 3036.6938519477844,
+ "train_peak_mem_gb": 16.1426739692688,
+ "eval_peak_mem_gb": 4.971228122711182
+}
