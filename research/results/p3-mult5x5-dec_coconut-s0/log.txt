@@ -18,3 +18,10 @@
 [16:00:29]   val sample idx=0 ok=False gold='6 3 6 6 8 0 6 4 6 0' text='### 6 3 4 4 4 0 4 4 6 0'
 [16:00:29]   val sample idx=1 ok=False gold='4 8 4 4 6 1 2 7 2 1' text='### 4 8 4 4 4 0 2 7 2 1'
 [16:00:30] {"epoch": 5, "stage": 5, "train_loss": 0.595101620388031, "epoch_time_s": 667.7644987106323, "peak_mem_gb": 11.451183795928955, "val_acc": 0.0, "val_tokens": 22.0}
+[16:11:49]   val sample idx=0 ok=False gold='6 3 6 6 8 0 6 4 6 0' text='### 6 3 9 9 6 9 6 4 6 0'
+[16:11:49]   val sample idx=1 ok=False gold='4 8 4 4 6 1 2 7 2 1' text='### 4 8 6 6 6 9 6 7 2 1'
+[16:11:49] {"epoch": 6, "stage": 6, "train_loss": 0.5513216280174256, "epoch_time_s": 669.6229472160339, "peak_mem_gb": 11.451183795928955, "val_acc": 0.0, "val_tokens": 22.0}
+[16:23:03]   val sample idx=0 ok=False gold='6 3 6 6 8 0 6 4 6 0' text='### 6 3 2 2 2 2 2 4 6 0'
+[16:23:03]   val sample idx=1 ok=False gold='4 8 4 4 6 1 2 7 2 1' text='### 4 8 2 2 2 2 2 6 2 1'
+[16:23:03] {"epoch": 7, "stage": 7, "train_loss": 0.5272193773841858, "epoch_time_s": 665.9730789661407, "peak_mem_gb": 11.451183795928955, "val_acc": 0.0, "val_tokens": 22.0}
+[16:23:44] FINAL {"status": "done", "run_id": "p3-mult5x5-dec_coconut-s0", "method": "dec_coconut", "seed": 0, "git_commit": "b7308b7", "best_val_acc": 0.0, "best_epoch": 5, "best_stage": 5, "n_slots_at_test": 5, "best_any_stage_val_acc": 1.0, "best_any_stage_epoch": 0, "best_any_stage_stage": 0, "selection": "latent_only", "test_acc": 0.0, "test_avg_gen_tokens": 22.0, "test_eval_wall_s": 5.923618793487549, "latency_bs1_s": 0.3311380910873413, "train_time_s": 5045.421332836151, "train_peak_mem_gb": 11.451183795928955, "eval_peak_mem_gb": 4.081610202789307}

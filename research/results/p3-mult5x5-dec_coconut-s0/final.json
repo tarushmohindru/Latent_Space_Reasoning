@@ -1,0 +1,22 @@
+{
+ "status": "done",
+ "run_id": "p3-mult5x5-dec_coconut-s0",
+ "method": "dec_coconut",
+ "seed": 0,
+ "git_commit": "b7308b7",
+ "best_val_acc": 0.0,
+ "best_epoch": 5,
+ "best_stage": 5,
+ "n_slots_at_test": 5,
+ "best_any_stage_val_acc": 1.0,
+ "best_any_stage_epoch": 0,
+ "best_any_stage_stage": 0,
+ "selection": "latent_only",
+ "test_acc": 0.0,
+ "test_avg_gen_tokens": 22.0,
+ "test_eval_wall_s": 5.923618793487549,
+ "latency_bs1_s": 0.3311380910873413,
+ "train_time_s": 5045.421332836151,
+ "train_peak_mem_gb": 11.451183795928955,
+ "eval_peak_mem_gb": 4.081610202789307
+}
