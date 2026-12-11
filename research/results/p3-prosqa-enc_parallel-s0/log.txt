@@ -138,3 +138,16 @@
 [13:02:10]   val sample idx=0 ok=True gold='Tom is a lempus.' text='### Tom is a lempus.'
 [13:02:10]   val sample idx=1 ok=True gold='Sally is a worpus.' text='### Sally is a worpus.'
 [13:02:10] {"epoch": 45, "stage": 9, "train_loss": 0.0026285824008052106, "epoch_time_s": 366.49578762054443, "peak_mem_gb": 9.88820505142212, "val_acc": 1.0, "val_tokens": 8.456666666666667}
+[13:08:18]   val sample idx=0 ok=True gold='Tom is a lempus.' text='### Tom is a lempus.'
+[13:08:18]   val sample idx=1 ok=True gold='Sally is a worpus.' text='### Sally is a worpus.'
+[13:08:18] {"epoch": 46, "stage": 9, "train_loss": 0.001598495450406361, "epoch_time_s": 365.43174266815186, "peak_mem_gb": 9.88820505142212, "val_acc": 0.99, "val_tokens": 8.446666666666667}
+[13:14:28]   val sample idx=0 ok=True gold='Tom is a lempus.' text='### Tom is a lempus.'
+[13:14:28]   val sample idx=1 ok=True gold='Sally is a worpus.' text='### Sally is a worpus.'
+[13:14:28] {"epoch": 47, "stage": 9, "train_loss": 0.0030439855642623386, "epoch_time_s": 366.14294266700745, "peak_mem_gb": 9.88820505142212, "val_acc": 0.99, "val_tokens": 8.46}
+[13:20:37]   val sample idx=0 ok=True gold='Tom is a lempus.' text='### Tom is a lempus.'
+[13:20:37]   val sample idx=1 ok=True gold='Sally is a worpus.' text='### Sally is a worpus.'
+[13:20:37] {"epoch": 48, "stage": 9, "train_loss": 0.004329694904914693, "epoch_time_s": 366.0066034793854, "peak_mem_gb": 9.88820505142212, "val_acc": 0.9933333333333333, "val_tokens": 8.463333333333333}
+[13:26:47]   val sample idx=0 ok=True gold='Tom is a lempus.' text='### Tom is a lempus.'
+[13:26:47]   val sample idx=1 ok=True gold='Sally is a worpus.' text='### Sally is a worpus.'
+[13:26:47] {"epoch": 49, "stage": 9, "train_loss": 0.0011373109190930342, "epoch_time_s": 365.9679787158966, "peak_mem_gb": 9.88820505142212, "val_acc": 0.99, "val_tokens": 8.46}
+[13:27:05] FINAL {"status": "done", "run_id": "p3-prosqa-enc_parallel-s0", "method": "enc_parallel", "seed": 0, "git_commit": "c3a2de0", "best_val_acc": 1.0, "best_epoch": 31, "best_stage": 6, "n_slots_at_test": 6, "best_any_stage_val_acc": 1.0, "best_any_stage_epoch": 11, "best_any_stage_stage": 2, "selection": "latent_only", "test_acc": 0.996, "test_avg_gen_tokens": 8.44, "test_eval_wall_s": 4.468650817871094, "latency_bs1_s": 0.12527029037475587, "train_time_s": 13712.829964637756, "train_peak_mem_gb": 9.88820505142212, "eval_peak_mem_gb": 5.036783218383789}

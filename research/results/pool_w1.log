@@ -35,3 +35,5 @@
 [w1] 2026-12-11 07:41:34 START p3-prosqa-enc_coconut_nocurr-s0
 [w1] 2026-12-11 09:34:21 END p3-prosqa-enc_coconut_nocurr-s0 rc=0
 [w1] 2026-12-11 09:34:21 START p3-prosqa-enc_parallel-s0
+[w1] 2026-12-11 13:27:06 END p3-prosqa-enc_parallel-s0 rc=0
+[w1] 2026-12-11 13:27:06 START p3-mult5x5-cot-s0
