@@ -21,3 +21,5 @@
 [w1] 2026-12-10 23:18:56 START p3-mult5x5-enc_coconut-s0
 [w1] 2026-12-11 00:50:12 END p3-mult5x5-enc_coconut-s0 rc=0
 [w1] 2026-12-11 00:50:12 START p3-mult5x5-nocot-s0
+[w1] 2026-12-11 01:21:11 END p3-mult5x5-nocot-s0 rc=0
+[w1] 2026-12-11 01:21:11 START p3-mult5x5-enc_coconut-bn-s0

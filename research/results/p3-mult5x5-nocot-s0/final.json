@@ -1,0 +1,22 @@
+{
+ "status": "done",
+ "run_id": "p3-mult5x5-nocot-s0",
+ "method": "nocot",
+ "seed": 0,
+ "git_commit": "1a16099",
+ "best_val_acc": 0.0,
+ "best_epoch": 0,
+ "best_stage": 0,
+ "n_slots_at_test": 0,
+ "best_any_stage_val_acc": 0.0,
+ "best_any_stage_epoch": 0,
+ "best_any_stage_stage": 0,
+ "selection": "latent_only",
+ "test_acc": 0.0,
+ "test_avg_gen_tokens": 22.0,
+ "test_eval_wall_s": 4.993080377578735,
+ "latency_bs1_s": 0.2703634238243103,
+ "train_time_s": 1701.123689174652,
+ "train_peak_mem_gb": 7.861219882965088,
+ "eval_peak_mem_gb": 4.0685319900512695
+}

@@ -9,3 +9,19 @@
 [01:02:19]   val sample idx=0 ok=False gold='6 3 6 6 8 0 6 4 6 0' text='### 6 2 3 3 3 2 2 2 6 0'
 [01:02:19]   val sample idx=1 ok=False gold='4 8 4 4 6 1 2 7 2 1' text='### 4 2 2 2 2 2 2 2 2 1'
 [01:02:19] {"epoch": 2, "stage": 0, "train_loss": 0.7947631338119506, "epoch_time_s": 212.23581337928772, "peak_mem_gb": 7.861219882965088, "val_acc": 0.0, "val_tokens": 22.0}
+[01:05:57]   val sample idx=0 ok=False gold='6 3 6 6 8 0 6 4 6 0' text='### 6 0 6 3 9 9 9 9 6 0'
+[01:05:57]   val sample idx=1 ok=False gold='4 8 4 4 6 1 2 7 2 1' text='### 4 4 3 0 7 8 8 0 2 1'
+[01:05:57] {"epoch": 3, "stage": 0, "train_loss": 0.7336318507003784, "epoch_time_s": 209.81225442886353, "peak_mem_gb": 7.861219882965088, "val_acc": 0.0, "val_tokens": 22.0}
+[01:09:38]   val sample idx=0 ok=False gold='6 3 6 6 8 0 6 4 6 0' text='### 6 3 3 3 3 3 3 3 6 0'
+[01:09:38]   val sample idx=1 ok=False gold='4 8 4 4 6 1 2 7 2 1' text='### 4 4 3 6 1 5 1 5 2 1'
+[01:09:38] {"epoch": 4, "stage": 0, "train_loss": 0.7139282000350952, "epoch_time_s": 212.18322896957397, "peak_mem_gb": 7.861219882965088, "val_acc": 0.0, "val_tokens": 22.0}
+[01:13:16]   val sample idx=0 ok=False gold='6 3 6 6 8 0 6 4 6 0' text='### 6 6 6 5 5 5 5 5 6 0'
+[01:13:16]   val sample idx=1 ok=False gold='4 8 4 4 6 1 2 7 2 1' text='### 4 4 5 6 6 6 6 6 2 1'
+[01:13:16] {"epoch": 5, "stage": 0, "train_loss": 0.7087174897003173, "epoch_time_s": 209.95883440971375, "peak_mem_gb": 7.861219882965088, "val_acc": 0.0, "val_tokens": 22.0}
+[01:16:54]   val sample idx=0 ok=False gold='6 3 6 6 8 0 6 4 6 0' text='### 6 5 0 0 0 0 0 0 6 0'
+[01:16:54]   val sample idx=1 ok=False gold='4 8 4 4 6 1 2 7 2 1' text='### 4 0 5 5 5 5 0 8 2 1'
+[01:16:54] {"epoch": 6, "stage": 0, "train_loss": 0.7091314896583557, "epoch_time_s": 210.10628700256348, "peak_mem_gb": 7.861219882965088, "val_acc": 0.0, "val_tokens": 22.0}
+[01:20:34]   val sample idx=0 ok=False gold='6 3 6 6 8 0 6 4 6 0' text='### 6 9 1 6 0 6 0 0 6 0'
+[01:20:34]   val sample idx=1 ok=False gold='4 8 4 4 6 1 2 7 2 1' text='### 4 2 9 2 2 2 2 2 3 1'
+[01:20:34] {"epoch": 7, "stage": 0, "train_loss": 0.6871187882423401, "epoch_time_s": 212.18416237831116, "peak_mem_gb": 7.861219882965088, "val_acc": 0.0, "val_tokens": 22.0}
+[01:21:08] FINAL {"status": "done", "run_id": "p3-mult5x5-nocot-s0", "method": "nocot", "seed": 0, "git_commit": "1a16099", "best_val_acc": 0.0, "best_epoch": 0, "best_stage": 0, "n_slots_at_test": 0, "best_any_stage_val_acc": 0.0, "best_any_stage_epoch": 0, "best_any_stage_stage": 0, "selection": "latent_only", "test_acc": 0.0, "test_avg_gen_tokens": 22.0, "test_eval_wall_s": 4.993080377578735, "latency_bs1_s": 0.2703634238243103, "train_time_s": 1701.123689174652, "train_peak_mem_gb": 7.861219882965088, "eval_peak_mem_gb": 4.0685319900512695}
