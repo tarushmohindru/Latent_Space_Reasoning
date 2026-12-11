@@ -1,0 +1,22 @@
+{
+ "status": "done",
+ "run_id": "p3-mult5x5-cot-s0",
+ "method": "cot",
+ "seed": 0,
+ "git_commit": "9556163",
+ "best_val_acc": 1.0,
+ "best_epoch": 0,
+ "best_stage": 0,
+ "n_slots_at_test": 0,
+ "best_any_stage_val_acc": 1.0,
+ "best_any_stage_epoch": 0,
+ "best_any_stage_stage": 0,
+ "selection": "latent_only",
+ "test_acc": 1.0,
+ "test_avg_gen_tokens": 156.0,
+ "test_eval_wall_s": 33.78874492645264,
+ "latency_bs1_s": 1.8262975907325745,
+ "train_time_s": 4687.22119307518,
+ "train_peak_mem_gb": 11.390692710876465,
+ "eval_peak_mem_gb": 4.265012741088867
+}
