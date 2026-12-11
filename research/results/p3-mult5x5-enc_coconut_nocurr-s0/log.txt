@@ -1,2 +1,8 @@
 [18:36:18] run p3-mult5x5-enc_coconut_nocurr-s0 cfg={'model_id': 'google/t5gemma-s-s-prefixlm', 'c_thought': 1, 'max_latent_stage': 5, 'epochs_per_stage': 1, 'num_epochs': 8, 'lr': 1e-05, 'weight_decay': 0.01, 'batch_size': 128, 'micro_batch': 64, 'eval_batch': 64, 'max_new_tokens': 200, 'seed': 0, 'train_size': 200000, 'val_size': None, 'test_size': None, 'n_slots_override': None, 'n_passes_parallel': None, 'init_from': None, 'start_epoch': 0, 'grad_clip': 1.0, 'latency_n': 100, 'eval_every': 1, 'grad_ckpt': False, 'uniform_prob': 0.0, 'stage0_epochs': None, 'save_epochs': (), 'bottleneck': False, 'compile': True, 'fused_adam': True, 'length_bucket': True, 'run_id': 'p3-mult5x5-enc_coconut_nocurr-s0', 'method': 'enc_coconut_nocurr', 'data_dir': 'data/mult5x5', 'git_commit': '5f27b9b'}
 [18:37:07] data: train=200000 val=1000 test=1000
+[18:48:44]   val sample idx=0 ok=False gold='6 3 6 6 8 0 6 4 6 0' text='### 6 2 2 2 2 2 2 2 2 0'
+[18:48:44]   val sample idx=1 ok=False gold='4 8 4 4 6 1 2 7 2 1' text='### 4 4 3 3 2 2 2 2 2 1'
+[18:48:45] {"epoch": 0, "stage": 0, "train_loss": 0.8495470183563233, "epoch_time_s": 687.3304142951965, "peak_mem_gb": 8.409228324890137, "val_acc": 0.0, "val_tokens": 22.0}
+[19:00:01]   val sample idx=0 ok=False gold='6 3 6 6 8 0 6 4 6 0' text='### 6 7 7 9 9 9 9 9 9 0'
+[19:00:01]   val sample idx=1 ok=False gold='4 8 4 4 6 1 2 7 2 1' text='### 4 8 7 9 9 9 9 9 9 1'
+[19:00:01] {"epoch": 1, "stage": 0, "train_loss": 0.8075012382698059, "epoch_time_s": 666.549417257309, "peak_mem_gb": 8.409228324890137, "val_acc": 0.0, "val_tokens": 22.0}
