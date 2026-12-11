@@ -10,3 +10,11 @@
 {"epoch": 9, "stage": 1, "train_loss": 0.00999337651355322, "epoch_time_s": 148.60746097564697, "peak_mem_gb": 9.88820505142212, "val_acc": 0.96, "val_tokens": 38.61333333333334}
 {"epoch": 10, "stage": 2, "train_loss": 0.018070811304044684, "epoch_time_s": 191.81787133216858, "peak_mem_gb": 9.88820505142212, "val_acc": 0.9833333333333333, "val_tokens": 26.946666666666665}
 {"epoch": 11, "stage": 2, "train_loss": 0.00905740448716888, "epoch_time_s": 192.22002530097961, "peak_mem_gb": 9.88820505142212, "val_acc": 1.0, "val_tokens": 25.826666666666668}
+{"epoch": 12, "stage": 2, "train_loss": 0.0074744753279814445, "epoch_time_s": 191.7856526374817, "peak_mem_gb": 9.88820505142212, "val_acc": 0.9933333333333333, "val_tokens": 25.883333333333333}
+{"epoch": 13, "stage": 2, "train_loss": 0.00602056808844519, "epoch_time_s": 191.5203502178192, "peak_mem_gb": 9.88820505142212, "val_acc": 0.99, "val_tokens": 26.063333333333333}
+{"epoch": 14, "stage": 2, "train_loss": 0.004974967002107371, "epoch_time_s": 191.44725918769836, "peak_mem_gb": 9.88820505142212, "val_acc": 0.9933333333333333, "val_tokens": 26.03}
+{"epoch": 15, "stage": 3, "train_loss": 0.0546775545990711, "epoch_time_s": 233.360848903656, "peak_mem_gb": 9.88820505142212, "val_acc": 0.99, "val_tokens": 16.006666666666668}
+{"epoch": 16, "stage": 3, "train_loss": 0.010048114434464614, "epoch_time_s": 233.75181484222412, "peak_mem_gb": 9.88820505142212, "val_acc": 0.9966666666666667, "val_tokens": 16.023333333333333}
+{"epoch": 17, "stage": 3, "train_loss": 0.007058816698942315, "epoch_time_s": 232.8934817314148, "peak_mem_gb": 9.88820505142212, "val_acc": 0.9966666666666667, "val_tokens": 15.853333333333333}
+{"epoch": 18, "stage": 3, "train_loss": 0.006746269892194672, "epoch_time_s": 233.34264302253723, "peak_mem_gb": 9.88820505142212, "val_acc": 1.0, "val_tokens": 15.876666666666667}
+{"epoch": 19, "stage": 3, "train_loss": 0.004330707116535846, "epoch_time_s": 234.3813087940216, "peak_mem_gb": 9.88820505142212, "val_acc": 1.0, "val_tokens": 15.896666666666667}
