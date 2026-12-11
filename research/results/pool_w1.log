@@ -47,3 +47,5 @@
 [w1] 2026-12-11 17:45:28 START p3-mult5x5-enc_nothought-s0
 [w1] 2026-12-11 18:36:16 END p3-mult5x5-enc_nothought-s0 rc=0
 [w1] 2026-12-11 18:36:16 START p3-mult5x5-enc_coconut_nocurr-s0
+[w1] 2026-12-11 20:08:14 END p3-mult5x5-enc_coconut_nocurr-s0 rc=0
+[w1] 2026-12-11 20:08:14 START p3-mult5x5-enc_parallel-s0

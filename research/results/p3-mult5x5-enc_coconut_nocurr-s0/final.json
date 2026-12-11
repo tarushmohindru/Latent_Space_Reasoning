@@ -1,0 +1,22 @@
+{
+ "status": "done",
+ "run_id": "p3-mult5x5-enc_coconut_nocurr-s0",
+ "method": "enc_coconut_nocurr",
+ "seed": 0,
+ "git_commit": "5f27b9b",
+ "best_val_acc": 0.0,
+ "best_epoch": 0,
+ "best_stage": 0,
+ "n_slots_at_test": 5,
+ "best_any_stage_val_acc": 0.0,
+ "best_any_stage_epoch": 0,
+ "best_any_stage_stage": 0,
+ "selection": "latent_only",
+ "test_acc": 0.0,
+ "test_avg_gen_tokens": 22.0,
+ "test_eval_wall_s": 8.236420631408691,
+ "latency_bs1_s": 0.3140064787864685,
+ "train_time_s": 5352.034718751907,
+ "train_peak_mem_gb": 8.409228324890137,
+ "eval_peak_mem_gb": 4.093827724456787
+}
