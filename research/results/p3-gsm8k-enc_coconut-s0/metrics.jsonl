@@ -12,3 +12,4 @@
 {"epoch": 17, "stage": 4, "train_loss": 0.1745799593781569, "epoch_time_s": 1402.1191217899323, "peak_mem_gb": 24.0302152633667, "val_acc": 0.306, "val_tokens": 5.568}
 {"epoch": 18, "stage": 5, "train_loss": 0.15210702655425218, "epoch_time_s": 1413.5527927875519, "peak_mem_gb": 24.0302152633667, "val_acc": 0.322, "val_tokens": 5.458}
 {"epoch": 19, "stage": 5, "train_loss": 0.13215367078755705, "epoch_time_s": 1432.674084663391, "peak_mem_gb": 24.0302152633667, "val_acc": 0.31, "val_tokens": 5.424}
+{"epoch": 20, "stage": 5, "train_loss": 0.11580721564775077, "epoch_time_s": 1476.868356704712, "peak_mem_gb": 24.0302152633667, "val_acc": 0.3, "val_tokens": 5.504}
