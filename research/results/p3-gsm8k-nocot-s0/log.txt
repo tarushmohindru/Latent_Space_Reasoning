@@ -57,3 +57,18 @@
 [00:05:04]   val sample idx=0 ok=True gold='300' text='### 300'
 [00:05:04]   val sample idx=1 ok=True gold='10' text='### 10'
 [00:05:04] {"epoch": 18, "stage": 0, "train_loss": 0.07739904168239607, "epoch_time_s": 356.3527054786682, "peak_mem_gb": 11.012250900268555, "val_acc": 0.296, "val_tokens": 5.37}
+[00:11:08]   val sample idx=0 ok=True gold='300' text='### 300'
+[00:11:08]   val sample idx=1 ok=True gold='10' text='### 10'
+[00:11:08] {"epoch": 19, "stage": 0, "train_loss": 0.07118680658838814, "epoch_time_s": 358.5194208621979, "peak_mem_gb": 11.012250900268555, "val_acc": 0.294, "val_tokens": 5.442}
+[00:17:10]   val sample idx=0 ok=True gold='300' text='### 300'
+[00:17:10]   val sample idx=1 ok=True gold='10' text='### 10'
+[00:17:12] {"epoch": 20, "stage": 0, "train_loss": 0.0655529054994317, "epoch_time_s": 356.0253188610077, "peak_mem_gb": 11.012250900268555, "val_acc": 0.328, "val_tokens": 5.418}
+[00:23:13]   val sample idx=0 ok=False gold='300' text='### 3000'
+[00:23:13]   val sample idx=1 ok=True gold='10' text='### 10'
+[00:23:13] {"epoch": 21, "stage": 0, "train_loss": 0.05980343868144999, "epoch_time_s": 355.31698632240295, "peak_mem_gb": 11.05171823501587, "val_acc": 0.32, "val_tokens": 5.406}
+[00:29:13]   val sample idx=0 ok=True gold='300' text='### 300'
+[00:29:13]   val sample idx=1 ok=True gold='10' text='### 10'
+[00:29:13] {"epoch": 22, "stage": 0, "train_loss": 0.05554844769688522, "epoch_time_s": 353.97182726860046, "peak_mem_gb": 11.05171823501587, "val_acc": 0.278, "val_tokens": 5.478}
+[00:35:12]   val sample idx=0 ok=False gold='300' text='### 2000'
+[00:35:12]   val sample idx=1 ok=True gold='10' text='### 10'
+[00:35:12] {"epoch": 23, "stage": 0, "train_loss": 0.051789571330208284, "epoch_time_s": 353.4207375049591, "peak_mem_gb": 11.05171823501587, "val_acc": 0.298, "val_tokens": 5.426}
