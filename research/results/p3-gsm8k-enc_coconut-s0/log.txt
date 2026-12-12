@@ -10,3 +10,6 @@
 [04:05:31]   val sample idx=0 ok=False gold='300' text='<<2*.5=1>>\n<<12*1=12>>\n<<100/12=8.33>>\n### 8.33'
 [04:05:31]   val sample idx=1 ok=False gold='10' text='<<3+2.5=5.5>>\n<<1.5+3+5.5=9>>\n### 9'
 [04:05:31] {"epoch": 8, "stage": 1, "train_loss": 0.07932177762702786, "epoch_time_s": 918.1194984912872, "peak_mem_gb": 24.0302152633667, "val_acc": 0.386, "val_tokens": 30.384}
+[04:25:31]   val sample idx=0 ok=False gold='300' text='<<1.5*12=18>>\n<<100/18=5.56>>\n### 5.56'
+[04:25:31]   val sample idx=1 ok=False gold='10' text='<<1.5+3+5=9.5>>\n### 9.5'
+[04:25:31] {"epoch": 9, "stage": 2, "train_loss": 0.22172174984889048, "epoch_time_s": 1183.7849068641663, "peak_mem_gb": 24.0302152633667, "val_acc": 0.272, "val_tokens": 18.116}
