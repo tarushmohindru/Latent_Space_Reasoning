@@ -170,3 +170,20 @@ Notes:
   and the middle digits wrong (checked in test_predictions.jsonl), so this is not a pipeline bug. No-CoT on 5×5 is 0% (not yet checked against the published iCoT No-CoT number: open item).
 - GSM8K: No-CoT 28.6% test (paper, GPT-2: 16.5%); enc_pause (no curriculum) 28.4%.
 
+## ALL WORK STOPPED at the user's request (2026-12-12, about 10:22 UTC)
+- Stopped: queue worker w1, the training run p3-gsm8k-enc_coconut-s0, and the autosave loop. Nothing restarts by itself.
+- **p3-gsm8k-enc_coconut-s0: KILLED during its last epoch (24 of 0–24); no final.json, no test score.** Latent-only validation (epochs 15–23)
+  was 28.2–32.2%, best 32.2% at epoch 18 (nocot s0 best validation: 32.8%; cot: 48.8%). `checkpoints/p3-gsm8k-enc_coconut-s0/best.pt` (local only, not in
+  git) is that epoch-18 model, so the test score can be computed without retraining.
+- To resume: remove `research/results/.claims/p3-gsm8k-enc_coconut-s0` only if that run is to be retrained (archive its results dir first), then start
+  `scripts/pool.py research/queue.txt w1` and `scripts/autosave.sh`. There is no mid-run resume.
+
+## Analysis of p3-prosqa-enc_coconut-bn-s0 (bottleneck; complete) — `analysis.json`
+- Test accuracy: reference 99.2%. Zero 13.2%, constant 21.4%, swap (another question's latents) 8.8%. **With the bottleneck the fed-back latents are causally
+  used**, unlike the main grid (D17).
+- Reverse 99.2%, shuffle 99.2%: order doesn't matter. first_only 93.8%, and k=1 94.2%: the first thought, which is the `<bot>` output
+  (question-only encoding, before any latent step), carries most of it. k-sweep: 22.8 / 94.2 / 98.4 / 99.2 / 99.2 / 99.2 / 99.2% for k = 0..6.
+- The pause control (enc_pause_curr-bn) scores 98.0% without feedback: a gap of 6 of 500 questions, one seed.
+- Reading: the latents carry question information, but there is no evidence of step-by-step reasoning.
+- INCOMPLETE: the enc_pause_curr-bn k-sweep stopped after k=3 (30.6 / 72.4 / 89.6 / 97.4%); the two 5×5 bottleneck analyses never started.
+

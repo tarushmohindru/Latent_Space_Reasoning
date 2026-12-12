@@ -1,0 +1,8 @@
+W1212 10:20:28.183000 1022674 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1212 10:20:28.206000 1022674 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+Loading weights:   0%|          | 0/228 [00:00<?, ?it/s]Loading weights:   0%|          | 1/228 [00:00<00:47,  4.75it/s]Loading weights:  61%|██████    | 139/228 [00:00<00:00, 314.29it/s]Loading weights: 100%|██████████| 228/228 [00:00<00:00, 449.74it/s]
+reference {'acc': 0.98, 'avg_tokens': 8.442, 'n_slots': 6, 'tf_loss': 0.016574812341947107}
+k 0 {'acc': 0.306, 'avg_tokens': 8.496, 'n_slots': 0, 'tf_loss': 5.663360591888428}
+k 1 {'acc': 0.724, 'avg_tokens': 8.444, 'n_slots': 1, 'tf_loss': 5.679539932250977}
+k 2 {'acc': 0.896, 'avg_tokens': 8.446, 'n_slots': 2, 'tf_loss': 5.036809429168701}
+k 3 {'acc': 0.974, 'avg_tokens': 8.446, 'n_slots': 3, 'tf_loss': 3.590542392730713}

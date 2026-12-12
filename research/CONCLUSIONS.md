@@ -14,3 +14,13 @@
 ## C2 — Baseline reproduction
 - GSM8K CoT test 43.9% (paper, GPT-2: 42.9%). Reproduced at about the published level.
 - ProsQA No-CoT is far stronger with T5Gemma (91.8%) than with GPT-2 (76.7%), leaving little headroom (OPEN_QUESTIONS).
+
+## C3 — ProsQA with the bottleneck (seed 0): latents are used, but not shown to reason
+- enc_coconut-bn 99.2% vs its pause control 98.0% (6 of 500 questions; one seed, so not established).
+- Swapping or zeroing the latents drops accuracy to 8.8% / 13.2%, so content matters. Reversing or shuffling them changes nothing, and the first thought
+  alone gives 93.8%. That fits "a channel for the question encoding" better than "sequential reasoning steps".
+
+## C4 — 5×5 multiplication (seed 0, one epoch per stage)
+- CoT 100%, No-CoT 0%, every step-removing method 0–0.2%, except the bottleneck pause control at 36.0% (still rising, unexplained, unreplicated).
+
+Status: work stopped by the user on 2026-12-12. GSM8K latent methods, seeds 1–2 and the K/N study were not completed.
