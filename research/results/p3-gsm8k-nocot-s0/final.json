@@ -1,0 +1,22 @@
+{
+ "status": "done",
+ "run_id": "p3-gsm8k-nocot-s0",
+ "method": "nocot",
+ "seed": 0,
+ "git_commit": "54e7937",
+ "best_val_acc": 0.328,
+ "best_epoch": 20,
+ "best_stage": 0,
+ "n_slots_at_test": 0,
+ "best_any_stage_val_acc": 0.328,
+ "best_any_stage_epoch": 20,
+ "best_any_stage_stage": 0,
+ "selection": "latent_only",
+ "test_acc": 0.28582259287338896,
+ "test_avg_gen_tokens": 5.47005307050796,
+ "test_eval_wall_s": 2.8080062866210938,
+ "latency_bs1_s": 0.07498465299606323,
+ "train_time_s": 8886.176441192627,
+ "train_peak_mem_gb": 11.05171823501587,
+ "eval_peak_mem_gb": 4.236340522766113
+}
