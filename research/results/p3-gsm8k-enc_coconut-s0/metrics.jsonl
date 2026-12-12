@@ -1,0 +1,1 @@
+{"epoch": 6, "stage": 1, "train_loss": 0.14942391325682253, "epoch_time_s": 931.9249963760376, "peak_mem_gb": 24.0302152633667, "val_acc": 0.348, "val_tokens": 31.812}

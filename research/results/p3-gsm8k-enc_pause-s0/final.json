@@ -1,0 +1,22 @@
+{
+ "status": "done",
+ "run_id": "p3-gsm8k-enc_pause-s0",
+ "method": "enc_pause",
+ "seed": 0,
+ "git_commit": "bd4cad5",
+ "best_val_acc": 0.316,
+ "best_epoch": 20,
+ "best_stage": 0,
+ "n_slots_at_test": 6,
+ "best_any_stage_val_acc": 0.316,
+ "best_any_stage_epoch": 20,
+ "best_any_stage_stage": 0,
+ "selection": "latent_only",
+ "test_acc": 0.2835481425322214,
+ "test_avg_gen_tokens": 5.4950720242608035,
+ "test_eval_wall_s": 2.8520596027374268,
+ "latency_bs1_s": 0.07569104194641113,
+ "train_time_s": 9106.357036828995,
+ "train_peak_mem_gb": 11.292677402496338,
+ "eval_peak_mem_gb": 4.245144844055176
+}

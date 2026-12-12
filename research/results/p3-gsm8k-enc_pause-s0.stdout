@@ -82,3 +82,10 @@ W1212 00:48:52.527000 992420 torch/_dynamo/convert_frame.py:2008] [0/8] To diagn
 [03:05:05]   val sample idx=0 ok=False gold='300' text='### 200'
 [03:05:05]   val sample idx=1 ok=False gold='10' text='### 9.5'
 [03:05:05] {"epoch": 22, "stage": 0, "train_loss": 0.05304812043426054, "epoch_time_s": 363.87852334976196, "peak_mem_gb": 11.292677402496338, "val_acc": 0.28, "val_tokens": 5.446}
+[03:11:13]   val sample idx=0 ok=True gold='300' text='### 300'
+[03:11:13]   val sample idx=1 ok=False gold='10' text='### 9.5'
+[03:11:13] {"epoch": 23, "stage": 0, "train_loss": 0.04973496654816824, "epoch_time_s": 361.9436357021332, "peak_mem_gb": 11.292677402496338, "val_acc": 0.308, "val_tokens": 5.45}
+[03:17:23]   val sample idx=0 ok=False gold='300' text='### 900'
+[03:17:23]   val sample idx=1 ok=False gold='10' text='### 9.5'
+[03:17:23] {"epoch": 24, "stage": 0, "train_loss": 0.04673040523064534, "epoch_time_s": 363.01529932022095, "peak_mem_gb": 11.292677402496338, "val_acc": 0.312, "val_tokens": 5.51}
+[03:17:34] FINAL {"status": "done", "run_id": "p3-gsm8k-enc_pause-s0", "method": "enc_pause", "seed": 0, "git_commit": "bd4cad5", "best_val_acc": 0.316, "best_epoch": 20, "best_stage": 0, "n_slots_at_test": 6, "best_any_stage_val_acc": 0.316, "best_any_stage_epoch": 20, "best_any_stage_stage": 0, "selection": "latent_only", "test_acc": 0.2835481425322214, "test_avg_gen_tokens": 5.4950720242608035, "test_eval_wall_s": 2.8520596027374268, "latency_bs1_s": 0.07569104194641113, "train_time_s": 9106.357036828995, "train_peak_mem_gb": 11.292677402496338, "eval_peak_mem_gb": 4.245144844055176}

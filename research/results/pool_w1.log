@@ -53,3 +53,5 @@
 [w1] 2026-12-11 22:09:04 START p3-gsm8k-nocot-s0
 [w1] 2026-12-12 00:41:28 END p3-gsm8k-nocot-s0 rc=0
 [w1] 2026-12-12 00:41:28 START p3-gsm8k-enc_pause-s0
+[w1] 2026-12-12 03:17:38 END p3-gsm8k-enc_pause-s0 rc=0
+[w1] 2026-12-12 03:17:38 START p3-gsm8k-enc_coconut-s0

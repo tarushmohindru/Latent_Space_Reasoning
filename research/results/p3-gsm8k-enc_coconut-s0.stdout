@@ -1,0 +1,25 @@
+[03:17:40] run p3-gsm8k-enc_coconut-s0 cfg={'model_id': 'google/t5gemma-s-s-prefixlm', 'c_thought': 2, 'max_latent_stage': 3, 'epochs_per_stage': 3, 'num_epochs': 25, 'lr': 1e-05, 'weight_decay': 0.01, 'batch_size': 128, 'micro_batch': 64, 'eval_batch': 64, 'max_new_tokens': 64, 'seed': 0, 'train_size': None, 'val_size': None, 'test_size': None, 'n_slots_override': None, 'n_passes_parallel': None, 'init_from': 'checkpoints/p3-gsm8k-cot-s0/epoch6.pt', 'start_epoch': 6, 'grad_clip': 1.0, 'latency_n': 100, 'eval_every': 1, 'grad_ckpt': False, 'uniform_prob': 0.0, 'stage0_epochs': 6, 'save_epochs': (), 'bottleneck': False, 'compile': True, 'fused_adam': True, 'length_bucket': True, 'run_id': 'p3-gsm8k-enc_coconut-s0', 'method': 'enc_coconut', 'data_dir': 'data/gsm8k', 'git_commit': 'fa2fc27'}
+W1212 03:17:44.633000 993288 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1212 03:17:44.655000 993288 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+Loading weights:   0%|          | 0/228 [00:00<?, ?it/s]Loading weights:   0%|          | 1/228 [00:00<00:39,  5.72it/s]Loading weights:  61%|██████    | 139/228 [00:00<00:00, 414.33it/s]Loading weights: 100%|██████████| 228/228 [00:00<00:00, 581.92it/s]
+[03:17:52] init_from checkpoints/p3-gsm8k-cot-s0/epoch6.pt: <All keys matched successfully>
+[03:18:45] data: train=385620 val=500 test=1319
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 2068.05it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 2450.30it/s]
+W1212 03:19:11.962000 993288 torch/_dynamo/convert_frame.py:2008] [0/8] torch._dynamo hit config.recompile_limit (8)
+W1212 03:19:11.962000 993288 torch/_dynamo/convert_frame.py:2008] [0/8]    function: 'new_forward' (/root/latent_research/.venv/lib/python3.12/site-packages/kernels/_internals/layer/layer.py:601)
+W1212 03:19:11.962000 993288 torch/_dynamo/convert_frame.py:2008] [0/8]    last reason: 0/7: len(kwargs['cache'].k) == 7                              # if layer_idx in self.k:  # oot/latent_research/src/model.py:26 in update
+W1212 03:19:11.962000 993288 torch/_dynamo/convert_frame.py:2008] [0/8] User stack trace:
+W1212 03:19:11.962000 993288 torch/_dynamo/convert_frame.py:2008] [0/8]   File "/root/latent_research/.venv/lib/python3.12/site-packages/kernels/_internals/layer/layer.py", line 616, in new_forward
+W1212 03:19:11.962000 993288 torch/_dynamo/convert_frame.py:2008] [0/8]     return orig_forward(self, *args, **kwargs)
+W1212 03:19:11.962000 993288 torch/_dynamo/convert_frame.py:2008] [0/8]   File "/root/latent_research/.venv/lib/python3.12/site-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+W1212 03:19:11.962000 993288 torch/_dynamo/convert_frame.py:2008] [0/8]     return func(*args, **kwargs)
+W1212 03:19:11.962000 993288 torch/_dynamo/convert_frame.py:2008] [0/8]   File "/root/latent_research/.venv/lib/python3.12/site-packages/transformers/models/t5gemma/modeling_t5gemma.py", line 276, in forward
+W1212 03:19:11.962000 993288 torch/_dynamo/convert_frame.py:2008] [0/8]     key_states, value_states = cache.update(key_states, value_states, self.layer_idx, kwargs=kwargs)
+W1212 03:19:11.962000 993288 torch/_dynamo/convert_frame.py:2008] [0/8]   File "/root/latent_research/src/model.py", line 26, in update
+W1212 03:19:11.962000 993288 torch/_dynamo/convert_frame.py:2008] [0/8]     if layer_idx in self.k:
+W1212 03:19:11.962000 993288 torch/_dynamo/convert_frame.py:2008] [0/8] To log all recompilation reasons, use TORCH_LOGS="recompiles".
+W1212 03:19:11.962000 993288 torch/_dynamo/convert_frame.py:2008] [0/8] To diagnose recompilation issues, see https://docs.pytorch.org/docs/main/user_guide/torch_compiler/compile/programming_model.recompilation.html
+[03:34:32]   val sample idx=0 ok=False gold='300' text='<<.5*4=2>>\n<<2*12=24>>\n<<100/24=4.16>>\n### 4.16'
+[03:34:32]   val sample idx=1 ok=False gold='10' text='<<3+2.5=5.5>>\n<<1.5+3+5.5=9>>\n### 9'
+[03:34:32] {"epoch": 6, "stage": 1, "train_loss": 0.14942391325682253, "epoch_time_s": 931.9249963760376, "peak_mem_gb": 24.0302152633667, "val_acc": 0.348, "val_tokens": 31.812}
