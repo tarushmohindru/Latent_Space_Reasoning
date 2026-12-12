@@ -137,3 +137,36 @@ The curriculum gives the gain; the latent content adds nothing (D17). Next: the 
 Bottleneck enc_coconut started 20:45: stage-0 validation was 17–22% after 2 epochs, against 92% without the bottleneck. As expected, writing the full CoT from
 `<eot>` alone is hard.
 
+## Runs completed unattended, 2026-12-10 20:45 → 2026-12-12 03:17 (logged 2026-12-12; all rc=0)
+Test accuracy / best validation (epoch, stage) / generated tokens / bs1 latency / training time / peak memory. Commit = the `git_commit` in final.json.
+
+- `p3-gsm8k-enc_pause-s0` (bd4cad5): test **28.4%** / val 31.6% (ep 20, st 0) / 5.5 tok / 0.076 s / 2.53 h / 11.3 GB
+- `p3-gsm8k-nocot-s0` (54e7937): test **28.6%** / val 32.8% (ep 20, st 0) / 5.5 tok / 0.075 s / 2.47 h / 11.1 GB
+- `p3-mult5x5-cot-s0` (9556163): test **100.0%** / val 100.0% (ep 0, st 0) / 156.0 tok / 1.826 s / 1.30 h / 11.4 GB
+- `p3-mult5x5-dec_coconut-s0` (b7308b7): test **0.0%** / val 0.0% (ep 5, st 5) / 22.0 tok / 0.331 s / 1.40 h / 11.5 GB
+- `p3-mult5x5-enc_coconut-bn-s0` (563e047): test **0.2%** / val 0.3% (ep 6, st 6) / 22.0 tok / 0.318 s / 1.44 h / 11.4 GB
+- `p3-mult5x5-enc_coconut-s0` (5784ec3): test **0.0%** / val 0.0% (ep 5, st 5) / 22.0 tok / 0.320 s / 1.45 h / 11.4 GB
+- `p3-mult5x5-enc_coconut_nocurr-s0` (5f27b9b): test **0.0%** / val 0.0% (ep 0, st 0) / 22.0 tok / 0.314 s / 1.49 h / 8.4 GB
+- `p3-mult5x5-enc_nothought-s0` (45bb7de): test **0.0%** / val 0.0% (ep 5, st 5) / 22.0 tok / 0.271 s / 0.77 h / 11.4 GB
+- `p3-mult5x5-enc_parallel-s0` (d35f80d): test **0.0%** / val 0.0% (ep 5, st 5) / 22.0 tok / 0.312 s / 1.94 h / 7.2 GB
+- `p3-mult5x5-enc_pause-s0` (b7e5133): test **0.0%** / val 0.0% (ep 0, st 0) / 22.0 tok / 0.270 s / 0.47 h / 8.0 GB
+- `p3-mult5x5-enc_pause_curr-bn-s0` (9aa879d): test **36.0%** / val 34.2% (ep 7, st 7) / 22.0 tok / 0.273 s / 0.78 h / 11.4 GB
+- `p3-mult5x5-enc_pause_curr-s0` (5b55d61): test **0.0%** / val 0.0% (ep 5, st 5) / 22.0 tok / 0.271 s / 0.78 h / 11.4 GB
+- `p3-mult5x5-nocot-s0` (1a16099): test **0.0%** / val 0.0% (ep 0, st 0) / 22.0 tok / 0.270 s / 0.47 h / 7.9 GB
+- `p3-prosqa-cot-s0` (0b20385): test **99.8%** / val 100.0% (ep 10, st 0) / 43.5 tok / 0.423 s / 1.10 h / 20.3 GB
+- `p3-prosqa-dec_coconut-s0` (0617150): test **99.6%** / val 100.0% (ep 34, st 6) / 8.4 tok / 0.146 s / 1.85 h / 20.7 GB
+- `p3-prosqa-enc_coconut-bn-s0` (c7f857a): test **99.2%** / val 99.3% (ep 44, st 8) / 8.4 tok / 0.132 s / 1.56 h / 20.7 GB
+- `p3-prosqa-enc_coconut_nocurr-s0` (99d8fee): test **90.2%** / val 95.0% (ep 6, st 0) / 8.4 tok / 0.132 s / 1.85 h / 18.0 GB
+- `p3-prosqa-enc_parallel-s0` (c3a2de0): test **99.6%** / val 100.0% (ep 31, st 6) / 8.4 tok / 0.125 s / 3.81 h / 9.9 GB
+- `p3-prosqa-enc_pause-s0` (9ff5b29): test **90.2%** / val 94.7% (ep 6, st 0) / 8.4 tok / 0.090 s / 0.84 h / 16.1 GB
+- `p3-prosqa-enc_pause_curr-bn-s0` (b2ef325): test **98.0%** / val 99.3% (ep 43, st 8) / 8.4 tok / 0.089 s / 0.91 h / 20.3 GB
+
+Notes:
+- ProsQA: every curriculum method reaches 99–100% (cot 99.8, dec_coconut 99.6, enc_parallel 99.6, enc_coconut-bn 99.2, enc_pause_curr-bn 98.0).
+  The no-curriculum methods sit at No-CoT level (enc_pause 90.2, enc_coconut_nocurr 90.2; nocot 91.8).
+- 5×5: CoT 100%. Every method that removes the steps, Coconut-style, ends at 0.0% except **enc_pause_curr-bn, at 36.0%, with validation still rising**
+  (14.9 → 30.0 → 34.2% over the last 3 epochs), and enc_coconut-bn at 0.2%. Without the bottleneck, enc_coconut drops from 100% (stage 0) to 94.9 / 32.7 / 1.2 / 0%
+  as stages 1–4 remove partial products: one epoch per stage is far too fast for this task. Outputs are well-formed products with the outer digits right
+  and the middle digits wrong (checked in test_predictions.jsonl), so this is not a pipeline bug. No-CoT on 5×5 is 0% (not yet checked against the published iCoT No-CoT number: open item).
+- GSM8K: No-CoT 28.6% test (paper, GPT-2: 16.5%); enc_pause (no curriculum) 28.4%.
+
