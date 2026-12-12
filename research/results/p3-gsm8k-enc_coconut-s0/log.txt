@@ -37,3 +37,6 @@
 [07:32:44]   val sample idx=0 ok=False gold='300' text='### 1000'
 [07:32:44]   val sample idx=1 ok=True gold='10' text='### 10'
 [07:32:46] {"epoch": 17, "stage": 4, "train_loss": 0.1745799593781569, "epoch_time_s": 1402.1191217899323, "peak_mem_gb": 24.0302152633667, "val_acc": 0.306, "val_tokens": 5.568}
+[07:56:26]   val sample idx=0 ok=False gold='300' text='### 100'
+[07:56:26]   val sample idx=1 ok=True gold='10' text='### 10'
+[07:56:27] {"epoch": 18, "stage": 5, "train_loss": 0.15210702655425218, "epoch_time_s": 1413.5527927875519, "peak_mem_gb": 24.0302152633667, "val_acc": 0.322, "val_tokens": 5.458}
